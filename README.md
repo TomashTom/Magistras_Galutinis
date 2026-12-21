@@ -185,3 +185,14 @@ Metric reproduction uses saved predictions and does
 not constitute a new inference experiment.
 The application is a research prototype and has
 not been clinically validated.
+
+### Required local support package
+
+In addition to model packages, Setup.ps1 requires
+REPRODUCTION_SUPPORT.zip and
+reproduction_support_manifest.json in the local
+package directory.
+
+The support archive contains historical configuration,
+annotation and reproduction metadata. Its external
+distribution is pending privacy and licensing review.

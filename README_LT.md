@@ -184,3 +184,15 @@ Diagnostiniai rodikliai perskaičiuojami naudojant
 išsaugotas prognozes, neatliekant naujos inferencijos.
 Sistema yra mokslinių tyrimų prototipas,
 kurio klinikinis tinkamumas nepatvirtintas.
+
+### Papildomas vietinis priklausomybių paketas
+
+Be modelių paketų, Setup.ps1 reikalingi
+REPRODUCTION_SUPPORT.zip ir
+reproduction_support_manifest.json failai,
+esantys vietiniame paketų kataloge.
+
+Pakete saugomos istorinės konfigūracijos,
+anotacijos ir tyrimų atkūrimo metaduomenys.
+Išorinis platinimas atidėtas iki privatumo
+ir platinimo teisių patikros.

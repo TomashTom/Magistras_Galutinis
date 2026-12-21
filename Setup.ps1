@@ -51,7 +51,7 @@ if (-not (Test-Path "$LocalPackages\RUNTIME_EXTRA.zip")) {
     throw "RUNTIME_EXTRA.zip is missing."
 }
 
-Write-Host "`n[1/6] PYTHON ENVIRONMENT"
+Write-Host "`n[1/7] PYTHON ENVIRONMENT"
 
 if (-not (Test-Path $VenvPython)) {
 
@@ -93,7 +93,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "Python environment: PASS"
 
-Write-Host "`n[2/6] INSTALL DEPENDENCIES"
+Write-Host "`n[2/7] INSTALL DEPENDENCIES"
 
 & $VenvPython -m pip install `
     -r "$Tools\requirements_gpu_locked.txt" `
@@ -126,7 +126,17 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "Runtime dependencies and CUDA: PASS"
 
-Write-Host "`n[3/6] RESTORE MODEL WEIGHTS"
+
+Write-Host "`n[3/7] RESTORE SUPPORT PACKAGE"
+
+& $VenvPython "$Root\reproduce\install_reproduction_support.py" `
+    --packages $LocalPackages
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Support package restoration failed."
+}
+
+Write-Host "`n[4/7] RESTORE MODEL WEIGHTS"
 
 $Stamp = Get-Date -Format "yyyyMMdd_HHmmss_fff"
 $Work = Join-Path $Root "results\setup\runs\$Group-$Stamp"
@@ -158,7 +168,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "System weight installation failed."
 }
 
-Write-Host "`n[4/6] INSTALL RUNTIME ARTIFACTS"
+Write-Host "`n[5/7] INSTALL RUNTIME ARTIFACTS"
 
 & $VenvPython "$Root\reproduce\install_runtime_artifacts.py" `
     --packages $LocalPackages
@@ -167,7 +177,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Runtime artifact installation failed."
 }
 
-Write-Host "`n[5/6] INITIALIZE SYSTEM REGISTRY"
+Write-Host "`n[6/7] INITIALIZE SYSTEM REGISTRY"
 
 $Runtime = Join-Path $App "system_runtime"
 $StatePath = Join-Path $Runtime "system_processes.json"
@@ -199,7 +209,7 @@ else {
 
 Write-Host "System registry: PASS"
 
-Write-Host "`n[6/6] BUILD DOTNET APPLICATION"
+Write-Host "`n[7/7] BUILD DOTNET APPLICATION"
 
 $Solution = Get-ChildItem $App -Filter "*.sln" -File |
     Select-Object -First 1
