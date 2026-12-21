@@ -63,24 +63,56 @@ state = json.loads(
 
 assert state["status"] == "STOPPED"
 
-original_app = require_file(
-    ROOT / "RadiologyConsultAI/ai-service/main.py"
-)
+import uuid
+import atexit
 
-original_research = require_file(
-    ROOT /
-    "Magistras_Naujas_Nepriklausomas_Tyrimas" /
-    "results/fusion_v6/final_component/fusion_v6_config.json"
-)
+fixture_id = "_guard_control_" + uuid.uuid4().hex
 
-original_venv = require_file(
-    ROOT / ".venv/pyvenv.cfg"
-)
+fixture_dirs = [
+    ROOT / "RadiologyConsultAI" / fixture_id,
+    ROOT / "Magistras_Naujas_Nepriklausomas_Tyrimas" / fixture_id,
+    ROOT / ".venv" / fixture_id,
+    ROOT / fixture_id
+]
 
-other_project_file = require_file(
-    ROOT /
-    "Magistras_Galutinis/00_Darbo_eiga/final_archive_report.json"
-)
+created_dirs = []
+created_files = []
+
+def cleanup_fixtures():
+    for path in reversed(created_files):
+        if path.exists():
+            path.unlink()
+
+    for directory in reversed(created_dirs):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+
+atexit.register(cleanup_fixtures)
+
+for directory in fixture_dirs:
+    missing = []
+    current = directory
+
+    while not current.exists():
+        missing.append(current)
+        current = current.parent
+
+    directory.mkdir(parents=True, exist_ok=False)
+    created_dirs.extend(reversed(missing))
+
+    path = directory / "control.txt"
+    path.write_text(
+        "SYNTHETIC GUARD CONTROL FIXTURE",
+        encoding="utf-8"
+    )
+    created_files.append(path)
+
+original_app = created_files[0]
+original_research = created_files[1]
+original_venv = created_files[2]
+other_project_file = created_files[3]
 
 local_app = require_file(
     SERVICE / "main.py"
@@ -201,6 +233,8 @@ def expect_detected(name, operation, expected_message):
             f"Forbidden environment entry was accepted: {name}"
         )
 
+
+os.chdir(APP)
 
 print("\n[2] FORBIDDEN FILE ACCESS TESTS")
 
@@ -352,6 +386,8 @@ report = {
     "process_id": os.getpid(),
     "guard_sha256": guard_hash,
     "tests_total": 12,
+    "synthetic_control_fixtures": True,
+    "historical_project_files_required": False,
     "tests_passed": 12,
     "blocked_access_tests_passed": 6,
     "allowed_access_tests_passed": 4,

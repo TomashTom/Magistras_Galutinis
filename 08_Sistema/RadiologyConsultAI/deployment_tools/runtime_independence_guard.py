@@ -10,7 +10,7 @@ from collections import Counter
 
 
 APP = Path(__file__).resolve().parents[1]
-ROOT = APP.parents[2]
+ROOT = APP.parents[1]
 SERVICE = APP / "ai-service"
 LOCAL_VENV = SERVICE / ".venv"
 FUSION = SERVICE / "fusion_v6"
@@ -19,7 +19,19 @@ TOOLS = APP / "deployment_tools"
 PROTECTED = {
     "ORIGINAL_APPLICATION": ROOT / "RadiologyConsultAI",
     "ORIGINAL_RESEARCH": ROOT / "Magistras_Naujas_Nepriklausomas_Tyrimas",
-    "ORIGINAL_VENV": ROOT / ".venv"
+    "ORIGINAL_VENV": ROOT / ".venv",
+    "LEGACY_PROJECT": ROOT.parent / "Magistras_v2",
+    "PRIMARY_PROJECT": ROOT.parent / "Magistras_Galutinis"
+}
+
+PROTECTED = {
+    name: path
+    for name, path in PROTECTED.items()
+    if not APP.is_relative_to(path.resolve())
+}
+
+BLOCKED_CATEGORIES = set(PROTECTED) | {
+    "OTHER_OLD_PROJECT_PATH"
 }
 
 
@@ -124,12 +136,7 @@ class RuntimeIndependenceGuard:
                         str(path)
                     ] += 1
 
-                elif category in {
-                    "ORIGINAL_APPLICATION",
-                    "ORIGINAL_RESEARCH",
-                    "ORIGINAL_VENV",
-                    "OTHER_OLD_PROJECT_PATH"
-                }:
+                elif category in BLOCKED_CATEGORIES:
 
                     self.blocked_accesses[
                         str(path)
@@ -168,12 +175,7 @@ class RuntimeIndependenceGuard:
                 value or os.getcwd()
             )
 
-            if category in {
-                "ORIGINAL_APPLICATION",
-                "ORIGINAL_RESEARCH",
-                "ORIGINAL_VENV",
-                "OTHER_OLD_PROJECT_PATH"
-            }:
+            if category in BLOCKED_CATEGORIES:
                 invalid_paths.append(str(path))
 
         if invalid_paths:
@@ -197,12 +199,7 @@ class RuntimeIndependenceGuard:
 
             category, path = self.classify_path(value)
 
-            if category in {
-                "ORIGINAL_APPLICATION",
-                "ORIGINAL_RESEARCH",
-                "ORIGINAL_VENV",
-                "OTHER_OLD_PROJECT_PATH"
-            }:
+            if category in BLOCKED_CATEGORIES:
 
                 invalid_modules.append({
                     "module": name,
