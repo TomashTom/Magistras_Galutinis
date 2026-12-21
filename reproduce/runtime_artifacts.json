@@ -1,0 +1,24 @@
+{
+  "filename": "RUNTIME_EXTRA.zip",
+  "bytes": 46680,
+  "sha256": "43c9f1a64530ce734b6897abd6333aec7f723c1cf9ea550bc8c990af62656a8d",
+  "download_url": null,
+  "redistribution_rights_verified": false,
+  "artifacts": [
+    {
+      "path": "results/classifier_mix_v1/final_component/mix_c_stacker.joblib",
+      "sha256": "055a38ad5492eeb98ec8faaa1133b5bb5ed89a9149ec98380b9f87a52aa6f841",
+      "bytes": 16026
+    },
+    {
+      "path": "results/classifier_mix_v1/final_component/mix_d_stacker.joblib",
+      "sha256": "7df8a108eed1b45f11d0258489c6eb7ca971621ba9dbabd187ee503f2eb56c1a",
+      "bytes": 15526
+    },
+    {
+      "path": "results/classifier_mix_v1/final_component/mix_i_stacker.joblib",
+      "sha256": "4944a57ff6514f99ca6a6f1d8b22109826b5da3764ccb2f6426a45b02e044c8b",
+      "bytes": 16047
+    }
+  ]
+}

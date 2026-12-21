@@ -1,0 +1,229 @@
+param(
+    [ValidateSet("SYSTEM", "ALL")]
+    [string]$Group = "SYSTEM",
+
+    [string]$LocalPackages = "",
+
+    [string]$Python = ""
+)
+
+$ErrorActionPreference = "Stop"
+
+$Root = $PSScriptRoot
+$App = Join-Path $Root "08_Sistema\RadiologyConsultAI"
+$Service = Join-Path $App "ai-service"
+$Tools = Join-Path $App "deployment_tools"
+$Venv = Join-Path $Service ".venv"
+$VenvPython = Join-Path $Venv "Scripts\python.exe"
+
+Set-Location $Root
+
+Write-Host "FULL FUSION V6 - AUTOMATED SETUP"
+
+$Ports = @(
+    Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $_.LocalPort -in @(8000, 5027) }
+)
+
+if ($Ports.Count -gt 0) {
+    throw "Stop the running system before setup."
+}
+
+$Active = @(
+    Get-CimInstance Win32_Process |
+        Where-Object {
+            $_.Name -in @("python.exe", "dotnet.exe") -and
+            $_.CommandLine -like "*RadiologyConsultAI*"
+        }
+)
+
+if ($Active.Count -gt 0) {
+    throw "RadiologyConsultAI processes are still active."
+}
+
+if (-not $LocalPackages) {
+    $LocalPackages = Join-Path $Root "results\zenodo_packages"
+}
+
+$LocalPackages = [IO.Path]::GetFullPath($LocalPackages)
+
+if (-not (Test-Path "$LocalPackages\RUNTIME_EXTRA.zip")) {
+    throw "RUNTIME_EXTRA.zip is missing."
+}
+
+Write-Host "`n[1/6] PYTHON ENVIRONMENT"
+
+if (-not (Test-Path $VenvPython)) {
+
+    if (-not $Python) {
+        $Launcher = Get-Command py -ErrorAction SilentlyContinue
+
+        if ($Launcher) {
+            $Python = & py -3.12 -c "import sys; print(sys.executable)"
+        }
+        else {
+            $Command = Get-Command python -ErrorAction SilentlyContinue
+
+            if (-not $Command) {
+                throw "Provide Python 3.12 using -Python."
+            }
+
+            $Python = $Command.Source
+        }
+    }
+
+    & $Python -c "import sys; assert sys.version_info[:2] == (3,12)"
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Python 3.12 is required."
+    }
+
+    & $Python -m venv $Venv
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Environment creation failed."
+    }
+}
+
+& $VenvPython -c "import sys; assert sys.version_info[:2] == (3,12)"
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Invalid virtual environment."
+}
+
+Write-Host "Python environment: PASS"
+
+Write-Host "`n[2/6] INSTALL DEPENDENCIES"
+
+& $VenvPython -m pip install `
+    -r "$Tools\requirements_gpu_locked.txt" `
+    --index-url https://download.pytorch.org/whl/cu128 `
+    --disable-pip-version-check --quiet
+
+if ($LASTEXITCODE -ne 0) {
+    throw "GPU dependency installation failed."
+}
+
+& $VenvPython -m pip install `
+    -r "$Tools\requirements_runtime_locked.txt" `
+    --disable-pip-version-check --quiet
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Runtime dependency installation failed."
+}
+
+& $VenvPython -m pip check
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Dependency compatibility check failed."
+}
+
+& $VenvPython -c "import torch, torchvision, ultralytics, fastapi, uvicorn; assert torch.cuda.is_available(); assert torch.ones(2, device='cuda').sum().item() == 2"
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Runtime or CUDA verification failed."
+}
+
+Write-Host "Runtime dependencies and CUDA: PASS"
+
+Write-Host "`n[3/6] RESTORE MODEL WEIGHTS"
+
+$Stamp = Get-Date -Format "yyyyMMdd_HHmmss_fff"
+$Work = Join-Path $Root "results\setup\runs\$Group-$Stamp"
+$Extracted = Join-Path $Work "packages"
+$Restored = Join-Path $Work "restored_weights"
+
+& $VenvPython "$Root\reproduce\download_model_packages.py" `
+    --group $Group `
+    --local-packages $LocalPackages `
+    --output $Extracted
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Model package preparation failed."
+}
+
+& $VenvPython "$Root\reproduce\prepare_model_weights.py" `
+    --group $Group `
+    --package $Extracted `
+    --output $Restored
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Model weight restoration failed."
+}
+
+& $VenvPython "$Root\reproduce\install_system_weights.py" `
+    --restored $Restored
+
+if ($LASTEXITCODE -ne 0) {
+    throw "System weight installation failed."
+}
+
+Write-Host "`n[4/6] INSTALL RUNTIME ARTIFACTS"
+
+& $VenvPython "$Root\reproduce\install_runtime_artifacts.py" `
+    --packages $LocalPackages
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Runtime artifact installation failed."
+}
+
+Write-Host "`n[5/6] INITIALIZE SYSTEM REGISTRY"
+
+$Runtime = Join-Path $App "system_runtime"
+$StatePath = Join-Path $Runtime "system_processes.json"
+
+New-Item -ItemType Directory -Path $Runtime -Force |
+    Out-Null
+
+if (Test-Path $StatePath) {
+    $State = Get-Content $StatePath -Raw |
+        ConvertFrom-Json
+
+    if (
+        $State.status -ne "STOPPED" -or
+        $State.application_root -ne $App
+    ) {
+        throw "Existing registry requires migration review."
+    }
+}
+else {
+    [ordered]@{
+        status = "STOPPED"
+        application_root = $App
+        initialization_reason = "FIRST_INSTALLATION"
+        initialized_at = (Get-Date).ToString("o")
+    } |
+        ConvertTo-Json |
+        Set-Content $StatePath -Encoding UTF8
+}
+
+Write-Host "System registry: PASS"
+
+Write-Host "`n[6/6] BUILD DOTNET APPLICATION"
+
+$Solution = Get-ChildItem $App -Filter "*.sln" -File |
+    Select-Object -First 1
+
+if (-not $Solution) {
+    throw "Solution file not found."
+}
+
+$env:EnableProjectDataOnBuild = "false"
+
+dotnet build $Solution.FullName `
+    -p:EnableProjectDataOnBuild=false `
+    --verbosity quiet
+
+if ($LASTEXITCODE -ne 0) {
+    throw "DOTNET build failed."
+}
+
+Write-Host "DOTNET build: PASS"
+
+Write-Host "`n=========================================="
+Write-Host "Group: $Group"
+Write-Host "Restored weights: $Restored"
+Write-Host "System started: NO"
+Write-Host "Database provisioning: NOT PERFORMED"
+Write-Host "STATUS: SETUP_COMPONENTS_READY"
+Write-Host "=========================================="

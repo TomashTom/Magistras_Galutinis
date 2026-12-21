@@ -153,3 +153,35 @@ This project is a research prototype.
 
 It has not completed clinical validation and must not
 be used as an autonomous clinical diagnostic system.
+
+## Automated setup and reproduction
+
+The repository provides four main PowerShell entry points:
+
+| Command | Purpose |
+|---|---|
+| `./Setup.ps1 -Group SYSTEM` | Prepare the application environment and system models |
+| `./Setup.ps1 -Group ALL` | Prepare system and additional research weights |
+| `./Start.ps1` | Start the application |
+| `./Stop.ps1` | Gracefully stop the application |
+| `./Reproduce.ps1 -Mode METRICS` | Recalculate diagnostic metrics from saved predictions |
+
+Additional reproduction modes: TEST, TRAINING,
+CLASSIFICATION and OPTIMIZATION.
+
+The system requires Windows, Python 3.12,
+.NET SDK, SQL Server and a compatible NVIDIA CUDA GPU.
+
+The model packages are SYSTEM.zip, RUNTIME_EXTRA.zip
+and RESEARCH_EXTRA.zip. They are currently available
+locally only. External publication remains pending.
+
+A running standalone application has been verified.
+Complete installation from a fresh Git clone,
+database provisioning and full research retraining
+have not yet been verified.
+
+Metric reproduction uses saved predictions and does
+not constitute a new inference experiment.
+The application is a research prototype and has
+not been clinically validated.

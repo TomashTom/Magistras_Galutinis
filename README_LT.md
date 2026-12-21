@@ -152,3 +152,35 @@ Projektas yra mokslinio tyrimo prototipas.
 
 Klinikinis validavimas neatliktas. Sistema negali būti
 naudojama kaip savarankiška klinikinės diagnostikos priemonė.
+
+## Automatinis diegimas ir tyrimų atkūrimas
+
+Projekte pateikiamos pagrindinės PowerShell komandos:
+
+| Komanda | Paskirtis |
+|---|---|
+| `./Setup.ps1 -Group SYSTEM` | Sistemos aplinkos ir modelių paruošimas |
+| `./Setup.ps1 -Group ALL` | Sistemos ir papildomų tyrimų modelių atkūrimas |
+| `./Start.ps1` | Sistemos paleidimas |
+| `./Stop.ps1` | Tvarkingas sistemos sustabdymas |
+| `./Reproduce.ps1 -Mode METRICS` | Diagnostinių rodiklių perskaičiavimas |
+
+Papildomi atkūrimo režimai: TEST, TRAINING,
+CLASSIFICATION ir OPTIMIZATION.
+
+Sistemai reikalinga Windows aplinka, Python 3.12,
+.NET SDK, SQL Server ir suderinama NVIDIA CUDA vaizdo plokštė.
+
+Modelių paketai: SYSTEM.zip, RUNTIME_EXTRA.zip
+ir RESEARCH_EXTRA.zip. Šiuo metu jie prieinami
+vietinėje aplinkoje. Išorinis publikavimas atidėtas.
+
+Savarankiškos sistemos paleidimas patikrintas.
+Visas diegimas iš švarios Git kopijos,
+duomenų bazės paruošimas ir pakartotinis visų
+modelių mokymas dar nepatikrinti.
+
+Diagnostiniai rodikliai perskaičiuojami naudojant
+išsaugotas prognozes, neatliekant naujos inferencijos.
+Sistema yra mokslinių tyrimų prototipas,
+kurio klinikinis tinkamumas nepatvirtintas.

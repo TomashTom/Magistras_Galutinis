@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "Magistras_Galutinis",
+  "zenodo_doi": null,
+  "packages": [
+    {
+      "filename": "SYSTEM.zip",
+      "group": "SYSTEM",
+      "weight_count": 27,
+      "bytes": 4926863509,
+      "sha256": "ba0df35c99686510c5757a20bfdecadd32918168793552ed5e1075c9473b49e7",
+      "weight_sha256_verification": "PASS",
+      "download_url": null,
+      "zenodo_doi": null,
+      "redistribution_rights_verified": false
+    },
+    {
+      "filename": "RESEARCH_EXTRA.zip",
+      "group": "RESEARCH_EXTRA",
+      "weight_count": 75,
+      "bytes": 8707352180,
+      "sha256": "25b94b6d65f665ab1b01d9bb3e4e35b6b046bc13fec40131dc5079b591fe958f",
+      "weight_sha256_verification": "PASS",
+      "download_url": null,
+      "zenodo_doi": null,
+      "redistribution_rights_verified": false
+    }
+  ]
+}
