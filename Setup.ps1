@@ -4,7 +4,13 @@ param(
 
     [string]$LocalPackages = "",
 
-    [string]$Python = ""
+    [string]$Python = "",
+
+    [ValidateSet(
+        "RadiologyConsultAI_FusionV6",
+        "RadiologyConsultAI_FusionV6_Clean"
+    )]
+    [string]$Database = "RadiologyConsultAI_FusionV6"
 )
 
 $ErrorActionPreference = "Stop"
@@ -217,7 +223,36 @@ $DatabaseInitializer = Join-Path $Root `
 
 & $DatabaseInitializer `
     -Server "." `
-    -Database "RadiologyConsultAI_FusionV6"
+    -Database $Database
+
+# Configure only the explicitly selected local database.
+$DatabaseFiles = @(
+    "$App\Start_System.ps1",
+    "$App\RadiologyConsultAI.Web\Program.cs",
+    "$App\RadiologyConsultAI.Web\appsettings.json"
+)
+
+foreach ($File in $DatabaseFiles) {
+
+    $Content = [IO.File]::ReadAllText($File)
+
+    # Preserve the shared startup mutex name.
+    $Updated = [regex]::Replace(
+        $Content,
+        'RadiologyConsultAI_FusionV6(?:_Clean)?(?![A-Za-z0-9_])',
+        $Database
+    )
+
+    if ($Updated -ne $Content) {
+        [IO.File]::WriteAllText(
+            $File,
+            $Updated,
+            [System.Text.UTF8Encoding]::new($false)
+        )
+    }
+}
+
+Write-Host "Selected database: $Database"
 
 Write-Host "`n[8/9] BUILD DOTNET APPLICATION"
 
