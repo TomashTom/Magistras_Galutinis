@@ -1,0 +1,146 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environment
+.venv/
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Raw and generated data
+data/raw/
+data/master/images/
+data/derived/
+
+# Generated experiment outputs
+results/
+experiments/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Large datasets and generated artifacts
+# ============================================================
+
+# External datasets
+**/data/external/
+**/data/raw/
+**/data/**/*.zip
+
+# Dataset images (retain annotation directories)
+**/data/**/*.jpg
+**/data/**/*.jpeg
+**/data/**/*.png
+**/data/**/*.bmp
+**/data/**/*.tif
+**/data/**/*.tiff
+**/data/**/*.dcm
+
+!**/data/**/annotations/**/*.png
+!**/data/**/masks/**/*.png
+!**/data/**/labels/**/*.png
+
+# Python environments and model weights
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pt
+*.pth
+*.onnx
+
+# .NET generated files
+**/bin/
+**/obj/
+**/.vs/
+
+# Downloaded runtimes
+**/localization_tools/node/
+**/node_modules/
+
+# Large training logs
+**/*_LOG.txt
+
+# Application runtime and patient data
+**/system_runtime/
+**/ai-service/outputs_v6/
+**/wwwroot/uploads/
+**/deployment_tools/guarded_sessions/
+
+# Database files and backups
+*.mdf
+*.ldf
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# Local secrets
+.env
+.env.*
+!.env.example
+**/secrets.json
+*.pfx
+*.pem
+*.key
+
+# Local deployment backups
+**/deployment_tools/backups/
+
+
+# Standalone final research project
+**/.venv/
+**/venv/
+**/__pycache__/
+**/node_modules/
+**/.vs/
+**/bin/
+**/obj/
+**/backups/
+**/uploads/
+**/regression_data/
+**/external_data/
+**/reproduction_artifacts/
+**/standalone_verification/
+**/reconstructed/
+**/localization_tools/node/
+**/deployment_tools/backups/
+reproduce/migration/
+*.pt
+*.pth
+*.ckpt
+*.weight
+*.onnx
+*.safetensors
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+*.dcm
+*.dicom
+*.zip
+*.7z
+*.rar
+*.log
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+.env
+.env.*
+secrets.json
+sources.local.json
+appsettings.Local.json

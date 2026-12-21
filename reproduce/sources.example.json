@@ -1,0 +1,7 @@
+{
+  "MURA": "external_data/MURA-v1.1",
+  "PediaSHF": "external_data/PediaSHF-DX",
+  "Mendeley": "external_data/Mendeley/original_data",
+  "BoneFract": "external_data/BoneFract",
+  "FracAtlas": "external_data/FracAtlas"
+}
