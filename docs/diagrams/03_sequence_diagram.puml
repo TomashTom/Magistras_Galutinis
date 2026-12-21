@@ -1,0 +1,70 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #475569
+skinparam defaultFontColor #172B4D
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 180
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam componentBackgroundColor #E8F0FA
+skinparam componentBorderColor #52769C
+skinparam packageBackgroundColor #F8FAFC
+skinparam packageBorderColor #94A3B8
+skinparam databaseBackgroundColor #E8F4EA
+skinparam databaseBorderColor #52805B
+skinparam classBackgroundColor #F0F5FB
+skinparam classBorderColor #52769C
+skinparam usecaseBackgroundColor #E8F0FA
+skinparam usecaseBorderColor #52769C
+skinparam actorBorderColor #475569
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #E8F0FA
+skinparam participantBorderColor #52769C
+hide stereotype
+actor "Gydytojas" as Doctor
+participant "ASP.NET Core\nnaudotojo sąsaja" as Web
+participant "AIAnalysisController" as Controller
+participant "FastAPI" as API
+participant "Full Fusion V6" as Fusion
+database "SQL Server" as DB
+
+Doctor -> Web : Pateikia rentgenogramą
+Web -> DB : Išsaugo atvejo ir vaizdo informaciją
+DB --> Web : Patvirtinimas
+
+Doctor -> Web : Inicijuoja DI analizę
+Web -> Controller : Run
+Controller -> API : POST /api/analyze
+
+activate API
+
+API -> Fusion : Rentgenogramos analizė
+activate Fusion
+
+Fusion -> Fusion : Klasifikatorių ansamblis
+Fusion -> Fusion : Detektorių ansamblis
+Fusion -> Fusion : Anatomijos segmentavimas
+Fusion -> Fusion : Grad-CAM lokalizacija
+Fusion -> Fusion : Anatominės zonos derinimas
+
+Fusion --> API : Analizės rezultatai
+deactivate Fusion
+
+API --> Controller : JSON atsakymas
+deactivate API
+
+Controller -> DB : Analizės ir artefaktų įrašai
+DB --> Controller : Patvirtinimas
+
+Controller --> Web : Analizės rezultatas
+Web --> Doctor : DI išvada ir vizualizacijos
+
+note over Doctor, Web
+Galutinį klinikinį sprendimą priima gydytojas.
+end note
+@enduml

@@ -1,0 +1,79 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #475569
+skinparam defaultFontColor #172B4D
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 180
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam componentBackgroundColor #E8F0FA
+skinparam componentBorderColor #52769C
+skinparam packageBackgroundColor #F8FAFC
+skinparam packageBorderColor #94A3B8
+skinparam databaseBackgroundColor #E8F4EA
+skinparam databaseBorderColor #52805B
+skinparam classBackgroundColor #F0F5FB
+skinparam classBorderColor #52769C
+skinparam usecaseBackgroundColor #E8F0FA
+skinparam usecaseBorderColor #52769C
+skinparam actorBorderColor #475569
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #E8F0FA
+skinparam participantBorderColor #52769C
+hide stereotype
+!pragma layout smetana
+left to right direction
+
+actor "Gydytojas" as Doctor
+
+rectangle "RadiologyConsultAI" {
+
+    package "Pacientai ir atvejai" {
+        usecase "Peržiūrėti pacientus" as U1
+        usecase "Registruoti pacientą" as U2
+        usecase "Kurti ir redaguoti\nmedicininį atvejį" as U3
+        usecase "Peržiūrėti atvejo informaciją" as U4
+        usecase "Pateikti rentgenogramą" as U5
+    }
+
+    package "DI analizė" {
+        usecase "Atlikti DI analizę" as U6
+        usecase "Peržiūrėti DI rezultatus\nir vizualizacijas" as U7
+        usecase "Peržiūrėti modelių statistiką" as U8
+    }
+
+    package "Medicininė išvada" {
+        usecase "Redaguoti galutinę išvadą" as U9
+        usecase "Pažymėti išvadą peržiūrėta" as U10
+        usecase "Patvirtinti išvadą" as U11
+        usecase "Eksportuoti PDF" as U12
+        usecase "Pateikti į e. sveikatą\n(demonstracinė funkcija)" as U13
+    }
+
+    package "Papildomos funkcijos" {
+        usecase "Peržiūrėti audito įrašus" as U14
+        usecase "Keisti sąsajos kalbą" as U15
+    }
+}
+
+Doctor -- U1
+Doctor -- U2
+Doctor -- U3
+Doctor -- U4
+Doctor -- U5
+Doctor -- U6
+Doctor -- U7
+Doctor -- U8
+Doctor -- U9
+Doctor -- U10
+Doctor -- U11
+Doctor -- U12
+Doctor -- U13
+Doctor -- U14
+Doctor -- U15
+@enduml

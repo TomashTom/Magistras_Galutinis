@@ -1,0 +1,61 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #475569
+skinparam defaultFontColor #172B4D
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam dpi 180
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam componentBackgroundColor #E8F0FA
+skinparam componentBorderColor #52769C
+skinparam packageBackgroundColor #F8FAFC
+skinparam packageBorderColor #94A3B8
+skinparam databaseBackgroundColor #E8F4EA
+skinparam databaseBorderColor #52805B
+skinparam classBackgroundColor #F0F5FB
+skinparam classBorderColor #52769C
+skinparam usecaseBackgroundColor #E8F0FA
+skinparam usecaseBorderColor #52769C
+skinparam actorBorderColor #475569
+skinparam sequenceMessageAlign center
+skinparam participantBackgroundColor #E8F0FA
+skinparam participantBorderColor #52769C
+hide stereotype
+!pragma layout smetana
+top to bottom direction
+
+hide methods
+hide attributes
+hide circle
+
+class Patient
+class MedicalCase
+class MedicalImage
+class AIAnalysis
+class AIAnalysisArtifact
+class DoctorOpinion
+class MedicalConsultation
+class FinalReport
+class CaseAuditEvent
+class DoctorProfile
+class Specialty
+
+Patient "0..1" -- "0..*" MedicalCase
+
+MedicalCase "1" -- "0..*" MedicalImage
+MedicalCase "1" -- "0..*" AIAnalysis
+MedicalCase "1" -- "0..1" DoctorOpinion
+MedicalCase "1" -- "0..*" MedicalConsultation
+MedicalCase "1" -- "0..1" FinalReport
+MedicalCase "1" -- "0..*" CaseAuditEvent
+
+MedicalImage "1" -- "0..*" AIAnalysis
+AIAnalysis "1" -- "0..*" AIAnalysisArtifact
+
+Specialty "1" -- "0..*" DoctorProfile
+@enduml

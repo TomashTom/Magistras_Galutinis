@@ -1,0 +1,75 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #475569
+skinparam defaultFontColor #172B4D
+skinparam roundcorner 8
+skinparam dpi 180
+skinparam nodesep 35
+skinparam ranksep 40
+skinparam packageBackgroundColor #F8FAFC
+skinparam packageBorderColor #94A3B8
+
+rectangle "Įvesties rentgenograma" as Input #F1F5F9
+
+package "Klasifikavimas" {
+    rectangle "8 klasifikatoriai\nV4 ir V5" as Classifiers #E8F0FA
+    rectangle "MIX_B\nF1_WEIGHTED" as ClassMix #E8F0FA
+    rectangle "Lūžio tikimybė\nSlenkstis = 0,56" as Decision #E8F0FA
+
+    Classifiers --> ClassMix
+    ClassMix --> Decision
+}
+
+package "Anatomijos segmentavimas" {
+    rectangle "Segmentavimo modeliai" as Seg #E8F4EA
+    rectangle "MIX_E" as Anatomy #E8F4EA
+
+    Seg --> Anatomy
+}
+
+package "Lūžio lokalizavimas" {
+    rectangle "YOLOv8s / YOLO11s / YOLO26s\nFaster R-CNN" as Detectors #FFF2DF
+    rectangle "MIX_FULL_HYBRID" as DetMix #FFF2DF
+    rectangle "Lūžio srities koordinatės" as BBox #FFF2DF
+
+    Detectors --> DetMix
+    DetMix --> BBox
+}
+
+package "Paaiškinamumas" {
+    rectangle "DenseNet161 V5_D\nGrad-CAM L2 + L3" as CAM #F0E8FA
+    rectangle "CAM_A\nAnatomijos informacija" as CAMMix #F0E8FA
+
+    CAM --> CAMMix
+}
+
+rectangle "Z08_FULL_EQUAL\n\nLūžio srities persidengimas (1/3)\nAtstumo informacija (1/3)\nGrad-CAM informacija (1/3)" as Zone #E8F4EA
+
+rectangle "Galutinis Full Fusion V6 rezultatas\n\nLūžis / nėra lūžio\nAnatominė zona, jei nustatoma\nLokalizavimo ir paaiškinamumo informacija" as Output #E2E8F0
+
+Input --> Classifiers
+Input --> Seg
+Input --> Detectors
+Input --> CAM
+
+Anatomy --> DetMix
+Anatomy --> CAMMix
+Anatomy --> Zone
+
+BBox --> Zone
+CAMMix --> Zone
+
+Decision --> Output
+Zone --> Output
+
+note bottom of Output
+Lokalizavimo informacija automatiškai
+nepakeičia klasifikavimo sprendimo.
+end note
+
+@enduml

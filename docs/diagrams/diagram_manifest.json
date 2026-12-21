@@ -1,0 +1,151 @@
+{
+  "status": "GENERATED_DRAFT",
+  "plantuml_version": "1.2024.8",
+  "plantuml_sha256": "b88519d2f37c089a470ee7044ec011a72d130e70a61f7fcaa424179f1c1f4641",
+  "diagram_count": 6,
+  "diagram_file_count": 18,
+  "language": "lt",
+  "visual_review_completed": false,
+  "detailed_source_semantic_review_completed": false,
+  "diagrams": [
+    {
+      "diagram": "01_component_diagram",
+      "png_width": 907,
+      "png_height": 956,
+      "files": [
+        {
+          "filename": "01_component_diagram.puml",
+          "bytes": 1633,
+          "sha256": "84c64852c4454a9208533adab2e2b4eb157373767e78880cd476b6f4b9ad28bb"
+        },
+        {
+          "filename": "01_component_diagram.svg",
+          "bytes": 9300,
+          "sha256": "5dcb448c52beac3266645d8b9e65286d2070746d87123d2d1f12a1130d89194b"
+        },
+        {
+          "filename": "01_component_diagram.png",
+          "bytes": 59254,
+          "sha256": "1397b147c7755eed4ded58f33e5caf41dc715b6290e31f56c51ecce177cba7cb"
+        }
+      ]
+    },
+    {
+      "diagram": "02_use_case_diagram",
+      "png_width": 676,
+      "png_height": 1955,
+      "files": [
+        {
+          "filename": "02_use_case_diagram.puml",
+          "bytes": 2264,
+          "sha256": "962ad6cab6d464bed5fe2e544f05baa10c3d68e65966cda778c7a18e85033f4a"
+        },
+        {
+          "filename": "02_use_case_diagram.svg",
+          "bytes": 13073,
+          "sha256": "cdc93482b9c94293ee94ec2de5b64270d4a142035a6b732292292ccd2cc2c8a8"
+        },
+        {
+          "filename": "02_use_case_diagram.png",
+          "bytes": 184358,
+          "sha256": "99a1ed6588d0a2df36c9fcf8ef5669dfb580796d308b54c9202a7e869839a097"
+        }
+      ]
+    },
+    {
+      "diagram": "03_sequence_diagram",
+      "png_width": 1803,
+      "png_height": 1544,
+      "files": [
+        {
+          "filename": "03_sequence_diagram.puml",
+          "bytes": 2062,
+          "sha256": "f1f1a4bf3ab708f58fa0dbcf4eab0209e40f27d6e7a2495f5a88cfd25bfe453a"
+        },
+        {
+          "filename": "03_sequence_diagram.svg",
+          "bytes": 17155,
+          "sha256": "5958b848575a4325b3abae42787bc700950a22c7bd8fdf11b8fdd1fb5e0fb36b"
+        },
+        {
+          "filename": "03_sequence_diagram.png",
+          "bytes": 138904,
+          "sha256": "0dc2a20a7ec8d447a314ca353390f70afcdce1baa49e29b85c8ef9762f712ee2"
+        }
+      ]
+    },
+    {
+      "diagram": "04_class_diagram",
+      "png_width": 1177,
+      "png_height": 545,
+      "files": [
+        {
+          "filename": "04_class_diagram.puml",
+          "bytes": 1655,
+          "sha256": "964df31d29381f81431f31971fd372334d1515ef671ecc03c3ca1125fb1c083e"
+        },
+        {
+          "filename": "04_class_diagram.svg",
+          "bytes": 9394,
+          "sha256": "5c56420c24e53b0e9daf76b373a5195f9db97f46e5379d0fa4e7549a3ecebdd8"
+        },
+        {
+          "filename": "04_class_diagram.png",
+          "bytes": 44380,
+          "sha256": "5053a01ede921b51c2265ec3830bd6e261ce43e0d8b1c5d0746ff5765984d64c"
+        }
+      ]
+    },
+    {
+      "diagram": "05_deployment_diagram",
+      "png_width": 1498,
+      "png_height": 1329,
+      "files": [
+        {
+          "filename": "05_deployment_diagram.puml",
+          "bytes": 1255,
+          "sha256": "311ed1075aa02f36e0f8f26aecf285a31b913936529850a1fd9f8197786d524f"
+        },
+        {
+          "filename": "05_deployment_diagram.svg",
+          "bytes": 16023,
+          "sha256": "4d61d6b40f1b5c4cfcd829b33a0d4e008d832e8d249f95cf354097694d9c7f2e"
+        },
+        {
+          "filename": "05_deployment_diagram.png",
+          "bytes": 95467,
+          "sha256": "1c022ead94f151dcdc024241f3e403d5a1415b05af1841574213af0e56d49246"
+        }
+      ]
+    },
+    {
+      "diagram": "06_full_fusion_v6",
+      "png_width": 1672,
+      "png_height": 1472,
+      "files": [
+        {
+          "filename": "06_full_fusion_v6.puml",
+          "bytes": 2018,
+          "sha256": "baee9f41633cc8cf09bb5c4eef60631a463f484059491b167f733819becba3e5"
+        },
+        {
+          "filename": "06_full_fusion_v6.svg",
+          "bytes": 18469,
+          "sha256": "94f7bafceaa43953629ed5e62eec6c54edd97c6c7dc820afa4629f16d31d5e14"
+        },
+        {
+          "filename": "06_full_fusion_v6.png",
+          "bytes": 163672,
+          "sha256": "e7fccfb4fd61b2ee00a6d65774a8d4e93c3d7d7f97e074c1cd19f085988b7c95"
+        }
+      ]
+    }
+  ],
+  "technical_generation_verified": true,
+  "preliminary_visual_review_completed": true,
+  "final_visual_review_completed": false,
+  "final_layout_approved": false,
+  "layout_refinement_deferred": true,
+  "drawio_conversion_completed": false,
+  "planned_editor": "Draw.io Integration for VS Code"
+}

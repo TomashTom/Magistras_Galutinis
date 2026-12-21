@@ -1,0 +1,50 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #475569
+skinparam defaultFontColor #172B4D
+skinparam nodeBackgroundColor #F1F5F9
+skinparam nodeBorderColor #52769C
+skinparam databaseBackgroundColor #E8F4EA
+skinparam dpi 180
+
+node "Naudotojo aplinka" as Client {
+    artifact "Interneto naršyklė" as Browser
+}
+
+node "Windows" as Host {
+
+    node ".NET 8" as DotNet {
+        artifact "ASP.NET Core MVC\nTCP 5027" as Web
+    }
+
+    node "Python 3.12 (.venv)" as Python {
+        artifact "FastAPI / Uvicorn\nTCP 8000" as API
+        artifact "Full Fusion V6" as Fusion
+        artifact "Runtime independence guard" as Guard
+    }
+
+    database "SQL Server\nRadiologyConsultAI_FusionV6" as DB
+
+    artifact "27 modelių svoriai" as Weights
+    artifact "3 papildomi artefaktai" as Extra
+    artifact "Modelių konfigūracijos" as Config
+
+    node "NVIDIA RTX 4060\nCUDA 12.8" as GPU
+}
+
+Browser --> Web : HTTP
+Web --> API : HTTP / JSON
+Web --> DB : EF Core
+API --> Fusion
+Guard ..> API
+Fusion --> Weights
+Fusion --> Extra
+Fusion --> Config
+Fusion --> GPU : PyTorch / CUDA
+
+@enduml
