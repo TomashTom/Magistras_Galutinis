@@ -51,7 +51,7 @@ if (-not (Test-Path "$LocalPackages\RUNTIME_EXTRA.zip")) {
     throw "RUNTIME_EXTRA.zip is missing."
 }
 
-Write-Host "`n[1/7] PYTHON ENVIRONMENT"
+Write-Host "`n[1/8] PYTHON ENVIRONMENT"
 
 if (-not (Test-Path $VenvPython)) {
 
@@ -93,7 +93,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "Python environment: PASS"
 
-Write-Host "`n[2/7] INSTALL DEPENDENCIES"
+Write-Host "`n[2/8] INSTALL DEPENDENCIES"
 
 & $VenvPython -m pip install `
     -r "$Tools\requirements_gpu_locked.txt" `
@@ -127,7 +127,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Runtime dependencies and CUDA: PASS"
 
 
-Write-Host "`n[3/7] RESTORE SUPPORT PACKAGE"
+Write-Host "`n[3/8] RESTORE SUPPORT PACKAGE"
 
 & $VenvPython "$Root\reproduce\install_reproduction_support.py" `
     --packages $LocalPackages
@@ -136,7 +136,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Support package restoration failed."
 }
 
-Write-Host "`n[4/7] RESTORE MODEL WEIGHTS"
+Write-Host "`n[4/8] RESTORE MODEL WEIGHTS"
 
 $Stamp = Get-Date -Format "yyyyMMdd_HHmmss_fff"
 $Work = Join-Path $Root "results\setup\runs\$Group-$Stamp"
@@ -168,7 +168,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "System weight installation failed."
 }
 
-Write-Host "`n[5/7] INSTALL RUNTIME ARTIFACTS"
+Write-Host "`n[5/8] INSTALL RUNTIME ARTIFACTS"
 
 & $VenvPython "$Root\reproduce\install_runtime_artifacts.py" `
     --packages $LocalPackages
@@ -177,7 +177,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Runtime artifact installation failed."
 }
 
-Write-Host "`n[6/7] INITIALIZE SYSTEM REGISTRY"
+Write-Host "`n[6/8] INITIALIZE SYSTEM REGISTRY"
 
 $Runtime = Join-Path $App "system_runtime"
 $StatePath = Join-Path $Runtime "system_processes.json"
@@ -209,7 +209,17 @@ else {
 
 Write-Host "System registry: PASS"
 
-Write-Host "`n[7/7] BUILD DOTNET APPLICATION"
+
+Write-Host "`n[7/8] INITIALIZE DATABASE"
+
+$DatabaseInitializer = Join-Path $Root `
+    "08_Sistema\RadiologyConsultAI\deployment_tools\Initialize_Database.ps1"
+
+& $DatabaseInitializer `
+    -Server "." `
+    -Database "RadiologyConsultAI_FusionV6"
+
+Write-Host "`n[8/8] BUILD DOTNET APPLICATION"
 
 $Solution = Get-ChildItem $App -Filter "*.sln" -File |
     Select-Object -First 1

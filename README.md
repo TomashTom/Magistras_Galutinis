@@ -196,3 +196,25 @@ package directory.
 The support archive contains historical configuration,
 annotation and reproduction metadata. Its external
 distribution is pending privacy and licensing review.
+
+### SQL database initialization
+
+Setup.ps1 initializes the local SQL Server database
+RadiologyConsultAI_FusionV6 using Entity Framework Core migrations.
+
+Prerequisites:
+- Local SQL Server instance accessible as `.`.
+- Windows integrated authentication.
+- SQLCMD.
+- Entity Framework CLI 8.0.22.
+
+Install the required CLI if necessary:
+
+    dotnet tool install --global dotnet-ef --version 8.0.22
+
+For an existing database, the default initializer verifies
+migration history without applying changes.
+
+A separate clean verification database was successfully
+created using all 12 migrations, without importing patient
+records or medical cases.

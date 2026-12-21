@@ -196,3 +196,27 @@ Pakete saugomos istorinės konfigūracijos,
 anotacijos ir tyrimų atkūrimo metaduomenys.
 Išorinis platinimas atidėtas iki privatumo
 ir platinimo teisių patikros.
+
+### SQL duomenų bazės inicializavimas
+
+Setup.ps1 inicializuoja vietinę SQL Server duomenų bazę
+RadiologyConsultAI_FusionV6, naudodamas Entity Framework
+Core migracijas.
+
+Reikalavimai:
+- Vietinis SQL Server egzempliorius, pasiekiamas kaip `.`.
+- Windows integruota autentifikacija.
+- SQLCMD.
+- Entity Framework CLI 8.0.22.
+
+Jeigu reikia, įdiekite CLI įrankį:
+
+    dotnet tool install --global dotnet-ef --version 8.0.22
+
+Jeigu duomenų bazė jau egzistuoja, pagal numatytąją
+konfigūraciją tikrinama migracijų istorija, neatliekant
+duomenų bazės pakeitimų.
+
+Atskiroje testavimo duomenų bazėje sėkmingai pritaikytos
+visos 12 migracijų, neimportuojant pacientų duomenų
+ar medicininių atvejų.
