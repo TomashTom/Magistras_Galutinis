@@ -1,0 +1,332 @@
+{
+  "status": "COMPUTED",
+  "validation_manifest_sha256": "e6f8ef5c5d7e3c180c44ac2f32834bf557195fc0cab77e07ecf146d1b0ca346a",
+  "validation_hash_column": "image_sha256",
+  "validation_unique_images": 85,
+  "excluded_unique_images": 11,
+  "threshold": 0.56,
+  "original_results_modified": false,
+  "models_retrained": false,
+  "inference_repeated": false,
+  "test289_expert_validation_completed": false,
+  "test515_candidate_zones_used_as_ground_truth": false,
+  "statistical_significance_tested": false,
+  "source_files": {
+    "TEST212": {
+      "path": "05_End_to_End_vertinimas\\01_TEST212\\NEW\\results\\fusion_v6\\final_test_evaluation\\TEST212\\paired_comparison\\fusion_v2_v6_all_paired_predictions.csv",
+      "sha256": "990471ae40b310c5de84056e2eefb6ecfd513d14754ed97b3b6b0d035ce6f7b0"
+    },
+    "TEST289": {
+      "path": "05_End_to_End_vertinimas\\02_TEST289\\NEW\\results\\fusion_v6\\final_test_evaluation\\TEST_EXTENSION\\TEST_EXTENSION289\\live_evaluation\\case_predictions.csv",
+      "sha256": "b4dfbb1e2a1ac4fb868401dbd525804e1d1be2bb5c5d9b0167c7f70a7843fd9c"
+    },
+    "TEST515": {
+      "path": "05_End_to_End_vertinimas\\04_TEST515\\NEW\\results\\fusion_v6\\final_test_evaluation\\TEST515\\live_evaluation\\case_predictions.csv",
+      "sha256": "6d5f114180475cbdc7274954f013c41aac1746f0b4c9c03836eaf56c706de197"
+    }
+  },
+  "results": [
+    {
+      "dataset": "TEST212",
+      "excluded": 5,
+      "diagnostic": {
+        "before": {
+          "n": 212,
+          "positive": 106,
+          "negative": 106,
+          "tp": 73,
+          "tn": 100,
+          "fp": 6,
+          "fn": 33,
+          "accuracy": 0.8160377358490566,
+          "balanced_accuracy": 0.8160377358490566,
+          "sensitivity": 0.6886792452830188,
+          "specificity": 0.9433962264150944,
+          "precision": 0.9240506329113924,
+          "f1": 0.7891891891891892,
+          "roc_auc": 0.8915984336062656,
+          "pr_auc_ap": 0.920222560089248,
+          "brier": 0.14419677711071072
+        },
+        "after": {
+          "n": 207,
+          "positive": 106,
+          "negative": 101,
+          "tp": 73,
+          "tn": 97,
+          "fp": 4,
+          "fn": 33,
+          "accuracy": 0.821256038647343,
+          "balanced_accuracy": 0.8245376424434896,
+          "sensitivity": 0.6886792452830188,
+          "specificity": 0.9603960396039604,
+          "precision": 0.948051948051948,
+          "f1": 0.7978142076502732,
+          "roc_auc": 0.8956659816925088,
+          "pr_auc_ap": 0.9263933217409323,
+          "brier": 0.14270237525091012
+        }
+      },
+      "zone": {
+        "before": {
+          "eligible_positive": 106,
+          "true_positive": 73,
+          "zone_determined": 73,
+          "zone_correct": 64,
+          "end_to_end_correct": 64,
+          "zone_coverage": 0.6886792452830188,
+          "zone_accuracy_when_determined": 0.8767123287671232,
+          "zone_accuracy_given_tp": 0.8767123287671232,
+          "positive_end_to_end_accuracy": 0.6037735849056604
+        },
+        "after": {
+          "eligible_positive": 106,
+          "true_positive": 73,
+          "zone_determined": 73,
+          "zone_correct": 64,
+          "end_to_end_correct": 64,
+          "zone_coverage": 0.6886792452830188,
+          "zone_accuracy_when_determined": 0.8767123287671232,
+          "zone_accuracy_given_tp": 0.8767123287671232,
+          "positive_end_to_end_accuracy": 0.6037735849056604
+        }
+      },
+      "localization": {
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "dataset": "TEST289",
+      "excluded": 0,
+      "diagnostic": {
+        "before": {
+          "n": 289,
+          "positive": 63,
+          "negative": 226,
+          "tp": 50,
+          "tn": 117,
+          "fp": 109,
+          "fn": 13,
+          "accuracy": 0.5778546712802768,
+          "balanced_accuracy": 0.6556749543475207,
+          "sensitivity": 0.7936507936507936,
+          "specificity": 0.5176991150442478,
+          "precision": 0.31446540880503143,
+          "f1": 0.45045045045045046,
+          "roc_auc": 0.7330383480825958,
+          "pr_auc_ap": 0.5372958765484921,
+          "brier": 0.2996180481515568
+        },
+        "after": {
+          "n": 289,
+          "positive": 63,
+          "negative": 226,
+          "tp": 50,
+          "tn": 117,
+          "fp": 109,
+          "fn": 13,
+          "accuracy": 0.5778546712802768,
+          "balanced_accuracy": 0.6556749543475207,
+          "sensitivity": 0.7936507936507936,
+          "specificity": 0.5176991150442478,
+          "precision": 0.31446540880503143,
+          "f1": 0.45045045045045046,
+          "roc_auc": 0.7330383480825958,
+          "pr_auc_ap": 0.5372958765484921,
+          "brier": 0.2996180481515568
+        }
+      },
+      "zone": {
+        "before": {
+          "eligible_positive": 63,
+          "true_positive": 50,
+          "zone_determined": 47,
+          "zone_correct": 38,
+          "end_to_end_correct": 38,
+          "zone_coverage": 0.746031746031746,
+          "zone_accuracy_when_determined": 0.8085106382978723,
+          "zone_accuracy_given_tp": 0.76,
+          "positive_end_to_end_accuracy": 0.6031746031746031
+        },
+        "after": {
+          "eligible_positive": 63,
+          "true_positive": 50,
+          "zone_determined": 47,
+          "zone_correct": 38,
+          "end_to_end_correct": 38,
+          "zone_coverage": 0.746031746031746,
+          "zone_accuracy_when_determined": 0.8085106382978723,
+          "zone_accuracy_given_tp": 0.76,
+          "positive_end_to_end_accuracy": 0.6031746031746031
+        }
+      },
+      "localization": {
+        "before": {
+          "eligible_positive": 63,
+          "iou_available": 63,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.49072678959367977,
+          "iou50_observed": 0.5396825396825397,
+          "iou50_all_eligible_missing_as_failure": 0.5396825396825397
+        },
+        "after": {
+          "eligible_positive": 63,
+          "iou_available": 63,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.49072678959367977,
+          "iou50_observed": 0.5396825396825397,
+          "iou50_all_eligible_missing_as_failure": 0.5396825396825397
+        }
+      }
+    },
+    {
+      "dataset": "TEST515",
+      "excluded": 6,
+      "diagnostic": {
+        "before": {
+          "n": 515,
+          "positive": 255,
+          "negative": 260,
+          "tp": 235,
+          "tn": 258,
+          "fp": 2,
+          "fn": 20,
+          "accuracy": 0.9572815533980582,
+          "balanced_accuracy": 0.9569381598793363,
+          "sensitivity": 0.9215686274509803,
+          "specificity": 0.9923076923076923,
+          "precision": 0.9915611814345991,
+          "f1": 0.9552845528455285,
+          "roc_auc": 0.9861538461538462,
+          "pr_auc_ap": 0.9890097936908526,
+          "brier": 0.037080422033240905
+        },
+        "after": {
+          "n": 509,
+          "positive": 250,
+          "negative": 259,
+          "tp": 231,
+          "tn": 257,
+          "fp": 2,
+          "fn": 19,
+          "accuracy": 0.9587426326129665,
+          "balanced_accuracy": 0.9581389961389961,
+          "sensitivity": 0.924,
+          "specificity": 0.9922779922779923,
+          "precision": 0.9914163090128756,
+          "f1": 0.9565217391304348,
+          "roc_auc": 0.9861312741312742,
+          "pr_auc_ap": 0.9888777008350077,
+          "brier": 0.03699835194482726
+        }
+      },
+      "zone": {
+        "before": null,
+        "after": null
+      },
+      "localization": {
+        "before": {
+          "eligible_positive": 255,
+          "iou_available": 255,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.7254353491556781,
+          "iou50_observed": 0.9019607843137255,
+          "iou50_all_eligible_missing_as_failure": 0.9019607843137255
+        },
+        "after": {
+          "eligible_positive": 250,
+          "iou_available": 250,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.7274103894518491,
+          "iou50_observed": 0.908,
+          "iou50_all_eligible_missing_as_failure": 0.908
+        }
+      }
+    },
+    {
+      "dataset": "TEST1016",
+      "excluded": 11,
+      "diagnostic": {
+        "before": {
+          "n": 1016,
+          "positive": 424,
+          "negative": 592,
+          "tp": 358,
+          "tn": 475,
+          "fp": 117,
+          "fn": 66,
+          "accuracy": 0.8198818897637795,
+          "balanced_accuracy": 0.8233522437531872,
+          "sensitivity": 0.8443396226415094,
+          "specificity": 0.8023648648648649,
+          "precision": 0.7536842105263157,
+          "f1": 0.796440489432703,
+          "roc_auc": 0.9137198814380416,
+          "pr_auc_ap": 0.9181937905317588,
+          "brier": 0.13410999016770633
+        },
+        "after": {
+          "n": 1005,
+          "positive": 419,
+          "negative": 586,
+          "tp": 354,
+          "tn": 471,
+          "fp": 115,
+          "fn": 65,
+          "accuracy": 0.8208955223880597,
+          "balanced_accuracy": 0.8243115006475681,
+          "sensitivity": 0.8448687350835322,
+          "specificity": 0.8037542662116041,
+          "precision": 0.7547974413646056,
+          "f1": 0.7972972972972973,
+          "roc_auc": 0.913417286404327,
+          "pr_auc_ap": 0.9178675199273586,
+          "brier": 0.13428972013199542
+        }
+      },
+      "zone": {
+        "before": {
+          "eligible_positive": 169,
+          "true_positive": 123,
+          "zone_determined": 120,
+          "zone_correct": 102,
+          "end_to_end_correct": 102,
+          "zone_coverage": 0.7100591715976331,
+          "zone_accuracy_when_determined": 0.85,
+          "zone_accuracy_given_tp": 0.8292682926829268,
+          "positive_end_to_end_accuracy": 0.6035502958579881
+        },
+        "after": {
+          "eligible_positive": 169,
+          "true_positive": 123,
+          "zone_determined": 120,
+          "zone_correct": 102,
+          "end_to_end_correct": 102,
+          "zone_coverage": 0.7100591715976331,
+          "zone_accuracy_when_determined": 0.85,
+          "zone_accuracy_given_tp": 0.8292682926829268,
+          "positive_end_to_end_accuracy": 0.6035502958579881
+        }
+      },
+      "localization": {
+        "before": {
+          "eligible_positive": 318,
+          "iou_available": 318,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.6789364835820747,
+          "iou50_observed": 0.8301886792452831,
+          "iou50_all_eligible_missing_as_failure": 0.8301886792452831
+        },
+        "after": {
+          "eligible_positive": 313,
+          "iou_available": 313,
+          "iou_missing": 0,
+          "mean_iou_observed": 0.6797711984260835,
+          "iou50_observed": 0.8338658146964856,
+          "iou50_all_eligible_missing_as_failure": 0.8338658146964856
+        }
+      }
+    }
+  ]
+}
