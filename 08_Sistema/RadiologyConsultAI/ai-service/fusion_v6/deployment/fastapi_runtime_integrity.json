@@ -1,0 +1,17 @@
+{
+  "version": "6.0",
+  "configuration": {
+    "relative_path": "results/fusion_v6/final_component/fusion_v6_config.json",
+    "sha256": "7dc52f5eac67b828adc1a1645bf71869c058cf982e41c3a48c4161b0d8adbdd4"
+  },
+  "files": {
+    "fusion_v6_final.py": "c74401aa899fc305da44341ce77703eebe9689cd44b3453a9b2788983bfc3f3d",
+    "detector_mix_deployment.py": "6603f03e386e1c0ed7a17eec10771d78301e973b16ce4ec72fdc93a2e663e4bc",
+    "gradcam_mix_deployment.py": "ce38976800a71772fd738e70dd6e3ea9f938e1ed413a3a3c2879361948eb0ad4",
+    "build_final_zone_fusion_features.py": "84f7d82904081ab05769f7096c71dad2a40bb74d532f312cb719164004997976",
+    "evaluate_final_fusion_v6_zones.py": "8a88d9608762313530e604ef6b7f0f9bb58a194e48303bfbd335582501d6eb5c",
+    "results/fusion_v6/final_component/fusion_v6_config.json": "7dc52f5eac67b828adc1a1645bf71869c058cf982e41c3a48c4161b0d8adbdd4"
+  },
+  "regression_cases": 5,
+  "regression_checks": 35
+}

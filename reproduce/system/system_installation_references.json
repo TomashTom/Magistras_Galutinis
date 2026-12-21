@@ -1,0 +1,143 @@
+{
+  "system_name": "RadiologyConsultAI",
+  "method": "Full Fusion V6",
+  "system_root": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI",
+  "documentation": [
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/README.md",
+      "exists": true
+    },
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/README_LT.md",
+      "exists": true
+    },
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/docs/en/SYSTEM_ARCHITECTURE.md",
+      "exists": true
+    },
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/docs/en/SYSTEM_VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/docs/lt/SYSTEM_ARCHITECTURE.md",
+      "exists": true
+    },
+    {
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/docs/lt/SYSTEM_VERIFICATION.md",
+      "exists": true
+    }
+  ],
+  "installation_and_execution_files": [
+    {
+      "filename": "fastapi_runtime_integrity.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/ai-service/fusion_v6/deployment/fastapi_runtime_integrity.json",
+      "system_relative_path": "ai-service/fusion_v6/deployment/fastapi_runtime_integrity.json",
+      "bytes": 926
+    },
+    {
+      "filename": "runtime_config_registry.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/ai-service/fusion_v6/deployment/runtime_config_registry.json",
+      "system_relative_path": "ai-service/fusion_v6/deployment/runtime_config_registry.json",
+      "bytes": 1813
+    },
+    {
+      "filename": "runtime_path_mapping.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/ai-service/fusion_v6/deployment/runtime_path_mapping.json",
+      "system_relative_path": "ai-service/fusion_v6/deployment/runtime_path_mapping.json",
+      "bytes": 48485
+    },
+    {
+      "filename": "requirements_all_locked.txt",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/deployment_tools/requirements_all_locked.txt",
+      "system_relative_path": "deployment_tools/requirements_all_locked.txt",
+      "bytes": 1140
+    },
+    {
+      "filename": "requirements_gpu_locked.txt",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/deployment_tools/requirements_gpu_locked.txt",
+      "system_relative_path": "deployment_tools/requirements_gpu_locked.txt",
+      "bytes": 48
+    },
+    {
+      "filename": "requirements_runtime_locked.txt",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/deployment_tools/requirements_runtime_locked.txt",
+      "system_relative_path": "deployment_tools/requirements_runtime_locked.txt",
+      "bytes": 1092
+    },
+    {
+      "filename": "npm.ps1",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/localization_tools/node/node-v26.15.1-win-x64/npm.ps1",
+      "system_relative_path": "localization_tools/node/node-v26.15.1-win-x64/npm.ps1",
+      "bytes": 1700
+    },
+    {
+      "filename": "npx.ps1",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/localization_tools/node/node-v26.15.1-win-x64/npx.ps1",
+      "system_relative_path": "localization_tools/node/node-v26.15.1-win-x64/npx.ps1",
+      "bytes": 1700
+    },
+    {
+      "filename": "RadiologyConsultAI.Application.csproj",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Application/RadiologyConsultAI.Application.csproj",
+      "system_relative_path": "RadiologyConsultAI.Application/RadiologyConsultAI.Application.csproj",
+      "bytes": 349
+    },
+    {
+      "filename": "RadiologyConsultAI.Domain.csproj",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Domain/RadiologyConsultAI.Domain.csproj",
+      "system_relative_path": "RadiologyConsultAI.Domain/RadiologyConsultAI.Domain.csproj",
+      "bytes": 218
+    },
+    {
+      "filename": "RadiologyConsultAI.Infrastructure.csproj",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Infrastructure/RadiologyConsultAI.Infrastructure.csproj",
+      "system_relative_path": "RadiologyConsultAI.Infrastructure/RadiologyConsultAI.Infrastructure.csproj",
+      "bytes": 944
+    },
+    {
+      "filename": "RadiologyConsultAI.sln",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.sln",
+      "system_relative_path": "RadiologyConsultAI.sln",
+      "bytes": 5304
+    },
+    {
+      "filename": "appsettings.Development.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Web/appsettings.Development.json",
+      "system_relative_path": "RadiologyConsultAI.Web/appsettings.Development.json",
+      "bytes": 127
+    },
+    {
+      "filename": "appsettings.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Web/appsettings.json",
+      "system_relative_path": "RadiologyConsultAI.Web/appsettings.json",
+      "bytes": 347
+    },
+    {
+      "filename": "launchSettings.json",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Web/Properties/launchSettings.json",
+      "system_relative_path": "RadiologyConsultAI.Web/Properties/launchSettings.json",
+      "bytes": 1032
+    },
+    {
+      "filename": "RadiologyConsultAI.Web.csproj",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/RadiologyConsultAI.Web/RadiologyConsultAI.Web.csproj",
+      "system_relative_path": "RadiologyConsultAI.Web/RadiologyConsultAI.Web.csproj",
+      "bytes": 828
+    },
+    {
+      "filename": "Start_System.ps1",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/Start_System.ps1",
+      "system_relative_path": "Start_System.ps1",
+      "bytes": 15651
+    },
+    {
+      "filename": "Stop_System.ps1",
+      "relative_path": "Magistras_Galutinis/08_Sistema/RadiologyConsultAI/Stop_System.ps1",
+      "system_relative_path": "Stop_System.ps1",
+      "bytes": 22637
+    }
+  ],
+  "system_started": false,
+  "clean_clone_installation_verified": false
+}

@@ -1,0 +1,42 @@
+{
+  "fusion": {
+    "relative_path": "results/fusion_v6/final_component/fusion_v6_config.json",
+    "sha256": "7dc52f5eac67b828adc1a1645bf71869c058cf982e41c3a48c4161b0d8adbdd4"
+  },
+  "components": {
+    "CLASSIFIER": {
+      "relative_path": "results/classifier_mix_v1/final_component/classifier_mix_config.json",
+      "sha256": "18c6204875958a4bceb39cba4d8e63430a2100cf27623bd688d4c1fc207ec91f"
+    },
+    "DETECTOR": {
+      "relative_path": "results/detector_mix_v1/final_component/detector_mix_config.json",
+      "sha256": "2baa965a7e7332602b21d0e4b62dbe0cc6c73d5276d9226ba98ebab34f91e03c"
+    },
+    "ANATOMY": {
+      "relative_path": "results/anatomy_mix_v1/final_component/anatomy_mix_config.json",
+      "sha256": "86e90e503068c3e7f7e6e1f5b193e711a017bce37f2e9c30163f34fa0dff8a37"
+    },
+    "GRADCAM": {
+      "relative_path": "results/gradcam_mix_v1/final_component/gradcam_mix_config.json",
+      "sha256": "ec8d77a881633ccca22b77ef47d11a7f0077b12b20049e3642faf06a4da0ed11"
+    }
+  },
+  "frozen_locks": {
+    "CLASSIFIER": {
+      "relative_path": "results/classifier_mix_v1/final_component/_FROZEN.json",
+      "sha256": "fa33f02834a5427fec3b7bb4a24032a395352041e638c67825701b3cccfad27a"
+    },
+    "DETECTOR": {
+      "relative_path": "results/detector_mix_v1/final_component/_FROZEN.json",
+      "sha256": "4219692cb2938753b2d0146bfee38fec79008c3a5bba59d38418a5f7bd3d7155"
+    },
+    "ANATOMY": {
+      "relative_path": "results/anatomy_mix_v1/final_component/_FROZEN.json",
+      "sha256": "2dd459a1b1b367d5f6ee212c7ff1d058195683bb6e9247e8daa1d5956c7aef37"
+    },
+    "GRADCAM": {
+      "relative_path": "results/gradcam_mix_v1/final_component/_FROZEN.json",
+      "sha256": "b5a1c23c2cb08cff0fb9603709377144f92becd9ecd7f8b99b9114ca0a7e9a7b"
+    }
+  }
+}

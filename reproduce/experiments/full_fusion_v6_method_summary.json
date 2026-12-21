@@ -1,0 +1,37 @@
+{
+  "method_name": "Full Fusion V6",
+  "classifier": {
+    "method": "MIX_B",
+    "aggregation": "F1_WEIGHTED",
+    "threshold": 0.56,
+    "model_count": 8
+  },
+  "detector": {
+    "method": "MIX_FULL_HYBRID",
+    "model_count": 4
+  },
+  "anatomy": {
+    "method": "MIX_E",
+    "primary_model": "A7_V5_Refined_V2"
+  },
+  "gradcam": {
+    "method": "CAM_A",
+    "classifier": "V5_DenseNet_D"
+  },
+  "zone_fusion": {
+    "method": "Z08_FULL_EQUAL",
+    "evidence": [
+      "bbox_fraction",
+      "distance_support",
+      "cam_a_top1_inside"
+    ],
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  },
+  "method_modified": false,
+  "summary_based_on_historical_selection": true,
+  "runtime_configuration_binding_verified": false
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "dataset": "TEST212",
+    "program_name": "evaluate_fusion_v6_test212_live.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test212_live.py",
+        "sha256": "149eb92dced1fad8a930ce9542de0d9eacc90cbaa4ee07ab172d44f2f6def056"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST289",
+    "program_name": "evaluate_fusion_v6_test_extension289_amended_live.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test_extension289_amended_live.py",
+        "sha256": "71457f2e40aaba0b755d7d36b5c8015d9c068fb3f2bf7c45f05a07ae23acc72b"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST515",
+    "program_name": "evaluate_fusion_v6_test515_live.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test515_live.py",
+        "sha256": "4c991651db7b2a9db0adc353c3a100ed6acc61395c58d7edb81cd89d25abfe09"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST501",
+    "program_name": "evaluate_fusion_v6_test501.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test501.py",
+        "sha256": "edbdf41330ad8e6d5f42d25e3ef1f9b303dcc86c1325552f60c007599ee503ec"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST1016",
+    "program_name": "evaluate_fusion_v6_test1016.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test1016.py",
+        "sha256": "f0a9e16b15163c85c9e782fd9d744b2c48f7806dfd99de239f9c0670aa302148"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST50",
+    "program_name": "evaluate_fusion_v6_test50.py",
+    "program_candidates": [
+      {
+        "relative_path": "Magistras_Galutinis/04_Pasiulytas_metodas/09_Programinis_kodas/NEW/evaluate_fusion_v6_test50.py",
+        "sha256": "562bd794dedd3602ce68e3fbec5cc2a7d6c15022398e559c957a047d2c5096ed"
+      }
+    ],
+    "program_available": true,
+    "reconstructed_input_compatibility_verified": false
+  },
+  {
+    "dataset": "TEST514",
+    "derived_from": "TEST515",
+    "purpose": "Sensitivity analysis subset",
+    "independent_test_dataset": false
+  },
+  {
+    "dataset": "TEST1015",
+    "derived_from": "TEST1016",
+    "purpose": "Pooled sensitivity analysis subset",
+    "independent_test_dataset": false
+  }
+]

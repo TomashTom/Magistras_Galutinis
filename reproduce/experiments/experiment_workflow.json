@@ -1,0 +1,107 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "name": "DATASET_PREPARATION",
+      "programs": [
+        "reproduce/prepare_datasets.py",
+        "reproduce/prepare_training_datasets.py",
+        "reproduce/prepare_classification_datasets.py",
+        "reproduce/prepare_test50.py"
+      ],
+      "purpose": "Reconstruct historical dataset membership"
+    },
+    {
+      "stage": 2,
+      "name": "MODEL_TRAINING",
+      "registry": "reproduce/models/model_training_links.csv",
+      "purpose": "Historical individual model training",
+      "optional_for_pretrained_evaluation": true
+    },
+    {
+      "stage": 3,
+      "name": "PRETRAINED_WEIGHTS",
+      "programs": [
+        "reproduce/prepare_model_weights.py"
+      ],
+      "purpose": "Restore selected historical checkpoints"
+    },
+    {
+      "stage": 4,
+      "name": "INDIVIDUAL_MODEL_EXPERIMENTS",
+      "components": [
+        "CLASSIFICATION",
+        "DETECTION",
+        "ANATOMY_SEGMENTATION",
+        "GRADCAM"
+      ],
+      "purpose": "Compare individual model performance"
+    },
+    {
+      "stage": 5,
+      "name": "COMPONENT_OPTIMIZATION",
+      "programs": [
+        "reproduce/prepare_optimization_artifacts.py"
+      ],
+      "components": [
+        "CLASSIFIER_MIX",
+        "DETECTOR_MIX",
+        "ANATOMY_MIX",
+        "GRADCAM_MIX",
+        "ZONE_FUSION"
+      ],
+      "purpose": "Recover registered optimization artifacts",
+      "optimization_reexecution_verified": false
+    },
+    {
+      "stage": 6,
+      "name": "FULL_FUSION_V6",
+      "purpose": "Apply the frozen final method"
+    },
+    {
+      "stage": 7,
+      "name": "PRIMARY_AND_ADDITIONAL_EVALUATION",
+      "datasets": [
+        "TEST212",
+        "TEST289",
+        "TEST515",
+        "TEST514"
+      ]
+    },
+    {
+      "stage": 8,
+      "name": "POOLED_EVALUATION",
+      "datasets": [
+        "TEST501",
+        "TEST1016",
+        "TEST1015"
+      ]
+    },
+    {
+      "stage": 9,
+      "name": "ANATOMY_EVALUATION",
+      "datasets": [
+        "TEST50"
+      ]
+    },
+    {
+      "stage": 10,
+      "name": "ERROR_ANALYSIS_AND_METHOD_COMPARISON",
+      "purpose": "Analyze errors and compare historical methods"
+    }
+  ],
+  "limitations": [
+    "Historical training bindings are not fully verified.",
+    "Dataset reconstruction does not guarantee loader compatibility.",
+    "Optimization artifacts were restored without rerunning optimization.",
+    "Anatomy MIX validation membership overlaps TEST212 by 5 images.",
+    "Anatomy MIX validation membership overlaps TEST515 by 6 images.",
+    "TEST289 annotations are not independently expert verified.",
+    "TEST515 positive anatomical zone references are limited.",
+    "TEST50 is an anatomy evaluation subset, not an independent diagnostic test.",
+    "Pooled test sets are not additional independent experiments.",
+    "External weight package availability is not established.",
+    "Clinical validation is not completed."
+  ],
+  "full_reexecution_verified": false
+}
