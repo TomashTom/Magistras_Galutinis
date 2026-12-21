@@ -1,0 +1,68 @@
+# NOTICE
+
+Project: RadiologyConsultAI - Full Fusion V6
+
+Research topic:
+Humerus fracture detection and anatomical localization
+in radiographs using deep learning and model fusion.
+
+Institutional affiliation: VILNIUS TECH
+Year: 2026
+
+## Licensing scope
+
+The selected licensing policy for original project code
+is GNU Affero General Public License version 3 (AGPL-3.0).
+
+Original scientific documentation, tables and figures
+are intended to be licensed under CC BY 4.0, where the
+project rights holders have authority to do so.
+
+Third-party software, datasets, pretrained weights,
+derived weights and annotations are subject to their
+respective applicable licensing conditions.
+
+The root LICENSE file does not grant additional rights
+over third-party materials.
+
+Final institutional ownership and third-party
+redistribution clearance remain pending.
+
+## Research use
+
+This project is a research prototype.
+
+It has not been established as a clinically validated
+medical device and must not be used as a substitute
+for professional medical diagnosis.
+
+## Publication status
+
+Local preparation only.
+
+Final author attribution, institutional intellectual
+property review, privacy review and redistribution
+clearance must be completed before public release.
+
+## Academic authorship
+
+Project author: Tomaš Smolskij
+
+ORCID: https://orcid.org/0009-0004-2708-9217
+
+Scientific supervisor: Justas Trinkūnas
+
+Institution: VILNIUS TECH
+
+Master's study programme: Informacinių sistemų programų inžinerija
+
+See AUTHORS.md and CITATION.cff for additional
+authorship and citation information.
+
+## Reserved Zenodo DOI
+
+10.5281/zenodo.25482633
+
+https://doi.org/10.5281/zenodo.25482633
+
+Status: reserved, not yet published.

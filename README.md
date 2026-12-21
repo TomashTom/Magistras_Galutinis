@@ -218,3 +218,12 @@ migration history without applying changes.
 A separate clean verification database was successfully
 created using all 12 migrations, without importing patient
 records or medical cases.
+
+## Reserved Zenodo DOI
+
+DOI: [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
+
+Version: 1.0.0.
+
+The DOI has been reserved.
+The Zenodo record has not yet been published.
