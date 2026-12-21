@@ -1,0 +1,1095 @@
+@* @model RadiologyConsultAI.Web.ViewModels.Cases.EditMedicalCaseViewModel
+@using RadiologyConsultAI.Domain.Enums
+
+@{
+    ViewData["Title"] = $"Redaguoti atvejį #{Model.Id}";
+}
+
+<style>
+    .case-edit-page {
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    .case-edit-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .case-edit-heading h1 {
+        font-size: 1.6rem;
+        font-weight: 750;
+        margin: 0 0 5px;
+    }
+
+    .case-edit-heading p {
+        color: #64748b;
+        font-size: .83rem;
+        margin: 0;
+    }
+
+    .case-edit-card {
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+    }
+
+    .case-edit-card .form-label {
+        color: #334155;
+        font-size: .85rem;
+        font-weight: 650;
+    }
+
+    .case-edit-card .form-control,
+    .case-edit-card .form-select {
+        border-radius: 9px;
+        min-height: 44px;
+    }
+
+    .case-edit-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 20px;
+        margin-top: 24px;
+    }
+
+    .edit-info {
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 10px;
+        font-size: .78rem;
+        padding: 11px 13px;
+        margin-bottom: 18px;
+    }
+
+    @@media (max-width: 650px) {
+        .case-edit-card {
+            padding: 17px;
+        }
+
+        .case-edit-heading {
+            flex-direction: column;
+        }
+
+        .case-edit-actions {
+            flex-direction: column-reverse;
+        }
+
+        .case-edit-actions .btn {
+            width: 100%;
+        }
+    }
+
+    /* ======================================================
+   X-RAY IMAGE EDIT
+   ====================================================== */
+
+    .xray-edit-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .xray-edit-header {
+        margin-bottom: 15px;
+    }
+
+    .xray-edit-title {
+        font-size: 1rem;
+        font-weight: 750;
+        margin-bottom: 4px;
+        color: #0f172a;
+    }
+
+    .xray-edit-subtitle {
+        font-size: .76rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .xray-edit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .xray-preview-card,
+    .xray-upload-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 13px;
+        background: #f8fafc;
+    }
+
+    .xray-card-label {
+        font-size: .72rem;
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 10px;
+    }
+
+    .xray-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        height: 200px;
+        padding: 10px;
+
+        background: #15191d;
+        border-radius: 9px;
+    }
+
+    .xray-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .xray-file-name {
+        margin-top: 10px;
+        font-size: .67rem;
+        color: #64748b;
+        overflow-wrap: anywhere;
+    }
+
+    .xray-upload-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 200px;
+        padding: 20px;
+
+        border: 2px dashed #cbd5e1;
+        border-radius: 9px;
+
+        background: #fff;
+        cursor: pointer;
+        text-align: center;
+
+        transition: all .15s ease;
+    }
+
+    .xray-upload-zone:hover {
+        border-color: #3b82f6;
+        background: #eff6ff;
+    }
+
+    .xray-upload-icon {
+        font-size: 2rem;
+        color: #3b82f6;
+        margin-bottom: 10px;
+    }
+
+    .xray-upload-text {
+        color: #334155;
+        font-size: .76rem;
+        font-weight: 700;
+    }
+
+    .xray-upload-hint {
+        margin-top: 5px;
+        color: #94a3b8;
+        font-size: .67rem;
+    }
+
+    .xray-new-preview {
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid #dbeafe;
+        border-radius: 9px;
+        background: #fff;
+        text-align: center;
+    }
+
+    .xray-new-preview img {
+        max-width: 100%;
+        max-height: 200px;
+        object-fit: contain;
+    }
+
+    .xray-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        color: #94a3b8;
+        font-size: .75rem;
+    }
+
+    @@media (max-width: 650px) {
+        .xray-edit-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="case-edit-page">
+    <div class="case-edit-heading">
+        <div>
+            <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none small">←
+                Atgal į atvejį</a>
+                <h1 class="mt-2">Redaguoti tyrimo atvejį #@Model.Id</h1>
+                <p>Atnaujinkite tyrimo identifikacinę ir aprašomąją informaciją.</p>
+            </div>
+            <a asp-controller="Cases" asp-action="Index" class="btn btn-outline-secondary btn-sm">Visi atvejai</a>
+        </div>
+
+        <section class="case-edit-card">
+            <div class="edit-info">
+                Keičiami tik atvejo duomenys. Rentgenograma, atliktos DI analizės, konsultacijos ir gydytojo išvados
+                neliečiamos.
+            </div>
+
+            @if (Model.HasAIAnalysis)
+            {
+                <div class="alert alert-warning small">
+                    Šiam atvejui jau atlikta DI analizė. Tyrimo tipo pakeisti neleidžiama.
+                </div>
+            }
+
+            <form asp-controller="Cases" asp-action="Edit" asp-route-id="@Model.Id" method="post"
+                  enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label asp-for="PatientCode" class="form-label">Paciento / tyrimo kodas</label>
+                        <input asp-for="PatientCode" class="form-control" autocomplete="off" />
+                        <span asp-validation-for="PatientCode" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-7">
+                        <label asp-for="Title" class="form-label">Tyrimo atvejo pavadinimas</label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-5">
+                        <label asp-for="StudyType" class="form-label">Tyrimo tipas</label>
+                        @if (Model.HasAIAnalysis)
+                        {
+                            <div class="form-control bg-light">@Model.StudyType</div>
+                            <input asp-for="StudyType" type="hidden" />
+                        }
+                        else
+                        {
+                            <select asp-for="StudyType" asp-items="Html.GetEnumSelectList<StudyType>()"
+                                    class="form-select"></select>
+                        }
+                        <span asp-validation-for="StudyType" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Atvejo aprašymas</label>
+                        <textarea asp-for="Description" class="form-control" rows="5"
+                                  placeholder="Papildoma informacija apie tyrimą..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+                <!-- ===================================================== -->
+                <!-- RENTGENOGRAMOS KEITIMAS                               -->
+                <!-- ===================================================== -->
+
+                <div class="xray-edit-section">
+
+                    <div class="xray-edit-header">
+
+                        <div>
+                            <h3 class="xray-edit-title">
+                                Rentgenogramos keitimas
+                            </h3>
+
+                            <p class="xray-edit-subtitle">
+                                Peržiūrėkite dabartinį tyrimo vaizdą arba pasirinkite naują.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="xray-edit-grid">
+
+                        <!-- DABARTINĖ RENTGENOGRAMA -->
+
+                        <div class="xray-preview-card">
+
+                            <div class="xray-card-label">
+                                Dabartinė rentgenograma
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.CurrentImagePath))
+                            {
+                                <div class="xray-preview">
+
+                                    <img src="@Model.CurrentImagePath" alt="Dabartinė rentgenograma" />
+
+                                </div>
+
+                                <div class="xray-file-name">
+                                    @Model.CurrentImageFileName
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="xray-empty">
+                                    Rentgenograma nepridėta.
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- NAUJA RENTGENOGRAMA -->
+
+                        <div class="xray-upload-card">
+
+                            <div class="xray-card-label">
+                                Nauja rentgenograma
+                            </div>
+
+                            <label for="NewImageFile" class="xray-upload-zone">
+
+                                <div class="xray-upload-icon">
+                                    ＋
+                                </div>
+
+                                <div class="xray-upload-text">
+                                    Pasirinkti naują rentgenogramą
+                                </div>
+
+                                <div class="xray-upload-hint">
+                                    PNG, JPG arba JPEG
+                                </div>
+
+                            </label>
+
+                            <input asp-for="NewImageFile" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                                   class="d-none" id="NewImageFile" />
+
+                            <span asp-validation-for="NewImageFile" class="text-danger small">
+                            </span>
+
+                            <div id="newImagePreviewContainer" class="xray-new-preview d-none">
+
+                                <img id="newImagePreview" alt="Naujos rentgenogramos peržiūra" />
+
+                                <div id="newImageName" class="xray-file-name">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    @if (Model.HasAIAnalysis)
+                    {
+                        <div class="alert alert-warning small mt-3 mb-0">
+
+                            <strong>Dėmesio!</strong>
+
+                            Šiam atvejui jau atlikta DI analizė.
+                            Pakeitus rentgenogramą, ankstesni rezultatai
+                            nebegali būti laikomi naujo vaizdo analize.
+                            Naujam vaizdui reikės atlikti DI analizę iš naujo.
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="case-edit-actions">
+                    <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.Id"
+                       class="btn btn-outline-secondary">Atšaukti</a>
+                    <button type="submit" class="btn btn-primary">Išsaugoti pakeitimus</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    @section Scripts {
+
+        <partial name="_ValidationScriptsPartial" />
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const input = document.getElementById("NewImageFile");
+
+                const previewContainer =
+                    document.getElementById("newImagePreviewContainer");
+
+                const preview =
+                    document.getElementById("newImagePreview");
+
+                const fileName =
+                    document.getElementById("newImageName");
+
+                let previewUrl = null;
+
+                if (!input) {
+                    return;
+                }
+
+                input.addEventListener("change", function () {
+
+                    const file = this.files[0];
+
+                    if (previewUrl) {
+                        URL.revokeObjectURL(previewUrl);
+                        previewUrl = null;
+                    }
+
+                    if (!file) {
+                        previewContainer.classList.add("d-none");
+                        preview.removeAttribute("src");
+                        fileName.textContent = "";
+                        return;
+                    }
+
+                    const allowedTypes = ["image/png", "image/jpeg"];
+
+                    if (!allowedTypes.includes(file.type)) {
+                        alert("Galima pasirinkti tik PNG arba JPG/JPEG failą.");
+                        input.value = "";
+                        previewContainer.classList.add("d-none");
+                        return;
+                    }
+
+                    previewUrl = URL.createObjectURL(file);
+
+                    preview.src = previewUrl;
+
+                    fileName.textContent = file.name;
+
+                    previewContainer.classList.remove("d-none");
+
+                });
+
+            });
+        </script>
+
+    } *@
+
+
+
+@* //v2 *@
+@model RadiologyConsultAI.Web.ViewModels.Cases.EditMedicalCaseViewModel
+@using RadiologyConsultAI.Domain.Enums
+
+@{
+    ViewData["Title"] = L["Cases.Targeted.9521dc26b82a1281", Model.Id].Value;
+}
+
+<style>
+    .case-edit-page {
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    .case-edit-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .case-edit-heading h1 {
+        font-size: 1.6rem;
+        font-weight: 750;
+        margin: 0 0 5px;
+    }
+
+    .case-edit-heading p {
+        color: #64748b;
+        font-size: .83rem;
+        margin: 0;
+    }
+
+    .case-edit-card {
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+    }
+
+    .case-edit-card .form-label {
+        color: #334155;
+        font-size: .85rem;
+        font-weight: 650;
+    }
+
+    .case-edit-card .form-control,
+    .case-edit-card .form-select {
+        border-radius: 9px;
+        min-height: 44px;
+    }
+
+    .case-edit-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 20px;
+        margin-top: 24px;
+    }
+
+    .edit-info {
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 10px;
+        font-size: .78rem;
+        padding: 11px 13px;
+        margin-bottom: 18px;
+    }
+
+    /* ============================================
+       X-RAY EDIT
+       ============================================ */
+
+    .xray-edit-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .xray-edit-header {
+        margin-bottom: 15px;
+    }
+
+    .xray-edit-title {
+        font-size: 1rem;
+        font-weight: 750;
+        margin-bottom: 4px;
+        color: #0f172a;
+    }
+
+    .xray-edit-subtitle {
+        font-size: .76rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .xray-edit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .xray-preview-card,
+    .xray-upload-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 13px;
+        background: #f8fafc;
+    }
+
+    .xray-card-label {
+        font-size: .72rem;
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 10px;
+    }
+
+    .xray-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 200px;
+        padding: 10px;
+        background: #15191d;
+        border-radius: 9px;
+    }
+
+    .xray-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .xray-file-name {
+        margin-top: 10px;
+        font-size: .67rem;
+        color: #64748b;
+        overflow-wrap: anywhere;
+    }
+
+    .xray-upload-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        padding: 20px;
+        border: 2px dashed #cbd5e1;
+        border-radius: 9px;
+        background: #fff;
+        cursor: pointer;
+        text-align: center;
+        transition: all .15s ease;
+    }
+
+    .xray-upload-zone:hover {
+        border-color: #3b82f6;
+        background: #eff6ff;
+    }
+
+    .xray-upload-icon {
+        font-size: 2rem;
+        color: #3b82f6;
+        margin-bottom: 10px;
+    }
+
+    .xray-upload-text {
+        color: #334155;
+        font-size: .76rem;
+        font-weight: 700;
+    }
+
+    .xray-upload-hint {
+        margin-top: 5px;
+        color: #94a3b8;
+        font-size: .67rem;
+    }
+
+    .xray-new-preview {
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid #dbeafe;
+        border-radius: 9px;
+        background: #fff;
+        text-align: center;
+    }
+
+    .xray-new-preview img {
+        max-width: 100%;
+        max-height: 200px;
+        object-fit: contain;
+    }
+
+    .xray-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        color: #94a3b8;
+        font-size: .75rem;
+    }
+
+    .xray-locked {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        padding: 18px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 9px;
+        background: #f1f5f9;
+        text-align: center;
+    }
+
+    .xray-locked-icon {
+        font-size: 1.7rem;
+        color: #94a3b8;
+        margin-bottom: 8px;
+    }
+
+    .xray-locked-title {
+        font-size: .78rem;
+        font-weight: 750;
+        color: #475569;
+    }
+
+    .xray-locked-text {
+        margin-top: 6px;
+        font-size: .69rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    @@media (max-width: 650px) {
+        .case-edit-card {
+            padding: 17px;
+        }
+
+        .case-edit-heading {
+            flex-direction: column;
+        }
+
+        .case-edit-actions {
+            flex-direction: column-reverse;
+        }
+
+        .case-edit-actions .btn {
+            width: 100%;
+        }
+
+        .xray-edit-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="case-edit-page">
+
+    <div class="case-edit-heading">
+        <div>
+            <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none small">
+                ← Atgal į atvejį
+            </a>
+
+            <h1 class="mt-2">
+                Redaguoti tyrimo atvejį #@Model.Id
+            </h1>
+
+            <p>
+                Atnaujinkite tyrimo informaciją ir, jei leidžiama,
+                pakeiskite rentgenogramą.
+            </p>
+        </div>
+
+        <a asp-controller="Cases" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            @L["Global.2f47e48e873c"]
+        </a>
+    </div>
+
+    <section class="case-edit-card">
+
+        <div class="edit-info">
+            Galite atnaujinti tyrimo informaciją.
+            Rentgenogramos pakeitimas leidžiamas tik tada,
+            kai atvejis neturi konsultacijų ar galutinio aprašo.
+            Ankstesnės DI analizės išsaugomos istorijoje.
+        </div>
+
+        @if (Model.HasAIAnalysis)
+        {
+            <div class="alert alert-warning small">
+                Šiam atvejui jau atlikta DI analizė.
+                Tyrimo tipo pakeisti neleidžiama.
+                Pakeitus rentgenogramą, naujam vaizdui reikės
+                atlikti DI analizę iš naujo.
+            </div>
+        }
+
+        <form asp-controller="Cases" asp-action="Edit" asp-route-id="@Model.Id" method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3">
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-5">
+                    <label asp-for="PatientId" class="form-label">@L["Patients.Patient"]</label>
+                    <select asp-for="PatientId" asp-items="ViewBag.PatientOptions" class="form-select">
+                        <option value="">Pasirinkite pacientą iš registro</option>
+                    </select>
+                    <span asp-validation-for="PatientId" class="text-danger small"></span>
+                    <div class="small text-muted mt-1">
+                        Jei paciento nėra, <a asp-controller="Patients" asp-action="Create">sukurkite jį registre</a>.
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <label asp-for="Title" class="form-label">
+                        Tyrimo atvejo pavadinimas
+                    </label>
+
+                    <input asp-for="Title" class="form-control" />
+
+                    <span asp-validation-for="Title" class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="col-md-5">
+                    <label asp-for="StudyType" class="form-label">
+                        @L["Global.a682c20aade3"]
+                    </label>
+
+                    @if (Model.HasAIAnalysis)
+                    {
+                        <div class="form-control bg-light">
+                            @Model.StudyType
+                        </div>
+
+                        <input asp-for="StudyType" type="hidden" />
+                    }
+                    else
+                    {
+                        <select asp-for="StudyType" asp-items="Html.GetEnumSelectList<StudyType>()" class="form-select">
+                        </select>
+                    }
+
+                    <span asp-validation-for="StudyType" class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">
+                        @L["Global.d26fcf9ab507"]
+                    </label>
+
+                    <textarea asp-for="Description" class="form-control" rows="5"
+                              placeholder="Papildoma informacija apie tyrimą...">
+                    </textarea>
+
+                    <span asp-validation-for="Description" class="text-danger small">
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- ============================================
+                 RENTGENOGRAMOS KEITIMAS
+                 ============================================ -->
+
+            <div class="xray-edit-section">
+
+                <div class="xray-edit-header">
+                    <h3 class="xray-edit-title">
+                        Rentgenogramos keitimas
+                    </h3>
+
+                    <p class="xray-edit-subtitle">
+                        Dabartinio vaizdo peržiūra ir naujos
+                        rentgenogramos pasirinkimas.
+                    </p>
+                </div>
+
+                <div class="xray-edit-grid">
+
+                    <!-- DABARTINĖ RENTGENOGRAMA -->
+
+                    <div class="xray-preview-card">
+
+                        <div class="xray-card-label">
+                            Dabartinė rentgenograma
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.CurrentImagePath))
+                        {
+                            <div class="xray-preview">
+                                <img src="@Model.CurrentImagePath" alt="Dabartinė rentgenograma" />
+                            </div>
+
+                            <div class="xray-file-name">
+                                @Model.CurrentImageFileName
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="xray-empty">
+                                Rentgenograma nepridėta.
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- NAUJA RENTGENOGRAMA -->
+
+                    <div class="xray-upload-card">
+
+                        <div class="xray-card-label">
+                            Nauja rentgenograma
+                        </div>
+
+                        @if (Model.CanReplaceImage)
+                        {
+                            <label for="NewImageFile" class="xray-upload-zone">
+
+                                <div class="xray-upload-icon">
+                                    ＋
+                                </div>
+
+                                <div class="xray-upload-text">
+                                    Pasirinkti naują rentgenogramą
+                                </div>
+
+                                <div class="xray-upload-hint">
+                                    PNG, JPG arba JPEG · Iki 10 MB
+                                </div>
+
+                            </label>
+
+                            <input asp-for="NewImageFile" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                                   class="d-none" id="NewImageFile" />
+
+                            <span asp-validation-for="NewImageFile" class="text-danger small">
+                            </span>
+
+                            <div id="newImagePreviewContainer" class="xray-new-preview d-none">
+
+                                <img id="newImagePreview" alt="Naujos rentgenogramos peržiūra" />
+
+                                <div id="newImageName" class="xray-file-name">
+                                </div>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="xray-locked">
+
+                                <div class="xray-locked-icon">
+                                    🔒
+                                </div>
+
+                                <div class="xray-locked-title">
+                                    Rentgenogramos keitimas užrakintas
+                                </div>
+
+                                <div class="xray-locked-text">
+                                    @Model.ImageReplaceBlockReason
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+                @if (Model.HasAIAnalysis && Model.CanReplaceImage)
+                {
+                    <div class="alert alert-warning small mt-3 mb-0">
+
+                        <strong>Dėmesio!</strong>
+
+                        Pakeitus rentgenogramą, ankstesni
+                        DI rezultatai liks susieti su senuoju vaizdu.
+
+                        Naujam vaizdui DI analizę reikės
+                        paleisti iš naujo.
+
+                    </div>
+                }
+
+            </div>
+
+            <!-- ============================================
+                 ACTIONS
+                 ============================================ -->
+
+            <div class="case-edit-actions">
+
+                <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.Id"
+                   class="btn btn-outline-secondary">
+                    @L["Common.Cancel"]
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    @L["Global.ddbea0a389b0"]
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const input =
+                document.getElementById("NewImageFile");
+
+            const previewContainer =
+                document.getElementById("newImagePreviewContainer");
+
+            const preview =
+                document.getElementById("newImagePreview");
+
+            const fileName =
+                document.getElementById("newImageName");
+
+            let previewUrl = null;
+
+            if (!input) {
+                return;
+            }
+
+            input.addEventListener("change", function () {
+
+                const file = this.files[0];
+
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                }
+
+                if (!file) {
+                    previewContainer.classList.add("d-none");
+                    preview.removeAttribute("src");
+                    fileName.textContent = "";
+                    return;
+                }
+
+                const allowedTypes = [
+                    "image/png",
+                    "image/jpeg"
+                ];
+
+                const allowedExtensions = /\.(png|jpe?g)$/i;
+
+                if (!allowedTypes.includes(file.type) ||
+                    !allowedExtensions.test(file.name)) {
+
+                    alert("Leidžiami tik PNG, JPG ir JPEG failai.");
+
+                    input.value = "";
+                    previewContainer.classList.add("d-none");
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+
+                    alert("Failo dydis negali viršyti 10 MB.");
+
+                    input.value = "";
+                    previewContainer.classList.add("d-none");
+                    return;
+                }
+
+                previewUrl = URL.createObjectURL(file);
+
+                preview.src = previewUrl;
+
+                fileName.textContent = file.name;
+
+                previewContainer.classList.remove("d-none");
+            });
+
+            window.addEventListener("beforeunload", function () {
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                }
+            });
+
+        });
+    </script>
+
+}

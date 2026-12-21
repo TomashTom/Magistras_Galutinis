@@ -1,0 +1,1153 @@
+@model RadiologyConsultAI.Web.ViewModels.Cases.CaseDetailsViewModel
+@using System.Text.Json
+@using System.Globalization
+
+@functions {
+    private static string Percent(double? value)
+        => value.HasValue ? value.Value.ToString("P1") : "—";
+
+    private static string ZoneName(string? zone)
+        => zone?.ToLowerInvariant() switch
+        {
+            "proximal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.42263da0ea8d01b3", "Proksimalinė"),
+            "shaft" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Home.Shaft", "Diafizė"),
+            "distal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.44ff85cdd82a3f88", "Distalinė"),
+            _ => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Zone.Undetermined", "Nenustatyta")
+        };
+
+    private static JsonElement ReadDetails(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return default;
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.Clone();
+        }
+        catch (JsonException)
+        {
+            return default;
+        }
+    }
+
+    private static JsonElement Field(JsonElement element, string name)
+        => element.ValueKind == JsonValueKind.Object
+           && element.TryGetProperty(name, out var value)
+            ? value
+            : default;
+
+    private static double? Number(JsonElement element, string name)
+    {
+        var value = Field(element, name);
+
+        return value.ValueKind == JsonValueKind.Number
+            && value.TryGetDouble(out var number)
+                ? number
+                : null;
+    }
+
+    private static string BarWidth(double value)
+        => (Math.Clamp(value, 0, 1) * 100)
+            .ToString("0.##", CultureInfo.InvariantCulture) + "%";
+
+    private static string ModelName(string name)
+        => name.Replace("_", " ")
+               .Replace("ConvNeXtTiny", "ConvNeXt-Tiny")
+               .Replace("EfficientNetV2S", "EfficientNetV2-S")
+               .Replace("SwinTiny", "Swin-Tiny");
+}
+
+@{
+    var data = ReadDetails(Model.FusionDetailsJson);
+
+    var classifiers = Field(
+        data, "individualClassifierProbabilities");
+
+    var zones = Field(data, "zoneScores");
+
+    var detector = Field(data, "detectorConsensus");
+
+    var cam = Field(data, "gradCamDetectorAgreement");
+
+    var positive = Model.FractureDetected == true;
+
+    var definitive = Model.FractureDetected.HasValue;
+
+    var validClassifierCount = 0;
+    var positiveClassifierVotes = 0;
+
+    if (classifiers.ValueKind == JsonValueKind.Object)
+    {
+        foreach (var item in classifiers.EnumerateObject())
+        {
+            if (item.Value.ValueKind == JsonValueKind.Number &&
+                item.Value.TryGetDouble(out var probability) &&
+                double.IsFinite(probability) &&
+                probability >= 0.0 &&
+                probability <= 1.0)
+            {
+                validClassifierCount++;
+
+                if (probability >= 0.50)
+                {
+                    positiveClassifierVotes++;
+                }
+            }
+        }
+    }
+
+    var completeClassifierEvidence =
+        validClassifierCount == 8;
+
+    var suspected =
+        definitive &&
+        !positive &&
+        completeClassifierEvidence &&
+        positiveClassifierVotes > 0;
+
+    var incompleteEvidence =
+        definitive &&
+        !positive &&
+        !completeClassifierEvidence;
+
+    var displayStateClass =
+        !definitive || incompleteEvidence
+            ? "fv6-result-unknown"
+            : positive
+                ? "fv6-result-positive"
+                : suspected
+                    ? "fv6-result-suspected"
+                    : "fv6-result-negative";
+
+    var displayStateKey =
+        !definitive
+            ? "FusionV6.State.Unavailable"
+            : positive
+                ? "FusionV6.State.Detected"
+                : incompleteEvidence
+                    ? "FusionV6.State.Incomplete"
+                    : suspected
+                        ? "FusionV6.State.Suspected"
+                        : "FusionV6.State.NotDetected";
+
+    var support = Number(detector, "support50_count");
+
+    var supportFraction = Number(
+        detector, "support50_fraction");
+
+    var meanIoU = Number(detector, "mean_best_iou");
+
+    var top1 = Field(cam, "top1_inside");
+
+    var zoneNames = new[] { "Proximal", "Shaft", "Distal" };
+
+    var zoneColors = new[] {
+        "#4bb9f5", "#f5d25f", "#4bd2a5"
+    };
+}
+
+<style>
+    .fv6-version {
+        display: inline-block;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: rgba(59,130,246,.10);
+        color: #2563eb;
+        font-size: .66rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .fv6-section {
+        border: 1px solid rgba(148,163,184,.25);
+        border-radius: 10px;
+        padding: 11px 12px;
+        margin-top: 10px;
+    }
+
+    .fv6-section summary {
+        cursor: pointer;
+        font-size: .75rem;
+        font-weight: 650;
+    }
+
+    .fv6-content {
+        margin-top: 12px;
+        font-size: .72rem;
+    }
+
+    .fv6-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin: 7px 0;
+        font-size: .72rem;
+    }
+
+    .fv6-row strong {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fv6-track {
+        height: 7px;
+        border-radius: 5px;
+        background: rgba(148,163,184,.20);
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .fv6-fill {
+        height: 100%;
+        border-radius: 5px;
+    }
+
+    .fv6-caption {
+        font-size: .65rem;
+        opacity: .78;
+        line-height: 1.5;
+        margin: 8px 0;
+    }
+
+    .fv6-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 7px;
+        vertical-align: middle;
+    }
+
+    .fv6-legend-row {
+        margin: 7px 0;
+        font-size: .72rem;
+    }
+    .fv6-result-positive {
+        color: #16a34a !important;
+    }
+
+    .fv6-result-suspected {
+        color: #d97706 !important;
+    }
+
+    .fv6-result-negative {
+        color: #dc2626 !important;
+    }
+
+    .fv6-result-unknown {
+        color: #64748b !important;
+    }
+
+    .fv6-decision-details {
+        margin-top: 12px;
+        font-size: .78rem;
+        line-height: 1.65;
+        color: #334155 !important;
+    }
+
+    .fv6-decision-details strong {
+        color: #1e293b !important;
+        font-weight: 600;
+    }
+
+    .fv6-decision-details .fv6-review-note {
+        color: #475569 !important;
+        opacity: 1 !important;
+    }
+
+    .fv6-decision-details .fv6-suspected-note {
+        color: #92400e !important;
+    }
+
+    .fv6-suspected-note {
+        margin-top: 8px;
+        padding: 10px 12px;
+        border-left: 3px solid #d97706;
+        border-radius: 6px;
+        background: rgba(245,158,11,.10);
+        color: inherit;
+    }
+
+    .fv6-review-note {
+        margin-top: 8px;
+        font-size: .72rem;
+        opacity: .85;
+    }
+
+
+    .fv6-dashboard {
+        --fv6-accent: #475569;
+        --fv6-tint: #f1f5f9;
+        --fv6-border: #cbd5e1;
+
+        border: 1px solid #dce3eb;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #ffffff;
+        color: #1e293b !important;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(15,23,42,.035);
+    }
+
+    .fv6-dashboard.fv6-result-positive {
+        --fv6-accent: #15803d;
+        --fv6-tint: #f0fdf4;
+        --fv6-border: #bbf7d0;
+    }
+
+    .fv6-dashboard.fv6-result-negative {
+        --fv6-accent: #b91c1c;
+        --fv6-tint: #fef2f2;
+        --fv6-border: #fecaca;
+    }
+
+    .fv6-dashboard.fv6-result-suspected {
+        --fv6-accent: #b45309;
+        --fv6-tint: #fffbeb;
+        --fv6-border: #fde68a;
+    }
+
+    .fv6-status-panel {
+        padding: 15px 14px;
+        background: var(--fv6-tint);
+        border-bottom: 1px solid var(--fv6-border);
+    }
+
+    .fv6-status-caption {
+        color: #64748b;
+        font-size: .64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .065em;
+        margin-bottom: 9px;
+    }
+
+    .fv6-status-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        color: var(--fv6-accent);
+        font-size: 1.05rem;
+        font-weight: 750;
+        line-height: 1.35;
+    }
+
+    .fv6-status-dot {
+        display: block;
+        width: 10px;
+        height: 10px;
+        flex: 0 0 10px;
+        margin-top: 6px;
+        border-radius: 50%;
+        background: var(--fv6-accent);
+    }
+
+    .fv6-original-result {
+        color: #475569;
+        font-size: .71rem;
+        margin-top: 10px;
+        line-height: 1.5;
+    }
+
+    .fv6-dashboard-body {
+        padding: 15px 14px;
+    }
+
+    .fv6-score-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: #475569;
+        font-size: .75rem;
+    }
+
+    .fv6-score-heading strong {
+        color: #0f172a;
+        font-size: 1.55rem;
+        font-weight: 750;
+        white-space: nowrap;
+        letter-spacing: -.04em;
+    }
+
+    .fv6-score-track {
+        height: 9px;
+        position: relative;
+        background: #e8edf3;
+        border-radius: 8px;
+        margin: 13px 0 8px;
+    }
+
+    .fv6-score-fill {
+        height: 100%;
+        border-radius: 8px;
+        background: var(--fv6-accent);
+    }
+
+    .fv6-threshold-marker {
+        position: absolute;
+        top: -4px;
+        width: 2px;
+        height: 17px;
+        background: #334155;
+        transform: translateX(-50%);
+    }
+
+    .fv6-scale-labels {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        color: #64748b;
+        font-size: .60rem;
+    }
+
+    .fv6-dashboard-divider {
+        height: 1px;
+        background: #e2e8f0;
+        margin: 15px 0;
+    }
+
+    .fv6-dashboard-heading {
+        color: #64748b;
+        font-size: .64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .055em;
+        margin-bottom: 10px;
+    }
+
+    .fv6-vote-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 8px;
+    }
+
+    .fv6-vote-box {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        border: 1px solid;
+        border-radius: 9px;
+        padding: 10px;
+    }
+
+    .fv6-vote-positive {
+        background: #f0fdf4;
+        border-color: #dcfce7;
+        color: #15803d;
+    }
+
+    .fv6-vote-negative {
+        background: #fef2f2;
+        border-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .fv6-vote-box strong {
+        font-size: 1.3rem;
+        font-weight: 750;
+        line-height: 1.1;
+    }
+
+    .fv6-vote-box strong span {
+        font-size: .78rem;
+        opacity: .7;
+        margin-left: 2px;
+    }
+
+    .fv6-vote-box small {
+        font-size: .68rem;
+        font-weight: 600;
+    }
+
+    .fv6-vote-indicators {
+        display: grid;
+        grid-template-columns: repeat(8,minmax(0,1fr));
+        gap: 5px;
+        margin-top: 12px;
+    }
+
+    .fv6-vote-indicator {
+        height: 6px;
+        border-radius: 4px;
+    }
+
+    .fv6-vote-indicator.is-positive {
+        background: #22c55e;
+    }
+
+    .fv6-vote-indicator.is-negative {
+        background: #ef4444;
+    }
+
+    .fv6-vote-caption {
+        font-size: .61rem;
+        color: #64748b;
+        margin-top: 6px;
+    }
+
+    .fv6-disagreement-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 14px;
+        color: #475569;
+        font-size: .72rem;
+    }
+
+    .fv6-disagreement-row strong {
+        background: #f1f5f9;
+        border-radius: 6px;
+        padding: 4px 8px;
+        color: #334155;
+        font-weight: 700;
+    }
+
+    .fv6-dashboard-warning {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 12px;
+        font-size: .70rem;
+        line-height: 1.6;
+    }
+
+    .fv6-unavailable {
+        background: #f8fafc;
+        color: #64748b;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: .72rem;
+    }
+
+    .fv6-dashboard-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px 14px;
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #475569;
+    }
+
+    .fv6-info-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 0 0 19px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: .75rem;
+        font-weight: 700;
+    }
+
+    .fv6-dashboard-footer strong {
+        display: block;
+        font-size: .72rem;
+        color: #334155;
+        margin-bottom: 3px;
+    }
+
+    .fv6-dashboard-footer small {
+        display: block;
+        font-size: .65rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+
+    .fv6-agreement-panel {
+        margin-top: 13px;
+        padding: 11px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        background: #f8fafc;
+        color: #334155 !important;
+    }
+
+    .fv6-agreement-label {
+        font-size: .67rem;
+        color: #64748b !important;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    .fv6-agreement-value {
+        color: #1e293b !important;
+        font-size: .79rem;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    .fv6-agreement-caption {
+        color: #64748b !important;
+        font-size: .65rem;
+        line-height: 1.5;
+        margin-top: 5px;
+    }
+
+    .fv6-zone-card {
+        padding: 13px 15px;
+        border: 1px solid #dce3eb;
+        border-radius: 12px;
+        background: #f8fafc;
+        margin-bottom: 12px;
+    }
+
+    .fv6-zone-label {
+        color: #475569 !important;
+        font-size: .73rem;
+        margin-bottom: 6px;
+    }
+
+    .fv6-zone-value {
+        color: #1e293b !important;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .fv6-dashboard .fv6-vote-box small {
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+</style>
+
+<span class="fv6-version">
+    @(Model.ModelVersion ?? "Full Fusion V6.0")
+</span>
+
+<p class="v3-meaning-head">
+    @L["VisibleUI.a4c98431b2cadfab"]
+</p>
+
+<div class="fv6-dashboard @displayStateClass">
+
+    <div class="fv6-status-panel">
+        <div class="fv6-status-caption">
+            @L["Global.d7d95e259a3b"]
+        </div>
+
+        <div class="fv6-status-title">
+            <span class="fv6-status-dot"></span>
+            <span>@L[displayStateKey]</span>
+        </div>
+
+        @if (suspected)
+        {
+            <div class="fv6-original-result">
+                <strong>@L["FusionV6.OriginalDecision"]:</strong>
+                @L["FusionV6.State.NotDetected"]
+            </div>
+        }
+    </div>
+
+    <div class="fv6-dashboard-body">
+
+        <div class="fv6-score-heading">
+            <span>@L["FusionV6.Dashboard.EnsembleScore"]</span>
+            <strong>@Percent(Model.FractureProbability)</strong>
+        </div>
+
+        @if (Model.FractureProbability.HasValue &&
+             Model.ClassificationThreshold.HasValue)
+        {
+            <div class="fv6-score-track">
+                <div class="fv6-score-fill"
+                     style="width:@BarWidth(Model.FractureProbability.Value)">
+                </div>
+
+                <div class="fv6-threshold-marker"
+                     style="left:@BarWidth(Model.ClassificationThreshold.Value)">
+                </div>
+            </div>
+
+            <div class="fv6-scale-labels">
+                <span>0 %</span>
+                <span>
+                    @L["FusionV6.Dashboard.Threshold"]:
+                    @Percent(Model.ClassificationThreshold)
+                </span>
+                <span>100 %</span>
+            </div>
+        }
+
+        <div class="fv6-dashboard-divider"></div>
+
+        <div class="fv6-dashboard-heading">
+            @L["FusionV6.Dashboard.ClassifierVotes"]
+        </div>
+
+        @if (completeClassifierEvidence)
+        {
+            <div class="fv6-vote-grid">
+
+                <div class="fv6-vote-box fv6-vote-positive">
+                    <strong>@positiveClassifierVotes<span>/8</span></strong>
+                    <small>@L["FusionV6.Dashboard.Positive"]</small>
+                </div>
+
+                <div class="fv6-vote-box fv6-vote-negative">
+                    <strong>@(8 - positiveClassifierVotes)<span>/8</span></strong>
+                    <small>@L["FusionV6.Dashboard.Negative"]</small>
+                </div>
+
+            </div>
+
+            <div class="fv6-vote-indicators" aria-hidden="true">
+                @for (var vote = 0; vote < 8; vote++)
+                {
+                    <span class="fv6-vote-indicator @(vote < positiveClassifierVotes ? "is-positive" : "is-negative")"></span>
+                }
+            </div>
+
+            <div class="fv6-vote-caption">
+                @L["FusionV6.Dashboard.VoteThreshold"]
+            </div>
+        }
+        else
+        {
+            <div class="fv6-unavailable">
+                @L["FusionV6.IncompleteEvidence"]
+            </div>
+        }
+
+        <div class="fv6-agreement-panel">
+
+    <div class="fv6-agreement-label">
+        @L["FusionV6.Dashboard.Agreement"]
+    </div>
+
+    @if (completeClassifierEvidence)
+    {
+        if (positiveClassifierVotes == 0 ||
+            positiveClassifierVotes == 8)
+        {
+            <div class="fv6-agreement-value">
+                @L["FusionV6.Dashboard.Unanimous"]
+            </div>
+        }
+        else if (positiveClassifierVotes == 4)
+        {
+            <div class="fv6-agreement-value">
+                @L["FusionV6.Dashboard.EqualVotes"]
+            </div>
+        }
+        else
+        {
+            <div class="fv6-agreement-value">
+                @L["FusionV6.Dashboard.MajorityVotes"]:
+                @Math.Max(
+                    positiveClassifierVotes,
+                    8 - positiveClassifierVotes
+                ) / 8
+            </div>
+        }
+
+        <div class="fv6-agreement-caption">
+            @L["FusionV6.Dashboard.AgreementExplanation"]
+        </div>
+    }
+    else
+    {
+        <div class="fv6-agreement-caption">
+            @L["FusionV6.IncompleteEvidence"]
+        </div>
+    }
+
+</div>
+
+        @if (suspected)
+        {
+            <div class="fv6-dashboard-warning">
+                @L["FusionV6.SuspectedExplanation"]
+            </div>
+        }
+
+    </div>
+
+    <div class="fv6-dashboard-footer">
+        <span class="fv6-info-icon" aria-hidden="true">i</span>
+
+        <div>
+            <strong>@L["FusionV6.Dashboard.Review"]</strong>
+            <small>@L["FusionV6.Dashboard.NotDiagnosis"]</small>
+        </div>
+    </div>
+
+</div>
+<div class="fv6-zone-card">
+    <div class="fv6-zone-label">
+        @L["Global.656298f9b87f"]
+    </div>
+
+    <div class="fv6-zone-value">
+        @(positive
+            ? ZoneName(Model.DetectedZone)
+            : definitive
+                ? L["Common.NotApplicable"].Value
+                : L["FusionV6.State.Unavailable"].Value)
+    </div>
+</div>
+<div id="rcTechnicalMetrics" class="ai-grid">
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            @L["Global.cf8083728aa5"]
+        </div>
+        <div class="ai-metric-value">
+            @Percent(Model.DetectionConfidence)
+        </div>
+        <div class="fv6-caption">
+            MIX_FULL_HYBRID
+        </div>
+    </div>
+
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            @L["Global.b660a404508e"]
+        </div>
+        <div class="ai-metric-value">
+            @(positive
+                ? Percent(Model.ZoneConfidence)
+                : "—")
+        </div>
+        <div class="fv6-caption">
+            @L["Clinical.Visible.848ea30ca9bb1243"]
+        </div>
+    </div>
+
+</div>
+
+<div class="fv6-section" id="rcTechnicalConsensus">
+
+    <div class="model-comparison-title">
+        @L["Global.c3d4ff898755"]
+    </div>
+
+    <div class="fv6-row">
+        <span>@L["Clinical.Visible.f7eedc398a744061"]</span>
+        <strong>@Percent(Model.ModelDisagreementScore)</strong>
+    </div>
+
+    @if (Model.ModelDisagreementScore.HasValue)
+    {
+        <div class="fv6-track">
+            <div class="fv6-fill"
+                 style="width:@BarWidth(Model.ModelDisagreementScore.Value);background:#f59e0b;">
+            </div>
+        </div>
+    }
+
+    <div class="fv6-row">
+        <span>@L["Clinical.Visible.f799b4bacb401e1e"]</span>
+        <strong>
+            @(support.HasValue ? $"{support.Value:0}/4" : "—")
+        </strong>
+    </div>
+
+    <div class="fv6-row">
+        <span>@L["Clinical.Visible.5abc089e09ec88d8"]</span>
+        <strong>
+            @(top1.ValueKind == JsonValueKind.True
+                ? L["Common.Yes"].Value
+                : top1.ValueKind == JsonValueKind.False
+                    ? L["Common.No"].Value
+                    : "—")
+        </strong>
+    </div>
+
+    <p class="fv6-caption">
+        @L["Clinical.Visible.930ac19a560f74c7"]
+    </p>
+
+</div>
+
+@if (!positive && definitive && Model.LocalizationAvailable == true)
+{
+    <div class="doctor-ai-guide neutral">
+        <strong>@L["FusionV6.BBox.CandidateRegion"]</strong>
+<div style="margin-top:6px;">
+    @L["FusionV6.BBox.LocalizationScore"]:
+    <strong>@Percent(Model.DetectionConfidence)</strong>
+</div>
+<div style="margin-top:5px;font-size:.72rem;">
+    @L["FusionV6.BBox.ScoreExplanation"]
+</div>
+        <p>
+            Detektoriai nustatė galimą lokalizaciją, tačiau
+            klasifikatorių ansamblis neaptiko lūžio požymių.
+            Pažymėta sritis nėra patvirtintas lūžis.
+        </p>
+    </div>
+}
+
+<div id="rcTechnicalDetails">
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.8387fd0c7de1837f"]</summary>
+
+    <div class="fv6-content">
+
+        @for (int i = 0; i < zoneNames.Length; i++)
+        {
+            var score = Number(zones, zoneNames[i]);
+
+            <div class="fv6-row">
+                <span>@ZoneName(zoneNames[i])</span>
+                <strong>@Percent(score)</strong>
+            </div>
+
+            @if (score.HasValue)
+            {
+                <div class="fv6-track">
+                    <div class="fv6-fill"
+                         style="width:@BarWidth(score.Value);background:@zoneColors[i];">
+                    </div>
+                </div>
+            }
+        }
+
+        <p class="fv6-caption">
+            @L["Clinical.Visible.43cf0ab6747fd601"]
+        </p>
+
+        @if (!positive)
+        {
+            <p class="fv6-caption">
+                Neigiamo klasifikavimo atveju zonų įverčiai
+                pateikiami tik kaip papildoma lokalizacijos informacija.
+            </p>
+        }
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.c36e3b3b56f012da"]</summary>
+
+    <div class="fv6-content">
+
+        @if (classifiers.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var item in classifiers.EnumerateObject())
+            {
+                if (item.Value.ValueKind != JsonValueKind.Number)
+                    continue;
+
+                var score = item.Value.GetDouble();
+
+                <div class="fv6-row">
+                    <span>@ModelName(item.Name)</span>
+                    <strong>@Percent(score)</strong>
+                </div>
+
+                <div class="fv6-track">
+                    <div class="fv6-fill"
+                         style="width:@BarWidth(score);background:#3b82f6;">
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Individualių modelių duomenų nėra.</p>
+        }
+
+        <p class="fv6-caption">
+            Atskirų modelių išvesties įverčiai.
+            Galutinis sprendimas gaunamas naudojant MIX_B.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.9fa0b9d9d32fb489"]</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>@L["Clinical.Visible.0478363d67b2ee0a"]</span>
+            <strong>@(Model.DetectorCandidateCount?.ToString() ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>@L["Clinical.Visible.0ed927057051cad5"]</span>
+            <strong>@Percent(supportFraction)</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>@L["Clinical.Visible.0b4379018d983818"]</span>
+            <strong>@Percent(meanIoU)</strong>
+        </div>
+
+        <p class="fv6-caption">
+            @L["Clinical.Visible.29ff6717771ba309"]
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.dd8db97e52307bae"]</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>Top-3 taškų palaikymas</span>
+            <strong>@Percent(Number(cam, "top3_support"))</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Top-5 taškų palaikymas</span>
+            <strong>@Percent(Number(cam, "top5_support"))</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Aktyvacijos energija stačiakampyje</span>
+            <strong>@Percent(Number(cam, "energy_inside_bbox"))</strong>
+        </div>
+
+        <p class="fv6-caption">
+            CAM_A parodo modelio aktyvacijos sritis.
+            Tai nėra tiesioginė lūžio segmentacija.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.aac193f111219d20"]</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#4bb9f5;"></span>
+            Proksimalinė žastikaulio zona
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#f5d25f;"></span>
+            @L["Zone.Shaft"]
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#4bd2a5;"></span>
+            Distalinė žastikaulio zona
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#ff4b55;"></span>
+            Lokalizacija esant teigiamam DI sprendimui
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#ffc850;"></span>
+            Kandidatė sritis esant neigiamam DI sprendimui
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:white;border:1px solid #64748b;"></span>
+            Penki stipriausi Grad-CAM taškai
+        </div>
+
+        <p class="fv6-caption">
+            Šiltos spalvos žymi Grad-CAM aktyvaciją.
+            Anatominių kaukių kontūrai vizualiai glodinami,
+            o silpnos CAM aktyvacijos prislopinamos tik atvaizdavimo metu.
+            Skaičiavimams naudojami nepakeisti modelių rezultatai.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>@L["Clinical.Visible.4d2f6578e32a1e8e"]</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>@L["Global.aabb6c44a65c"]</span>
+            <strong>@(Model.ClassifierMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>@L["VisibleUI.05b45bfe4bc8b3fb"]</span>
+            <strong>@(Model.DetectorMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>@L["Global.669170d50df0"]</span>
+            <strong>@(Model.AnatomyMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>@L["Global.d1a43a57aeed"]</span>
+            <strong>@(Model.GradCamMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Zonų derinimas</span>
+            <strong>@(Model.ZoneMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Algoritmo vykdymo trukmė</span>
+            <strong>
+                @(Model.TotalInferenceMs.HasValue
+                    ? $"{Model.TotalInferenceMs.Value / 1000:F2} s"
+                    : "—")
+            </strong>
+        </div>
+
+    </div>
+</details>
+
+<details class="doctor-ai-legend">
+    <summary>@L["Clinical.Visible.18ba7eccabbad5fb"]</summary>
+
+    <p>
+        <strong>Klasifikavimo įvertis:</strong>
+        nėra kalibruota klinikinė lūžio tikimybė.
+    </p>
+
+    <p>
+        <strong>Lokalizacijos įvertis:</strong>
+        nėra diagnozės patikimumo procentas.
+    </p>
+
+    <p>
+        <strong>Anatominės zonos įvertis:</strong>
+        normalizuotas kelių metodų derinimo rezultatas.
+    </p>
+</details>
+
+</div>
+
+<div class="clinical-note">
+    @L["VisibleUI.8e50efb80653b505"]
+</div>
+
+@if (Model.AICompletedAt.HasValue)
+{
+    <div class="text-muted mt-2" style="font-size:.61rem;">
+        Analizė atlikta:
+        @(Model.AICompletedAt.Value
+            .ToLocalTime()
+            .ToString("yyyy-MM-dd HH:mm"))
+    </div>
+}

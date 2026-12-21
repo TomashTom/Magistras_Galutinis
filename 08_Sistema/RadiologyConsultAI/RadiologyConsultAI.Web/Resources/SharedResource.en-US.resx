@@ -1,0 +1,3387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Localization.Ready" xml:space="preserve">
+    <value>Localization is working</value>
+  </data>
+  <data name="Language.Label" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Language.Lithuanian" xml:space="preserve">
+    <value>Lithuanian</value>
+  </data>
+  <data name="Language.English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Common.Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common.Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common.Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common.NotAvailable" xml:space="preserve">
+    <value>No data available</value>
+  </data>
+  <data name="Common.NotApplicable" xml:space="preserve">
+    <value>Not applicable</value>
+  </data>
+  <data name="Diagnosis.Positive" xml:space="preserve">
+    <value>Fracture detected</value>
+  </data>
+  <data name="Diagnosis.Negative" xml:space="preserve">
+    <value>No fracture detected</value>
+  </data>
+  <data name="Zone.Proximal" xml:space="preserve">
+    <value>Proximal humerus</value>
+  </data>
+  <data name="Zone.Shaft" xml:space="preserve">
+    <value>Humeral shaft</value>
+  </data>
+  <data name="Zone.Distal" xml:space="preserve">
+    <value>Distal humerus</value>
+  </data>
+  <data name="Zone.Uncertain" xml:space="preserve">
+    <value>Undetermined zone</value>
+  </data>
+  <data name="Metric.Accuracy" xml:space="preserve">
+    <value>Accuracy</value>
+  </data>
+  <data name="Metric.Sensitivity" xml:space="preserve">
+    <value>Sensitivity</value>
+  </data>
+  <data name="Metric.Specificity" xml:space="preserve">
+    <value>Specificity</value>
+  </data>
+  <data name="Metric.Precision" xml:space="preserve">
+    <value>Precision</value>
+  </data>
+  <data name="Metric.Disagreement" xml:space="preserve">
+    <value>Model disagreement</value>
+  </data>
+  <data name="Nav.Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Nav.Project" xml:space="preserve">
+    <value>About the project</value>
+  </data>
+  <data name="Nav.Doctor" xml:space="preserve">
+    <value>Physician</value>
+  </data>
+  <data name="Nav.DoctorWorkspace" xml:space="preserve">
+    <value>PHYSICIAN WORKSPACE</value>
+  </data>
+  <data name="Nav.Research" xml:space="preserve">
+    <value>MASTER'S RESEARCH</value>
+  </data>
+  <data name="Nav.NewStudy" xml:space="preserve">
+    <value>New study</value>
+  </data>
+  <data name="Nav.Unassigned" xml:space="preserve">
+    <value>Unassigned studies</value>
+  </data>
+  <data name="Nav.Patients" xml:space="preserve">
+    <value>Patients</value>
+  </data>
+  <data name="Nav.SystemTitle" xml:space="preserve">
+    <value>RADIOLOGY STUDY SYSTEM</value>
+  </data>
+  <data name="Nav.Maintenance" xml:space="preserve">
+    <value>SYSTEM ADMINISTRATION</value>
+  </data>
+  <data name="Nav.Researcher" xml:space="preserve">
+    <value>Researcher</value>
+  </data>
+  <data name="Nav.Methodology" xml:space="preserve">
+    <value>Research methodology</value>
+  </data>
+  <data name="Nav.Audit" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="Nav.AllCases" xml:space="preserve">
+    <value>All study cases</value>
+  </data>
+  <data name="Nav.Detectors" xml:space="preserve">
+    <value>Detector comparison</value>
+  </data>
+  <data name="Nav.Analysis" xml:space="preserve">
+    <value>AI analysis and consultations</value>
+  </data>
+  <data name="Nav.Statistics" xml:space="preserve">
+    <value>AI analysis statistics</value>
+  </data>
+  <data name="Nav.Experiments" xml:space="preserve">
+    <value>Experimental results</value>
+  </data>
+  <data name="Nav.AnalysisDesc" xml:space="preserve">
+    <value>Open a study case, run AI analysis, review the results and prepare a physician's report.</value>
+  </data>
+  <data name="Nav.ExperimentsDesc" xml:space="preserve">
+    <value>Experiments on classification, detection, segmentation, Grad-CAM and integrated methods.</value>
+  </data>
+  <data name="Nav.WorkflowDesc" xml:space="preserve">
+    <value>AI analysis, consultations and final reports are managed within the selected study case.</value>
+  </data>
+  <data name="Nav.DetectorsDesc" xml:space="preserve">
+    <value>Evaluation results, charts and localization metrics for individual detectors and their ensembles.</value>
+  </data>
+  <data name="Nav.PatientsDesc" xml:space="preserve">
+    <value>Patient records, study history and new radiology cases.</value>
+  </data>
+  <data name="Nav.StatisticsDesc" xml:space="preserve">
+    <value>Full Fusion V6 analysis results, model decisions and disagreement.</value>
+  </data>
+  <data name="Nav.MethodologyDesc" xml:space="preserve">
+    <value>Research workflow, methods, model architectures and their integration.</value>
+  </data>
+  <data name="Nav.StatisticsNote" xml:space="preserve">
+    <value>This section presents operational system data rather than thesis test metrics.</value>
+  </data>
+  <data name="Nav.ResearchNote" xml:space="preserve">
+    <value>This section presents the research experiments and their results.</value>
+  </data>
+  <data name="Nav.AuditDesc" xml:space="preserve">
+    <value>Review system actions and recorded events.</value>
+  </data>
+  <data name="Nav.NewStudyDesc" xml:space="preserve">
+    <value>Create a new study case and upload a radiograph.</value>
+  </data>
+  <data name="Nav.UnassignedDesc" xml:space="preserve">
+    <value>Studies awaiting assignment to a patient record.</value>
+  </data>
+  <data name="Nav.ProjectDesc" xml:space="preserve">
+    <value>Research objectives, data sources, selected architecture and conclusions.</value>
+  </data>
+  <data name="Nav.AllCasesDesc" xml:space="preserve">
+    <value>All radiology studies and their current status.</value>
+  </data>
+  <data name="Nav.OpenNavigation" xml:space="preserve">
+    <value>Open navigation</value>
+  </data>
+  <data name="Nav.MainNavigation" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Home.Eyebrow" xml:space="preserve">
+    <value>ARTIFICIAL INTELLIGENCE IN RADIOLOGY</value>
+  </data>
+  <data name="Home.Title1" xml:space="preserve">
+    <value>Humeral fracture classification</value>
+  </data>
+  <data name="Home.Title2" xml:space="preserve">
+    <value>in radiographs</value>
+  </data>
+  <data name="Home.Title3" xml:space="preserve">
+    <value>using neural network methods</value>
+  </data>
+  <data name="Home.Description" xml:space="preserve">
+    <value>RadiologyConsultAI assists physicians in detecting potential humeral fractures, identifying their anatomical location and interpreting the AI assessment.</value>
+  </data>
+  <data name="Home.NewStudy" xml:space="preserve">
+    <value>New study</value>
+  </data>
+  <data name="Home.ViewStudies" xml:space="preserve">
+    <value>View studies</value>
+  </data>
+  <data name="Home.Ensembles" xml:space="preserve">
+    <value>Neural network ensembles</value>
+  </data>
+  <data name="Home.ExplainableAI" xml:space="preserve">
+    <value>Explainable AI</value>
+  </data>
+  <data name="Home.DecisionSupport" xml:space="preserve">
+    <value>Clinical decision support</value>
+  </data>
+  <data name="Home.HumerusAnalysis" xml:space="preserve">
+    <value>HUMERUS ANALYSIS</value>
+  </data>
+  <data name="Home.AI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="Home.Proximal" xml:space="preserve">
+    <value>Proximal humerus</value>
+  </data>
+  <data name="Home.Shaft" xml:space="preserve">
+    <value>Humeral shaft</value>
+  </data>
+  <data name="Home.Distal" xml:space="preserve">
+    <value>Distal humerus</value>
+  </data>
+  <data name="Home.PossibleFracture" xml:space="preserve">
+    <value>Potential fracture site</value>
+  </data>
+  <data name="Home.AnalysisPrinciple" xml:space="preserve">
+    <value>AI analysis principle</value>
+  </data>
+  <data name="Home.Illustration" xml:space="preserve">
+    <value>Schematic illustration</value>
+  </data>
+  <data name="Home.Detection" xml:space="preserve">
+    <value>Fracture detection</value>
+  </data>
+  <data name="Home.DetectionDesc" xml:space="preserve">
+    <value>Automated radiograph analysis.</value>
+  </data>
+  <data name="Home.Localization" xml:space="preserve">
+    <value>Anatomical localization</value>
+  </data>
+  <data name="Home.LocalizationDesc" xml:space="preserve">
+    <value>Identification of the potential fracture site and anatomical region.</value>
+  </data>
+  <data name="Home.ExplanationDesc" xml:space="preserve">
+    <value>Visual explanation of the AI assessment.</value>
+  </data>
+  <data name="Home.WorkflowEyebrow" xml:space="preserve">
+    <value>FROM IMAGE TO REPORT</value>
+  </data>
+  <data name="Home.HowItWorks" xml:space="preserve">
+    <value>How does the system work?</value>
+  </data>
+  <data name="Home.FourStages" xml:space="preserve">
+    <value>Four main stages of the study</value>
+  </data>
+  <data name="Home.Upload" xml:space="preserve">
+    <value>Radiograph upload</value>
+  </data>
+  <data name="Home.UploadDesc" xml:space="preserve">
+    <value>The patient's radiograph is uploaded.</value>
+  </data>
+  <data name="Home.AIAnalysis" xml:space="preserve">
+    <value>Artificial intelligence analysis</value>
+  </data>
+  <data name="Home.FractureSigns" xml:space="preserve">
+    <value>Fracture signs</value>
+  </data>
+  <data name="Home.FractureQuestion" xml:space="preserve">
+    <value>Are there signs of a fracture?</value>
+  </data>
+  <data name="Home.FractureLocation" xml:space="preserve">
+    <value>Fracture location</value>
+  </data>
+  <data name="Home.LocationQuestion" xml:space="preserve">
+    <value>Where is the potential fracture?</value>
+  </data>
+  <data name="Home.Anatomy" xml:space="preserve">
+    <value>Anatomical analysis</value>
+  </data>
+  <data name="Home.AnatomyQuestion" xml:space="preserve">
+    <value>Which part of the humerus?</value>
+  </data>
+  <data name="Home.AttentionQuestion" xml:space="preserve">
+    <value>Which regions are important to the AI?</value>
+  </data>
+  <data name="Home.IntegratedAssessment" xml:space="preserve">
+    <value>Integrated AI assessment</value>
+  </data>
+  <data name="Home.IntegratedDesc" xml:space="preserve">
+    <value>Preliminary assessment of the fracture and its location.</value>
+  </data>
+  <data name="Home.PhysicianReview" xml:space="preserve">
+    <value>Physician review</value>
+  </data>
+  <data name="Home.PhysicianDesc" xml:space="preserve">
+    <value>Review of results and preparation of the final report.</value>
+  </data>
+  <data name="Home.DecisionNote" xml:space="preserve">
+    <value>Artificial intelligence supports decision-making. The physician provides the final report.</value>
+  </data>
+  <data name="Home.Disclaimer" xml:space="preserve">
+    <value>Research prototype. Clinical validation has not been performed. AI does not replace physician judgment.</value>
+  </data>
+  <data name="Home.MoreResearch" xml:space="preserve">
+    <value>More about the research →</value>
+  </data>
+  <data name="Home.IllustrationLabel" xml:space="preserve">
+    <value>Schematic illustration of humerus analysis</value>
+  </data>
+  <data name="Patients.CompareSubtitle" xml:space="preserve">
+    <value>· Two studies of the same patient</value>
+  </data>
+  <data name="Patients.BackRecord" xml:space="preserve">
+    <value>← Back to patient record</value>
+  </data>
+  <data name="Patients.AddPatient" xml:space="preserve">
+    <value>+ New patient</value>
+  </data>
+  <data name="Patients.AddStudy" xml:space="preserve">
+    <value>+ New study case</value>
+  </data>
+  <data name="Patients.DisagreementWarning" xml:space="preserve">
+    <value>⚠ AI model disagreement</value>
+  </data>
+  <data name="Patients.DisagreementDescription" xml:space="preserve">
+    <value>⚠ AI models disagree on this study. Additional physician review is required.</value>
+  </data>
+  <data name="Patients.Segmentation" xml:space="preserve">
+    <value>Anatomical segmentation</value>
+  </data>
+  <data name="Patients.Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Patients.OpenFullCase" xml:space="preserve">
+    <value>Open full study record</value>
+  </data>
+  <data name="Patients.CompletedAnalyses" xml:space="preserve">
+    <value>Completed AI analyses (cases)</value>
+  </data>
+  <data name="Patients.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Patients.Case" xml:space="preserve">
+    <value>Case</value>
+  </data>
+  <data name="Patients.CaseCount" xml:space="preserve">
+    <value>Number of cases</value>
+  </data>
+  <data name="Patients.AutomaticCode" xml:space="preserve">
+    <value>Automatic patient ID</value>
+  </data>
+  <data name="Patients.WithoutStudies" xml:space="preserve">
+    <value>Without studies</value>
+  </data>
+  <data name="Patients.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Patients.WorkflowStatus" xml:space="preserve">
+    <value>Workflow status</value>
+  </data>
+  <data name="Patients.Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Patients.Attention" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="Patients.NoAnalysis" xml:space="preserve">
+    <value>AI analysis not performed</value>
+  </data>
+  <data name="Patients.AIConfidence" xml:space="preserve">
+    <value>AI confidence</value>
+  </data>
+  <data name="Patients.AIResult" xml:space="preserve">
+    <value>AI result</value>
+  </data>
+  <data name="Patients.ClinicalDecision" xml:space="preserve">
+    <value>The final clinical decision is made by the physician.</value>
+  </data>
+  <data name="Patients.BackList" xml:space="preserve">
+    <value>Back to patient list</value>
+  </data>
+  <data name="Patients.IntegratedVisualization" xml:space="preserve">
+    <value>Integrated AI visualization</value>
+  </data>
+  <data name="Patients.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Patients.AwaitingReview" xml:space="preserve">
+    <value>Awaiting physician review</value>
+  </data>
+  <data name="Patients.AwaitingReviewSearch" xml:space="preserve">
+    <value>Awaiting physician review (filtered)</value>
+  </data>
+  <data name="Patients.Awaiting" xml:space="preserve">
+    <value>Awaiting review</value>
+  </data>
+  <data name="Patients.FractureLocalization" xml:space="preserve">
+    <value>Fracture localization</value>
+  </data>
+  <data name="Patients.MedicalCases" xml:space="preserve">
+    <value>Medical cases</value>
+  </data>
+  <data name="Patients.History" xml:space="preserve">
+    <value>Medical case history</value>
+  </data>
+  <data name="Patients.Disagreements" xml:space="preserve">
+    <value>Model disagreements</value>
+  </data>
+  <data name="Patients.DisagreementsSearch" xml:space="preserve">
+    <value>Model disagreements (filtered)</value>
+  </data>
+  <data name="Patients.NewPatient" xml:space="preserve">
+    <value>New patient</value>
+  </data>
+  <data name="Patients.DoesNotProve" xml:space="preserve">
+    <value>do not establish</value>
+  </data>
+  <data name="Patients.Unassigned" xml:space="preserve">
+    <value>Unassigned studies</value>
+  </data>
+  <data name="Patients.NoUnassigned" xml:space="preserve">
+    <value>There are currently no unassigned studies.</value>
+  </data>
+  <data name="Patients.UnassignedNote" xml:space="preserve">
+    <value>unassigned studies. They are not automatically linked to patients using legacy identifiers.</value>
+  </data>
+  <data name="Patients.OriginalRadiograph" xml:space="preserve">
+    <value>Original radiograph</value>
+  </data>
+  <data name="Patients.List" xml:space="preserve">
+    <value>Patients</value>
+  </data>
+  <data name="Patients.Patient" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Patients.PatientLabel" xml:space="preserve">
+    <value>Patient:</value>
+  </data>
+  <data name="Patients.Information" xml:space="preserve">
+    <value>Patient information</value>
+  </data>
+  <data name="Patients.Code" xml:space="preserve">
+    <value>Patient ID</value>
+  </data>
+  <data name="Patients.Record" xml:space="preserve">
+    <value>Patient record</value>
+  </data>
+  <data name="Patients.ListDescription" xml:space="preserve">
+    <value>Patient records, radiology study history and physician workflow.</value>
+  </data>
+  <data name="Patients.NotFound" xml:space="preserve">
+    <value>No patients found</value>
+  </data>
+  <data name="Patients.PrivacyNote" xml:space="preserve">
+    <value>The patient will receive an identifier, such as PAT-000001. Patient names and national identification numbers are not stored in this prototype.</value>
+  </data>
+  <data name="Patients.NoAssignedCases" xml:space="preserve">
+    <value>No study cases have been assigned to this patient.</value>
+  </data>
+  <data name="Patients.ComparisonDisclaimer" xml:space="preserve">
+    <value>the comparison presents data and AI visualizations side by side only. It does not assess fracture healing, severity or changes in the patient's condition. AI findings must be reviewed by a physician.</value>
+  </data>
+  <data name="Patients.Compare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="Patients.CompareTwo" xml:space="preserve">
+    <value>Compare 2 studies</value>
+  </data>
+  <data name="Patients.SelectUnassigned" xml:space="preserve">
+    <value>Select an unassigned study...</value>
+  </data>
+  <data name="Patients.AssignmentWarning" xml:space="preserve">
+    <value>Select only an unassigned study and verify its details before assignment. Matching legacy identifiers or filenames</value>
+  </data>
+  <data name="Patients.SelectStudy" xml:space="preserve">
+    <value>Select a study to review the radiograph, AI analysis and physician reports.</value>
+  </data>
+  <data name="Patients.LastStudyStatus" xml:space="preserve">
+    <value>Latest study status</value>
+  </data>
+  <data name="Patients.LastStudy" xml:space="preserve">
+    <value>Latest study</value>
+  </data>
+  <data name="Patients.ApproveSubmit" xml:space="preserve">
+    <value>Approve / submit</value>
+  </data>
+  <data name="Patients.ConfirmAssignment" xml:space="preserve">
+    <value>Confirm assignment</value>
+  </data>
+  <data name="Patients.Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Patients.SelectTwoNote" xml:space="preserve">
+    <value>Select 2 studies for comparison (from the same patient only).</value>
+  </data>
+  <data name="Patients.ViewUnassigned" xml:space="preserve">
+    <value>View unassigned studies →</value>
+  </data>
+  <data name="Patients.ViewStudy" xml:space="preserve">
+    <value>View study</value>
+  </data>
+  <data name="Patients.IdentityWarning" xml:space="preserve">
+    <value>Before selecting Confirm assignment, open the study and independently verify the patient's identity. The system does not link records automatically.</value>
+  </data>
+  <data name="Patients.AssignExisting" xml:space="preserve">
+    <value>Assign an existing study case</value>
+  </data>
+  <data name="Patients.RegistrationDate" xml:space="preserve">
+    <value>Registration date</value>
+  </data>
+  <data name="Patients.RadiographMissing" xml:space="preserve">
+    <value>Radiograph not found</value>
+  </data>
+  <data name="Patients.ComparisonTitle" xml:space="preserve">
+    <value>Comparison of radiographs and AI results</value>
+  </data>
+  <data name="Patients.WithStudies" xml:space="preserve">
+    <value>With studies</value>
+  </data>
+  <data name="Patients.CreateDescription" xml:space="preserve">
+    <value>Create a new patient record. The system will automatically generate a unique identifier.</value>
+  </data>
+  <data name="Patients.EmptyDescription" xml:space="preserve">
+    <value>Create a patient record or modify your search query.</value>
+  </data>
+  <data name="Patients.Create" xml:space="preserve">
+    <value>Create patient</value>
+  </data>
+  <data name="Patients.Important" xml:space="preserve">
+    <value>Important:</value>
+  </data>
+  <data name="Patients.Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Patients.SamePatient" xml:space="preserve">
+    <value>the same patient.</value>
+  </data>
+  <data name="Patients.ReviewCountSuffix" xml:space="preserve">
+    <value>studies are awaiting physician review.</value>
+  </data>
+  <data name="Patients.NoStudies" xml:space="preserve">
+    <value>No studies</value>
+  </data>
+  <data name="Patients.DisagreementCountSuffix" xml:space="preserve">
+    <value>studies have AI model disagreements.</value>
+  </data>
+  <data name="Patients.UniqueCode" xml:space="preserve">
+    <value>Unique patient ID:</value>
+  </data>
+  <data name="Patients.Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Patients.AllUnassigned" xml:space="preserve">
+    <value>Full list of unassigned studies →</value>
+  </data>
+  <data name="Patients.AllPatients" xml:space="preserve">
+    <value>All patients</value>
+  </data>
+  <data name="Patients.AllCases" xml:space="preserve">
+    <value>All study cases</value>
+  </data>
+  <data name="Patients.AllStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Patients.Exists" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Patients.HumerusZone" xml:space="preserve">
+    <value>Humeral region</value>
+  </data>
+  <data name="Patients.SearchPatient" xml:space="preserve">
+    <value>Search patients</value>
+  </data>
+  <data name="Patients.SearchPatientPlaceholder" xml:space="preserve">
+    <value>Search by patient ID (e.g., PAT-000001)</value>
+  </data>
+  <data name="Patients.SearchStudy" xml:space="preserve">
+    <value>Search studies</value>
+  </data>
+  <data name="Patients.SearchStudyPlaceholder" xml:space="preserve">
+    <value>Search by study, AI result or status...</value>
+  </data>
+  <data name="Patients.FilterStatus" xml:space="preserve">
+    <value>Filter by study status</value>
+  </data>
+  <data name="Patients.DisagreementTooltip" xml:space="preserve">
+    <value>AI models produced different findings</value>
+  </data>
+  <data name="Patients.ComparePageTitle" xml:space="preserve">
+    <value>Comparison of two studies</value>
+  </data>
+  <data name="Patients.GradCamMap" xml:space="preserve">
+    <value>Grad-CAM heatmap</value>
+  </data>
+  <data name="Patients.ZoneLabel" xml:space="preserve">
+    <value>Region:</value>
+  </data>
+  <data name="Patients.NextStep" xml:space="preserve">
+    <value>Next step:</value>
+  </data>
+  <data name="Patients.LegacyCode" xml:space="preserve">
+    <value>legacy ID:</value>
+  </data>
+  <data name="Patients.SelectCase" xml:space="preserve">
+    <value>Select case #{0} for comparison</value>
+  </data>
+  <data name="Patients.AssignmentConfirmMessage" xml:space="preserve">
+    <value>Confirm that you have reviewed the study and verified that it belongs to this patient. Assign the study?</value>
+  </data>
+  <data name="Patients.ComparisonSelected" xml:space="preserve">
+    <value>{0} of 2 studies selected for comparison.</value>
+  </data>
+  <data name="Patients.DisplayedCount" xml:space="preserve">
+    <value>Patients displayed: {0}</value>
+  </data>
+  <data name="Patients.DisagreementCount" xml:space="preserve">
+    <value>Model disagreements: {0}</value>
+  </data>
+  <data name="Patients.SelectDifferentStudies" xml:space="preserve">
+    <value>Select two different studies for comparison.</value>
+  </data>
+  <data name="Patients.CreatedMessage" xml:space="preserve">
+    <value>Patient {0} has been created.</value>
+  </data>
+  <data name="Patients.CaseNotFound" xml:space="preserve">
+    <value>The specified medical case was not found.</value>
+  </data>
+  <data name="Patients.AlreadyAssigned" xml:space="preserve">
+    <value>The case is already linked to a patient. Assignment was not performed.</value>
+  </data>
+  <data name="Patients.AssignedMessage" xml:space="preserve">
+    <value>Case #{0} has been assigned to patient {1}.</value>
+  </data>
+  <data name="Workflow.Submitted" xml:space="preserve">
+    <value>Submitted to e-health (DEMO)</value>
+  </data>
+  <data name="Workflow.Approved" xml:space="preserve">
+    <value>Approved by physician</value>
+  </data>
+  <data name="Workflow.Reviewed" xml:space="preserve">
+    <value>Reviewed by physician</value>
+  </data>
+  <data name="Workflow.ReportPrepared" xml:space="preserve">
+    <value>Report prepared</value>
+  </data>
+  <data name="Workflow.AwaitingConsultation" xml:space="preserve">
+    <value>Awaiting consultation</value>
+  </data>
+  <data name="Workflow.ConsultationCompleted" xml:space="preserve">
+    <value>Consultation completed</value>
+  </data>
+  <data name="Workflow.AICompleted" xml:space="preserve">
+    <value>AI analysis completed</value>
+  </data>
+  <data name="Workflow.NewCase" xml:space="preserve">
+    <value>New case</value>
+  </data>
+  <data name="Workflow.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Diagnosis.NotPerformed" xml:space="preserve">
+    <value>Not performed</value>
+  </data>
+  <data name="Diagnosis.FractureSignsDetected" xml:space="preserve">
+    <value>Fracture signs detected</value>
+  </data>
+  <data name="Diagnosis.FractureSignsNotDetected" xml:space="preserve">
+    <value>No fracture signs detected</value>
+  </data>
+  <data name="Diagnosis.InsufficientResults" xml:space="preserve">
+    <value>Insufficient AI results</value>
+  </data>
+  <data name="Zone.Undetermined" xml:space="preserve">
+    <value>Undetermined</value>
+  </data>
+  <data name="NextStep.ApproveReport" xml:space="preserve">
+    <value>Approve physician report</value>
+  </data>
+  <data name="NextStep.ReviewDisagreement" xml:space="preserve">
+    <value>Review model disagreement</value>
+  </data>
+  <data name="NextStep.PrepareReport" xml:space="preserve">
+    <value>Prepare physician report</value>
+  </data>
+  <data name="NextStep.PerformAI" xml:space="preserve">
+    <value>Perform AI analysis</value>
+  </data>
+  <data name="Global.f6f6f2918fd6" xml:space="preserve">
+    <value>Case ID</value>
+  </data>
+  <data name="Global.9e551317fc81" xml:space="preserve">
+    <value>Anatomical zone</value>
+  </data>
+  <data name="Global.02c3dd7d57c0" xml:space="preserve">
+    <value>AI vs physician</value>
+  </data>
+  <data name="Global.68026b4d7ad4" xml:space="preserve">
+    <value>Physician conclusion</value>
+  </data>
+  <data name="Global.4f79344ddbe0" xml:space="preserve">
+    <value>Event log</value>
+  </data>
+  <data name="Global.143601243e27" xml:space="preserve">
+    <value>No events found</value>
+  </data>
+  <data name="Global.87a1c19c2204" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Global.fc1e288940a5" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Global.5f1cdc056066" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Global.d7d95e259a3b" xml:space="preserve">
+    <value>Integrated AI conclusion</value>
+  </data>
+  <data name="Global.917cd70fd0b8" xml:space="preserve">
+    <value>Classification score</value>
+  </data>
+  <data name="Global.656298f9b87f" xml:space="preserve">
+    <value>Preliminary anatomical zone</value>
+  </data>
+  <data name="Global.cf8083728aa5" xml:space="preserve">
+    <value>Localization score</value>
+  </data>
+  <data name="Global.b660a404508e" xml:space="preserve">
+    <value>Anatomical zone score</value>
+  </data>
+  <data name="Global.aabb6c44a65c" xml:space="preserve">
+    <value>Classification</value>
+  </data>
+  <data name="Global.669170d50df0" xml:space="preserve">
+    <value>Segmentation</value>
+  </data>
+  <data name="Global.d1a43a57aeed" xml:space="preserve">
+    <value>Explainability</value>
+  </data>
+  <data name="Global.7a6a987e5d06" xml:space="preserve">
+    <value>New study case</value>
+  </data>
+  <data name="Global.a80d7d5dc7c9" xml:space="preserve">
+    <value>Radiograph preview</value>
+  </data>
+  <data name="Global.be78c4d7e61f" xml:space="preserve">
+    <value>Study image</value>
+  </data>
+  <data name="Global.d2f4ca1074ec" xml:space="preserve">
+    <value>Select a radiograph</value>
+  </data>
+  <data name="Global.3f143ab98687" xml:space="preserve">
+    <value>Clinical information</value>
+  </data>
+  <data name="Global.f623ae96d808" xml:space="preserve">
+    <value>Initial physician assessment</value>
+  </data>
+  <data name="Global.11602d40695a" xml:space="preserve">
+    <value>Case history</value>
+  </data>
+  <data name="Global.4d7b8200ee62" xml:space="preserve">
+    <value>Consultations</value>
+  </data>
+  <data name="Global.6ffb5e15416c" xml:space="preserve">
+    <value>Technical AI analysis</value>
+  </data>
+  <data name="Global.e23a61ad21cf" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Global.d389a098fc4f" xml:space="preserve">
+    <value>Anatomy</value>
+  </data>
+  <data name="Global.0d78297877b2" xml:space="preserve">
+    <value>AI annotation</value>
+  </data>
+  <data name="Global.49687d05c84c" xml:space="preserve">
+    <value>AI analysis has not yet been performed.</value>
+  </data>
+  <data name="Global.9468692115e1" xml:space="preserve">
+    <value>Case information</value>
+  </data>
+  <data name="Global.a682c20aade3" xml:space="preserve">
+    <value>Study type</value>
+  </data>
+  <data name="Global.7c94ea9168a7" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Global.d26fcf9ab507" xml:space="preserve">
+    <value>Case description</value>
+  </data>
+  <data name="Global.163abc44e6de" xml:space="preserve">
+    <value>+ New consultation</value>
+  </data>
+  <data name="Global.c4e116c9b03a" xml:space="preserve">
+    <value>No consultations yet.</value>
+  </data>
+  <data name="Global.2d05974e095b" xml:space="preserve">
+    <value>Create consultation</value>
+  </data>
+  <data name="Global.a87452ec8c15" xml:space="preserve">
+    <value>Consultation question</value>
+  </data>
+  <data name="Global.2fb2fc9fa6b7" xml:space="preserve">
+    <value>Final study report</value>
+  </data>
+  <data name="Global.ebb07a0d25cc" xml:space="preserve">
+    <value>↓ Download PDF</value>
+  </data>
+  <data name="Global.63fba3a012f0" xml:space="preserve">
+    <value>Physician fracture assessment</value>
+  </data>
+  <data name="Global.c071f5b5ee34" xml:space="preserve">
+    <value>Demonstration of integration only.</value>
+  </data>
+  <data name="Global.3dd7e5fd49bf" xml:space="preserve">
+    <value>Submit to e-health</value>
+  </data>
+  <data name="Global.2f47e48e873c" xml:space="preserve">
+    <value>All cases</value>
+  </data>
+  <data name="Global.c3ecc850b88c" xml:space="preserve">
+    <value>Review radiological studies, AI analyses, consultations and final physician decisions.</value>
+  </data>
+  <data name="Global.e70bb8082507" xml:space="preserve">
+    <value>No study cases yet</value>
+  </data>
+  <data name="Global.9cb804671988" xml:space="preserve">
+    <value>Upload the first radiograph and create a study case.</value>
+  </data>
+  <data name="Global.a405ac0f6a4e" xml:space="preserve">
+    <value>Create the first case</value>
+  </data>
+  <data name="Global.0b0fd6ddd167" xml:space="preserve">
+    <value>Created today</value>
+  </data>
+  <data name="Global.dae21c710261" xml:space="preserve">
+    <value>Study case</value>
+  </data>
+  <data name="Global.7069684cf6bb" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Global.5ec4572effcb" xml:space="preserve">
+    <value>New consultation</value>
+  </data>
+  <data name="Global.cd091be9eb2f" xml:space="preserve">
+    <value>Case title</value>
+  </data>
+  <data name="Global.22ee458460e6" xml:space="preserve">
+    <value>Send consultation →</value>
+  </data>
+  <data name="Global.17f6ebb41e3d" xml:space="preserve">
+    <value>Respond to consultation</value>
+  </data>
+  <data name="Global.1f514c974278" xml:space="preserve">
+    <value>Consultation information</value>
+  </data>
+  <data name="Global.b87bc8ff68dd" xml:space="preserve">
+    <value>Specialist assessment</value>
+  </data>
+  <data name="Global.75b0a7c742ec" xml:space="preserve">
+    <value>Save response →</value>
+  </data>
+  <data name="Global.322e92952ab0" xml:space="preserve">
+    <value>Study information</value>
+  </data>
+  <data name="Global.6c4adad14833" xml:space="preserve">
+    <value>Study title</value>
+  </data>
+  <data name="Global.9502e7167e6a" xml:space="preserve">
+    <value>Integrated AI analysis</value>
+  </data>
+  <data name="Global.227abe138d2e" xml:space="preserve">
+    <value>Preliminary fracture location</value>
+  </data>
+  <data name="Global.ff544951cd1b" xml:space="preserve">
+    <value>Anatomical segmentation</value>
+  </data>
+  <data name="Global.bd44b9d12850" xml:space="preserve">
+    <value>Analysis duration</value>
+  </data>
+  <data name="Global.988315a9e432" xml:space="preserve">
+    <value>Clinical validation</value>
+  </data>
+  <data name="Global.3bf16ee7d54d" xml:space="preserve">
+    <value>AI analysis has not been performed.</value>
+  </data>
+  <data name="Global.655c5cb51de3" xml:space="preserve">
+    <value>Final physician report</value>
+  </data>
+  <data name="Global.1ae8d602d42d" xml:space="preserve">
+    <value>Document approval</value>
+  </data>
+  <data name="Global.10f0bf26bcd6" xml:space="preserve">
+    <value>Mark as reviewed</value>
+  </data>
+  <data name="Global.69bbabb3a5b8" xml:space="preserve">
+    <value>Approve final report</value>
+  </data>
+  <data name="Global.ea50e30b6859" xml:space="preserve">
+    <value>Demonstration of integration only</value>
+  </data>
+  <data name="Global.e8368bfe6058" xml:space="preserve">
+    <value>Study document</value>
+  </data>
+  <data name="Global.a93d0fc41310" xml:space="preserve">
+    <value>Download PDF</value>
+  </data>
+  <data name="Global.7a2a3c35f833" xml:space="preserve">
+    <value>Awaiting physician approval</value>
+  </data>
+  <data name="Global.75c96d668654" xml:space="preserve">
+    <value>Experimental study results</value>
+  </data>
+  <data name="Global.f77c75ca14b0" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Global.8dd2eaac48f6" xml:space="preserve">
+    <value>Datasets</value>
+  </data>
+  <data name="Global.70772c98c182" xml:space="preserve">
+    <value>Methods and ensembles</value>
+  </data>
+  <data name="Global.8abd12f45a34" xml:space="preserve">
+    <value>Method comparison</value>
+  </data>
+  <data name="Global.b9e03a46dcb9" xml:space="preserve">
+    <value>Error analysis</value>
+  </data>
+  <data name="Global.67a5f0e09327" xml:space="preserve">
+    <value>Study limitations</value>
+  </data>
+  <data name="Global.7b255d57645e" xml:space="preserve">
+    <value>Study overview</value>
+  </data>
+  <data name="Global.c69826816b9e" xml:space="preserve">
+    <value>Loading study results...</value>
+  </data>
+  <data name="Global.8f63fc46ad34" xml:space="preserve">
+    <value>AI model statistics</value>
+  </data>
+  <data name="Global.f27ce8469adf" xml:space="preserve">
+    <value>All analyses</value>
+  </data>
+  <data name="Global.84aee9df1ba3" xml:space="preserve">
+    <value>Completed analyses</value>
+  </data>
+  <data name="Global.0a14be3d8a8c" xml:space="preserve">
+    <value>Mean analysis duration</value>
+  </data>
+  <data name="Global.edb2c73026f2" xml:space="preserve">
+    <value>Distribution of AI decisions</value>
+  </data>
+  <data name="Global.8ce9cd7851fb" xml:space="preserve">
+    <value>Classifier ensemble</value>
+  </data>
+  <data name="Global.9d56f409b0bc" xml:space="preserve">
+    <value>Localization and explainability</value>
+  </data>
+  <data name="Global.3b37e9fc7e81" xml:space="preserve">
+    <value>System architecture</value>
+  </data>
+  <data name="Global.e050e8e5e25b" xml:space="preserve">
+    <value>Analysis history</value>
+  </data>
+  <data name="Global.066fb5439e13" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Global.db8c5c7c76a3" xml:space="preserve">
+    <value>Data sources</value>
+  </data>
+  <data name="Global.29fc82b6e8e7" xml:space="preserve">
+    <value>About the thesis</value>
+  </data>
+  <data name="Global.8905888d3d08" xml:space="preserve">
+    <value>Data engineering</value>
+  </data>
+  <data name="Global.b59c102c3276" xml:space="preserve">
+    <value>Study evolution</value>
+  </data>
+  <data name="Global.994e5dc29519" xml:space="preserve">
+    <value>Evaluation</value>
+  </data>
+  <data name="Global.bef0a7807b7a" xml:space="preserve">
+    <value>Software system</value>
+  </data>
+  <data name="Global.29ab4b9aa1a3" xml:space="preserve">
+    <value>Scientific contribution</value>
+  </data>
+  <data name="Global.752ad78bd0ba" xml:space="preserve">
+    <value>Research prototype.</value>
+  </data>
+  <data name="Global.f64add539934" xml:space="preserve">
+    <value>Clinical validation has not been performed.</value>
+  </data>
+  <data name="Global.7ae32e3a16ef" xml:space="preserve">
+    <value>Model complementarity</value>
+  </data>
+  <data name="Global.aa961d075b77" xml:space="preserve">
+    <value>Main research objectives</value>
+  </data>
+  <data name="Global.5c4ae0906e52" xml:space="preserve">
+    <value>Image label</value>
+  </data>
+  <data name="Global.f8c848785692" xml:space="preserve">
+    <value>Bounding box</value>
+  </data>
+  <data name="Global.b9da5077b959" xml:space="preserve">
+    <value>Anatomical mask</value>
+  </data>
+  <data name="Global.48e979a5ccdc" xml:space="preserve">
+    <value>Method selection</value>
+  </data>
+  <data name="Global.c26a0a21018e" xml:space="preserve">
+    <value>Final evaluation</value>
+  </data>
+  <data name="Global.ee66d7a76526" xml:space="preserve">
+    <value>Radiograph</value>
+  </data>
+  <data name="Global.4c492ba8809b" xml:space="preserve">
+    <value>Image upload</value>
+  </data>
+  <data name="Global.3718eff14cc7" xml:space="preserve">
+    <value>Conclusion</value>
+  </data>
+  <data name="Global.bd072332d548" xml:space="preserve">
+    <value>Approval and PDF</value>
+  </data>
+  <data name="Global.a5b884bf2dc1" xml:space="preserve">
+    <value>Completed experiments</value>
+  </data>
+  <data name="Global.e8965804f455" xml:space="preserve">
+    <value>Performance trade-offs</value>
+  </data>
+  <data name="Global.43a2f7d53a02" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Global.8de80e33c7db" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="Global.98d7b294524e" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Global.09544f239c05" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Global.67f3ce1d6649" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Global.ddbea0a389b0" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Global.0b566aaadb31" xml:space="preserve">
+    <value>Fracture localization</value>
+  </data>
+  <data name="Global.53ee1d55516b" xml:space="preserve">
+    <value>Integrated method</value>
+  </data>
+  <data name="Global.09de65f347b6" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="Global.68a0af2a3a5e" xml:space="preserve">
+    <value>AI analysis</value>
+  </data>
+  <data name="Global.075d645a6ec8" xml:space="preserve">
+    <value>Study cases</value>
+  </data>
+  <data name="Global.49d949c7ebe8" xml:space="preserve">
+    <value>Based on selected filters</value>
+  </data>
+  <data name="Global.94db751132d1" xml:space="preserve">
+    <value>AI and physician comparisons</value>
+  </data>
+  <data name="Global.6da6f1756d77" xml:space="preserve">
+    <value>Cases with both conclusions</value>
+  </data>
+  <data name="Global.c6f7d156fb5f" xml:space="preserve">
+    <value>AI and physician agreement</value>
+  </data>
+  <data name="Global.6e30ac8fc491" xml:space="preserve">
+    <value>Diagnostic metrics</value>
+  </data>
+  <data name="Global.46ea81afcc6a" xml:space="preserve">
+    <value>Agreement between AI and physician conclusions</value>
+  </data>
+  <data name="Global.0249255e3435" xml:space="preserve">
+    <value>Overall comparison of the integrated AI conclusion and the physician's final assessment.</value>
+  </data>
+  <data name="Global.41b6071d6a90" xml:space="preserve">
+    <value>Agreed</value>
+  </data>
+  <data name="Global.1038abbea635" xml:space="preserve">
+    <value>Disagreed</value>
+  </data>
+  <data name="Global.1f8178d33c7f" xml:space="preserve">
+    <value>AI fracture classification compared with the physician's final conclusion.</value>
+  </data>
+  <data name="Global.e5ff365e7f6f" xml:space="preserve">
+    <value>Physician: fracture</value>
+  </data>
+  <data name="Global.92e795f0738c" xml:space="preserve">
+    <value>Physician: no fracture</value>
+  </data>
+  <data name="Global.e0d5cc6058aa" xml:space="preserve">
+    <value>AI: fracture</value>
+  </data>
+  <data name="Global.f5e85dd22faf" xml:space="preserve">
+    <value>AI: no fracture</value>
+  </data>
+  <data name="Global.79ee17cab33f" xml:space="preserve">
+    <value>Audit history</value>
+  </data>
+  <data name="Global.12a90c5e73f1" xml:space="preserve">
+    <value>Log of system actions and study events</value>
+  </data>
+  <data name="Global.c4c5ac257813" xml:space="preserve">
+    <value>events</value>
+  </data>
+  <data name="Global.3f95592e00a1" xml:space="preserve">
+    <value>Search for a patient, event or author...</value>
+  </data>
+  <data name="Global.0ae60112cb09" xml:space="preserve">
+    <value>Date and time</value>
+  </data>
+  <data name="Global.a139ffb95a10" xml:space="preserve">
+    <value>Performed by</value>
+  </data>
+  <data name="Global.083e3cce4b2f" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Global.c3d4ff898755" xml:space="preserve">
+    <value>Model agreement</value>
+  </data>
+  <data name="Global.d7515d79aa90" xml:space="preserve">
+    <value>Upload a radiograph, enter case information and an initial assessment.</value>
+  </data>
+  <data name="Global.66cf36a0a873" xml:space="preserve">
+    <value>Select an image before creating a study case</value>
+  </data>
+  <data name="Global.95dcbffbca50" xml:space="preserve">
+    <value>PNG, JPG and JPEG files are supported.</value>
+  </data>
+  <data name="Global.5bd85146c003" xml:space="preserve">
+    <value>The selected image will be displayed here before saving the case.</value>
+  </data>
+  <data name="Global.967bb76097e8" xml:space="preserve">
+    <value>Case identification</value>
+  </data>
+  <data name="Global.d05876782f98" xml:space="preserve">
+    <value>Basic study information</value>
+  </data>
+  <data name="Global.0f1a4a7e3c1c" xml:space="preserve">
+    <value>The patient code is independent of the radiograph filename.</value>
+  </data>
+  <data name="Global.a86fad8d7639" xml:space="preserve">
+    <value>+ Create a new patient</value>
+  </data>
+  <data name="Global.5e1579c45297" xml:space="preserve">
+    <value>E.g. Right humerus radiograph</value>
+  </data>
+  <data name="Global.8540f3d69e7a" xml:space="preserve">
+    <value>Brief additional clinical context</value>
+  </data>
+  <data name="Global.23f92d69f46a" xml:space="preserve">
+    <value>After creating the case, you can perform AI analysis and consult other specialists.</value>
+  </data>
+  <data name="Global.5807c153240d" xml:space="preserve">
+    <value>Create case →</value>
+  </data>
+  <data name="Global.d8dcb129f56b" xml:space="preserve">
+    <value>Search by patient code, study, AI result or status...</value>
+  </data>
+  <data name="Global.3709d1706636" xml:space="preserve">
+    <value>Decision threshold</value>
+  </data>
+  <data name="Global.5f208fe53316" xml:space="preserve">
+    <value>Classification of humeral fractures in radiographs using neural network methods</value>
+  </data>
+  <data name="Global.607af1da953c" xml:space="preserve">
+    <value>Monitoring analyses, components and performance of the integrated artificial intelligence system.</value>
+  </data>
+  <data name="Global.aa725981dc7d" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Global.e1ecd6cb1224" xml:space="preserve">
+    <value>Latest analysis per case</value>
+  </data>
+  <data name="Global.ccc6e6406b15" xml:space="preserve">
+    <value>Completed Full Fusion V6 analyses only</value>
+  </data>
+  <data name="Global.b9d2af4ef346" xml:space="preserve">
+    <value>In the selected sample</value>
+  </data>
+  <data name="Global.32e5dbd677c8" xml:space="preserve">
+    <value>Fracture signs not detected</value>
+  </data>
+  <data name="Global.ac9ff8aa13ce" xml:space="preserve">
+    <value>Localization available</value>
+  </data>
+  <data name="Global.1655ec547663" xml:space="preserve">
+    <value>Final classifier ensemble decisions</value>
+  </data>
+  <data name="Global.bbc392082d5e" xml:space="preserve">
+    <value>Mean fracture probability score</value>
+  </data>
+  <data name="Global.a4bc5031472c" xml:space="preserve">
+    <value>Classifier decision stability metrics</value>
+  </data>
+  <data name="Global.85975853bf31" xml:space="preserve">
+    <value>Unanimous classifier decisions</value>
+  </data>
+  <data name="Global.60cd28193038" xml:space="preserve">
+    <value>Analyses with disagreements</value>
+  </data>
+  <data name="Global.389d5d4c8883" xml:space="preserve">
+    <value>Mean disagreement score</value>
+  </data>
+  <data name="Global.22d88a110d74" xml:space="preserve">
+    <value>Decisions near the threshold (±0.05)</value>
+  </data>
+  <data name="Global.f21c9f6ed70b" xml:space="preserve">
+    <value>Mean fracture probability scores of individual models</value>
+  </data>
+  <data name="Global.f0e0c471eaf7" xml:space="preserve">
+    <value>Detector, Grad-CAM and anatomy components</value>
+  </data>
+  <data name="Global.315757754e3a" xml:space="preserve">
+    <value>Mean detector support</value>
+  </data>
+  <data name="Global.ae6c0ca2f496" xml:space="preserve">
+    <value>Mean detector IoU agreement</value>
+  </data>
+  <data name="Global.25106e37913f" xml:space="preserve">
+    <value>Grad-CAM energy within the detector region</value>
+  </data>
+  <data name="Global.76e7f41a0862" xml:space="preserve">
+    <value>Grad-CAM availability</value>
+  </data>
+  <data name="Global.16e2c3340712" xml:space="preserve">
+    <value>Anatomical segmentation availability</value>
+  </data>
+  <data name="Global.08463ee86365" xml:space="preserve">
+    <value>Anatomical fracture zones</value>
+  </data>
+  <data name="Global.d2779ada451b" xml:space="preserve">
+    <value>Only analyses in which AI detected fracture signs</value>
+  </data>
+  <data name="Global.febbe8874421" xml:space="preserve">
+    <value>Frozen Full Fusion V6 configuration</value>
+  </data>
+  <data name="Global.f7858f6832d5" xml:space="preserve">
+    <value>From radiograph analysis to an integrated AI solution supporting physicians in assessing potential humeral fractures and their anatomical location.</value>
+  </data>
+  <data name="Global.c1449b9971c1" xml:space="preserve">
+    <value>Explore the methodology</value>
+  </data>
+  <data name="Global.f421ebea4337" xml:space="preserve">
+    <value>AI architectures</value>
+  </data>
+  <data name="Global.5a2e5a7daa9d" xml:space="preserve">
+    <value>Method variants</value>
+  </data>
+  <data name="Global.bfaa1a26ff15" xml:space="preserve">
+    <value>AI methodology</value>
+  </data>
+  <data name="Global.81be7a9a5559" xml:space="preserve">
+    <value>About the master's thesis</value>
+  </data>
+  <data name="Global.a861da98178c" xml:space="preserve">
+    <value>Detecting a fracture in a radiograph alone is insufficient. It is also important to determine its anatomical location and the image features supporting the AI decision.</value>
+  </data>
+  <data name="Global.733fcdbda50c" xml:space="preserve">
+    <value>Reliable fracture assessment</value>
+  </data>
+  <data name="Global.ed0c2e6fe2b3" xml:space="preserve">
+    <value>Fracture appearance, radiographic projection, image quality and anatomical differences complicate automated analysis.</value>
+  </data>
+  <data name="Global.3a9d93216607" xml:space="preserve">
+    <value>Integrated AI method</value>
+  </data>
+  <data name="Global.239c8ca27b0b" xml:space="preserve">
+    <value>Develop and experimentally evaluate a method for humeral fracture classification, localization and anatomical zone identification.</value>
+  </data>
+  <data name="Global.f317f9cf9918" xml:space="preserve">
+    <value>Combine information from different AI components and present an interpretable analysis result to the physician.</value>
+  </data>
+  <data name="Global.ab457f3d669d" xml:space="preserve">
+    <value>Analyze methods described in the scientific literature.</value>
+  </data>
+  <data name="Global.3b4958649968" xml:space="preserve">
+    <value>Prepare datasets and annotations.</value>
+  </data>
+  <data name="Global.9ef9706e2a1b" xml:space="preserve">
+    <value>Investigate individual neural network models.</value>
+  </data>
+  <data name="Global.5ca3cc955d1f" xml:space="preserve">
+    <value>Investigate methods for combining models and their predictions.</value>
+  </data>
+  <data name="Global.fb265a514765" xml:space="preserve">
+    <value>Develop an integrated fracture assessment algorithm.</value>
+  </data>
+  <data name="Global.dcc5ed1f6fa5" xml:space="preserve">
+    <value>Experimentally evaluate its results and limitations.</value>
+  </data>
+  <data name="Global.be65ec77c1f9" xml:space="preserve">
+    <value>Integrate the method into a software system prototype.</value>
+  </data>
+  <data name="Global.b86db61bf3ee" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="Global.d1376ef99403" xml:space="preserve">
+    <value>Original sources</value>
+  </data>
+  <data name="Global.1c3294be338f" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Global.05456835112c" xml:space="preserve">
+    <value>Image eligibility</value>
+  </data>
+  <data name="Global.50d794464947" xml:space="preserve">
+    <value>Annotation</value>
+  </data>
+  <data name="Global.11fe1cf03814" xml:space="preserve">
+    <value>Labels and regions</value>
+  </data>
+  <data name="Global.6490618a8e0b" xml:space="preserve">
+    <value>Audit</value>
+  </data>
+  <data name="Global.c17a45c77726" xml:space="preserve">
+    <value>Duplicates and patients</value>
+  </data>
+  <data name="Global.d596d218f0fb" xml:space="preserve">
+    <value>Annotation types</value>
+  </data>
+  <data name="Global.6eb05ab56929" xml:space="preserve">
+    <value>Is a fracture present in the radiograph?</value>
+  </data>
+  <data name="Global.0a0f3c005bbe" xml:space="preserve">
+    <value>Used for classification.</value>
+  </data>
+  <data name="Global.dcae5d682818" xml:space="preserve">
+    <value>In which image region is the fracture located?</value>
+  </data>
+  <data name="Global.0c230307dbaf" xml:space="preserve">
+    <value>Used for object detection.</value>
+  </data>
+  <data name="Global.719abfaad0e6" xml:space="preserve">
+    <value>Which pixels belong to the anatomical zone?</value>
+  </data>
+  <data name="Global.0f867f3e8ca2" xml:space="preserve">
+    <value>Used for segmentation.</value>
+  </data>
+  <data name="Global.bc2551e9f8ad" xml:space="preserve">
+    <value>The size of the original sources does not equal the number of unique images actually used for training. Dataset versions may overlap.</value>
+  </data>
+  <data name="Global.f6217b57f4e7" xml:space="preserve">
+    <value>Detailed dataset and audit results →</value>
+  </data>
+  <data name="Global.b635e83fd66b" xml:space="preserve">
+    <value>How was the final method developed?</value>
+  </data>
+  <data name="Global.ecce067b8418" xml:space="preserve">
+    <value>Full Fusion V6 is the result of successive experiments. Each stage investigated limitations of previous methods and possible solutions.</value>
+  </data>
+  <data name="Global.af09206b07db" xml:space="preserve">
+    <value>Project contents</value>
+  </data>
+  <data name="Project.PageTitle" xml:space="preserve">
+    <value>About the project and research methodology</value>
+  </data>
+  <data name="Controller.AI.NoPrimaryImage" xml:space="preserve">
+    <value>No primary image has been selected for AI analysis of this case.</value>
+  </data>
+  <data name="Controller.AI.CompletedDisagreement" xml:space="preserve">
+    <value>AI analysis completed successfully. Model results disagree; physician review is recommended.</value>
+  </data>
+  <data name="Controller.AI.Completed" xml:space="preserve">
+    <value>AI analysis completed successfully.</value>
+  </data>
+  <data name="Controller.AI.Failed" xml:space="preserve">
+    <value>AI analysis failed: {0}</value>
+  </data>
+  <data name="Controller.Validation.Patient" xml:space="preserve">
+    <value>Select an existing patient.</value>
+  </data>
+  <data name="Controller.Validation.Image" xml:space="preserve">
+    <value>Select a study image.</value>
+  </data>
+  <data name="Controller.Validation.ImageFormats" xml:space="preserve">
+    <value>Only PNG, JPG or JPEG files can be uploaded.</value>
+  </data>
+  <data name="Controller.Case.Created" xml:space="preserve">
+    <value>Study case created successfully.</value>
+  </data>
+  <data name="Controller.Case.EditLocked" xml:space="preserve">
+    <value>A case approved by a physician or submitted to e-health cannot be edited.</value>
+  </data>
+  <data name="Controller.Validation.StudyType" xml:space="preserve">
+    <value>Invalid study type.</value>
+  </data>
+  <data name="Controller.Case.ChangesLocked" xml:space="preserve">
+    <value>The case has already been approved or submitted to e-health. Changes are not permitted.</value>
+  </data>
+  <data name="Controller.Case.StudyTypeLocked" xml:space="preserve">
+    <value>The study type cannot be changed after AI analysis.</value>
+  </data>
+  <data name="Controller.Case.ImageLocked" xml:space="preserve">
+    <value>The radiograph of this case cannot be replaced.</value>
+  </data>
+  <data name="Controller.Case.NoChanges" xml:space="preserve">
+    <value>No changes were made.</value>
+  </data>
+  <data name="Controller.Case.SaveFailed" xml:space="preserve">
+    <value>Failed to save changes. Previous data remains unchanged.</value>
+  </data>
+  <data name="Controller.Case.UpdatedNewImage" xml:space="preserve">
+    <value>Study case updated. A new radiograph has been saved. Repeating the AI analysis is recommended.</value>
+  </data>
+  <data name="Controller.Case.Updated" xml:space="preserve">
+    <value>Study case updated successfully.</value>
+  </data>
+  <data name="Controller.Validation.EmptyFile" xml:space="preserve">
+    <value>The selected file is empty.</value>
+  </data>
+  <data name="Controller.Validation.ImageSize" xml:space="preserve">
+    <value>The radiograph file size must not exceed 10 MB.</value>
+  </data>
+  <data name="Controller.Validation.AllowedFormats" xml:space="preserve">
+    <value>Only PNG, JPG and JPEG files are allowed.</value>
+  </data>
+  <data name="Controller.Validation.ImageContent" xml:space="preserve">
+    <value>The file content does not match the selected image format.</value>
+  </data>
+  <data name="Controller.Case.NotFoundOrDeleted" xml:space="preserve">
+    <value>The case was not found or has already been deleted.</value>
+  </data>
+  <data name="Controller.Case.DeleteDraftOnly" xml:space="preserve">
+    <value>Only draft cases without AI analyses, consultations or a final report can be deleted.</value>
+  </data>
+  <data name="Controller.Case.DeleteCancelled" xml:space="preserve">
+    <value>The case status has changed. Deletion was cancelled.</value>
+  </data>
+  <data name="Controller.Case.DeleteFailed" xml:space="preserve">
+    <value>Failed to delete the case. Related records may exist.</value>
+  </data>
+  <data name="Controller.Case.ImageFolderDeleteFailed" xml:space="preserve">
+    <value>The database record was deleted, but the image folder could not be removed.</value>
+  </data>
+  <data name="Controller.Case.ImageFolderPermission" xml:space="preserve">
+    <value>The database record was deleted, but permission to remove the image folder is missing.</value>
+  </data>
+  <data name="Controller.Case.Deleted" xml:space="preserve">
+    <value>Case #{0} was deleted successfully.</value>
+  </data>
+  <data name="Controller.Report.EditLocked" xml:space="preserve">
+    <value>The document has already been submitted to e-health and can no longer be edited.</value>
+  </data>
+  <data name="Controller.Report.Saved" xml:space="preserve">
+    <value>The final study report has been saved.</value>
+  </data>
+  <data name="Controller.Report.SaveFirst" xml:space="preserve">
+    <value>Save the final report first.</value>
+  </data>
+  <data name="Controller.Report.AlreadySubmitted" xml:space="preserve">
+    <value>The document has already been submitted to e-health.</value>
+  </data>
+  <data name="Controller.Report.ReviewLocked" xml:space="preserve">
+    <value>The review status of an approved report cannot be changed.</value>
+  </data>
+  <data name="Controller.Report.AlreadyReviewed" xml:space="preserve">
+    <value>The report has already been marked as reviewed by a physician.</value>
+  </data>
+  <data name="Controller.Report.Reviewed" xml:space="preserve">
+    <value>The report has been marked as reviewed by a physician.</value>
+  </data>
+  <data name="Controller.Report.AlreadyApproved" xml:space="preserve">
+    <value>The final report has already been approved by a physician.</value>
+  </data>
+  <data name="Controller.Report.ReviewRequired" xml:space="preserve">
+    <value>The report must be marked as reviewed before approval.</value>
+  </data>
+  <data name="Controller.Validation.PhysicianConclusion" xml:space="preserve">
+    <value>Specify the physician's conclusion regarding the fracture.</value>
+  </data>
+  <data name="Controller.Validation.AnatomicalZone" xml:space="preserve">
+    <value>Specify the anatomical zone when a fracture is identified.</value>
+  </data>
+  <data name="Controller.Report.Approved" xml:space="preserve">
+    <value>The final report has been approved by a physician.</value>
+  </data>
+  <data name="Controller.Report.PrepareFirst" xml:space="preserve">
+    <value>Prepare the final study report first.</value>
+  </data>
+  <data name="Controller.Report.ApprovalRequired" xml:space="preserve">
+    <value>The final report must be approved by a physician before submission to e-health.</value>
+  </data>
+  <data name="Controller.Report.SubmittedPreviously" xml:space="preserve">
+    <value>The final report has already been submitted to e-health.</value>
+  </data>
+  <data name="Controller.Report.SubmittedDemo" xml:space="preserve">
+    <value>The final report has been submitted to e-health (demonstration simulation).</value>
+  </data>
+  <data name="Controller.Language.Unsupported" xml:space="preserve">
+    <value>Unsupported culture.</value>
+  </data>
+  <data name="Research.Project.081dcc0a3f5e2bc5" xml:space="preserve">
+    <value>Upper-limb radiographs.</value>
+  </data>
+  <data name="Research.Project.399fb5bd7e7922ae" xml:space="preserve">
+    <value>Images of pediatric supracondylar humeral fractures.</value>
+  </data>
+  <data name="Research.Project.398ee239f8227703" xml:space="preserve">
+    <value>Fracture classification and localization data.</value>
+  </data>
+  <data name="Research.Project.4d9e8fe12a25545d" xml:space="preserve">
+    <value>Fracture images from various anatomical regions.</value>
+  </data>
+  <data name="Research.Project.d8eec8f77c3e2173" xml:space="preserve">
+    <value>An additional source of bone radiographs.</value>
+  </data>
+  <data name="Research.Project.76799f992dc6c20e" xml:space="preserve">
+    <value>Initial study</value>
+  </data>
+  <data name="Research.Project.ac93f24a2c6cbf65" xml:space="preserve">
+    <value>Analysis of individual models</value>
+  </data>
+  <data name="Research.Project.480a068f30d6b83b" xml:space="preserve">
+    <value>Assess the capabilities of classification and localization methods.</value>
+  </data>
+  <data name="Research.Project.23cd4437248da82a" xml:space="preserve">
+    <value>Data cleaning, anatomical segmentation and component fusion.</value>
+  </data>
+  <data name="Research.Project.f82d4581ab21c896" xml:space="preserve">
+    <value>Extend fracture detection with anatomical location identification.</value>
+  </data>
+  <data name="Research.Project.a309546f607bd03d" xml:space="preserve">
+    <value>Analysis of training strategies</value>
+  </data>
+  <data name="Research.Project.693e6a0b4a5c53ec" xml:space="preserve">
+    <value>Extension of the independent study and DenseNet161 variants.</value>
+  </data>
+  <data name="Research.Project.6db6d57e72f4cbf9" xml:space="preserve">
+    <value>Investigate the effect of training parameters on model performance.</value>
+  </data>
+  <data name="Research.Project.ffa8113539430271" xml:space="preserve">
+    <value>Architectural diversity</value>
+  </data>
+  <data name="Research.Project.55d82d6e5935ef8c" xml:space="preserve">
+    <value>Investigate whether different architectures complement each other.</value>
+  </data>
+  <data name="Research.Project.d8b554775201c997" xml:space="preserve">
+    <value>Dataset and model expansion</value>
+  </data>
+  <data name="Research.Project.5514b8459e424c8c" xml:space="preserve">
+    <value>Additional data, model training and anatomical segmentation.</value>
+  </data>
+  <data name="Research.Project.95c03ac94e9b7616" xml:space="preserve">
+    <value>Improve training data diversity and component performance.</value>
+  </data>
+  <data name="Research.Project.349b3e4afa7b8391" xml:space="preserve">
+    <value>Four AI components and anatomical zone identification.</value>
+  </data>
+  <data name="Research.Project.c3d372650dbcb420" xml:space="preserve">
+    <value>Evaluate overall system performance and methodological complementarity.</value>
+  </data>
+  <data name="Research.Project.7f626ddff83e363b" xml:space="preserve">
+    <value>Candidate selection</value>
+  </data>
+  <data name="Research.Project.d809ac3ebaf8cf14" xml:space="preserve">
+    <value>Model outputs</value>
+  </data>
+  <data name="Research.Project.0843fac664403f1e" xml:space="preserve">
+    <value>Anatomical assessment</value>
+  </data>
+  <data name="Research.Project.bbfcff9e38817dd1" xml:space="preserve">
+    <value>Before bounding-box fusion</value>
+  </data>
+  <data name="Research.Project.441c816e1c63f22b" xml:space="preserve">
+    <value>Bounding-box fusion</value>
+  </data>
+  <data name="Research.Project.2197735bc79869f9" xml:space="preserve">
+    <value>IoU and model support</value>
+  </data>
+  <data name="Research.Project.8e05127583e20f57" xml:space="preserve">
+    <value>Additional assessment</value>
+  </data>
+  <data name="Research.Project.cc78c35493cf7ab3" xml:space="preserve">
+    <value>Anatomical information</value>
+  </data>
+  <data name="Research.Project.0e4572d71678c7f8" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Research.Project.6368ab5cb2068f0c" xml:space="preserve">
+    <value>Input threshold</value>
+  </data>
+  <data name="Research.Project.05b637c7b5ea1c5a" xml:space="preserve">
+    <value>Candidate limit per model</value>
+  </data>
+  <data name="Research.Project.28d96c71bf406949" xml:space="preserve">
+    <value>Bounding-box fusion IoU</value>
+  </data>
+  <data name="Research.Project.c65c47915fae84fc" xml:space="preserve">
+    <value>Coordinate fusion</value>
+  </data>
+  <data name="Research.Project.b824e7142926d7a5" xml:space="preserve">
+    <value>Scoring method</value>
+  </data>
+  <data name="Research.Project.9afd1eae6bf6c010" xml:space="preserve">
+    <value>Pre-fusion anatomical feature</value>
+  </data>
+  <data name="Research.Project.f568413c44db4f57" xml:space="preserve">
+    <value>Pre-fusion anatomical coefficient</value>
+  </data>
+  <data name="Research.Project.730f1d1f5dcc1f58" xml:space="preserve">
+    <value>Post-fusion anatomical feature</value>
+  </data>
+  <data name="Research.Project.d6a7503ed802b56f" xml:space="preserve">
+    <value>Post-fusion anatomical coefficient</value>
+  </data>
+  <data name="Research.Project.d3afd46ec75eeca8" xml:space="preserve">
+    <value>Schematic representation of the three humeral zones</value>
+  </data>
+  <data name="Research.Project.01e94afff50e571b" xml:space="preserve">
+    <value>Gating strategy</value>
+  </data>
+  <data name="Research.Project.fd37e931d9ef41fc" xml:space="preserve">
+    <value>Confidence weights</value>
+  </data>
+  <data name="Research.Project.f29f908d53c1b66d" xml:space="preserve">
+    <value>Mask threshold</value>
+  </data>
+  <data name="Research.Project.31b24c90139fdfcd" xml:space="preserve">
+    <value>Activation maps from two layers</value>
+  </data>
+  <data name="Research.Project.0ef4a62ae659eaf7" xml:space="preserve">
+    <value>Final activation map</value>
+  </data>
+  <data name="Research.Project.eb3852ae8cd49f55" xml:space="preserve">
+    <value>Technical CAM_A configuration</value>
+  </data>
+  <data name="Research.Project.87c18644b77cfb13" xml:space="preserve">
+    <value>Method family</value>
+  </data>
+  <data name="Research.Project.17d940d0abb85b67" xml:space="preserve">
+    <value>CAM configuration</value>
+  </data>
+  <data name="Research.Project.6b40bc4b2d3eac4c" xml:space="preserve">
+    <value>Anatomical method</value>
+  </data>
+  <data name="Research.Project.6a7300ff7aff7147" xml:space="preserve">
+    <value>Output type</value>
+  </data>
+  <data name="Research.Project.aac59c9a58696f55" xml:space="preserve">
+    <value>Fracture decision</value>
+  </data>
+  <data name="Research.Project.4a5ed44109d1ce60" xml:space="preserve">
+    <value>Candidate localization</value>
+  </data>
+  <data name="Research.Project.c200d7288f5d3876" xml:space="preserve">
+    <value>Segmentation models</value>
+  </data>
+  <data name="Research.Project.4157b51deab220e9" xml:space="preserve">
+    <value>Anatomical masks</value>
+  </data>
+  <data name="Research.Project.eaca16076a237fa1" xml:space="preserve">
+    <value>Activation map</value>
+  </data>
+  <data name="Research.Project.fd9931994e932b8f" xml:space="preserve">
+    <value>Fracture decision</value>
+  </data>
+  <data name="Research.Project.cdedb472c55eb23d" xml:space="preserve">
+    <value>Determined by the classifier ensemble.</value>
+  </data>
+  <data name="Research.Project.f2d9ea52f76e0c39" xml:space="preserve">
+    <value>A candidate image region is provided.</value>
+  </data>
+  <data name="Research.Project.93b7fe9bd7cf5df5" xml:space="preserve">
+    <value>Localization and anatomical evidence are combined.</value>
+  </data>
+  <data name="Research.Project.2e4cc83c0303d9bf" xml:space="preserve">
+    <value>What proportion of the candidate bounding box lies within the zone?</value>
+  </data>
+  <data name="Research.Project.88233b3c0bb07dd3" xml:space="preserve">
+    <value>Distance-based feature</value>
+  </data>
+  <data name="Research.Project.401758fe0fdfd145" xml:space="preserve">
+    <value>How close is the anatomical zone to the candidate region?</value>
+  </data>
+  <data name="Research.Project.238e356c20da0c8a" xml:space="preserve">
+    <value>Grad-CAM feature</value>
+  </data>
+  <data name="Research.Project.5eda1054c41ab08a" xml:space="preserve">
+    <value>Does the primary CAM_A activation point lie within the zone?</value>
+  </data>
+  <data name="Research.Project.1305ca3f2d47adcc" xml:space="preserve">
+    <value>Mathematical principle of anatomical zone fusion</value>
+  </data>
+  <data name="Research.Project.6569f809cfe1f3ed" xml:space="preserve">
+    <value>Primary evaluation</value>
+  </data>
+  <data name="Research.Project.05929292134a5e3c" xml:space="preserve">
+    <value>Additional exploratory evaluation</value>
+  </data>
+  <data name="Research.Project.f9551cfe8ba30880" xml:space="preserve">
+    <value>Retrospective evaluation</value>
+  </data>
+  <data name="Research.Project.4635f6475b02c976" xml:space="preserve">
+    <value>Sensitivity analysis subset</value>
+  </data>
+  <data name="Research.Project.2bebd02e372e391a" xml:space="preserve">
+    <value>Pooled descriptive evaluation</value>
+  </data>
+  <data name="Research.Project.e908035dd4eee4c6" xml:space="preserve">
+    <value>Sensitivity analysis of the pooled sample</value>
+  </data>
+  <data name="Research.Project.5fb15793632144da" xml:space="preserve">
+    <value>What proportion of all classification decisions is correct?</value>
+  </data>
+  <data name="Research.Project.c980e53a57e8af70" xml:space="preserve">
+    <value>What proportion of actual fractures is detected?</value>
+  </data>
+  <data name="Research.Project.7a9ab6d4fb3dd11f" xml:space="preserve">
+    <value>What proportion of images without fractures is correctly identified?</value>
+  </data>
+  <data name="Research.Project.44ff203fc6330feb" xml:space="preserve">
+    <value>The harmonic mean of precision and sensitivity.</value>
+  </data>
+  <data name="Research.Project.5abcf794c2dfb150" xml:space="preserve">
+    <value>Overlap between the predicted and reference regions.</value>
+  </data>
+  <data name="Research.Project.ec6784d0069ef585" xml:space="preserve">
+    <value>Agreement metric between the predicted and reference masks.</value>
+  </data>
+  <data name="Research.Project.eb6107ad045313e8" xml:space="preserve">
+    <value>Result traceability</value>
+  </data>
+  <data name="Research.Project.662718489280b1cd" xml:space="preserve">
+    <value>AI analysis records, model version, physician decision and audit information.</value>
+  </data>
+  <data name="Research.Project.f7891f42657e7777" xml:space="preserve">
+    <value>Visual explanation</value>
+  </data>
+  <data name="Research.Project.95afce16ea7bf2a7" xml:space="preserve">
+    <value>Radiograph, candidate localization, Grad-CAM and anatomical masks.</value>
+  </data>
+  <data name="Research.Project.71b49319b0dd540a" xml:space="preserve">
+    <value>Medical conclusion</value>
+  </data>
+  <data name="Research.Project.de480a3b7977e22a" xml:space="preserve">
+    <value>Physician review, report approval and PDF document.</value>
+  </data>
+  <data name="Research.Project.fc00445733a48249" xml:space="preserve">
+    <value>Model inference is separated from the main web application.</value>
+  </data>
+  <data name="Research.Architecture.01a75f610632e017" xml:space="preserve">
+    <value>Dense connections between layers enable the reuse of previously extracted features.</value>
+  </data>
+  <data name="Research.Architecture.e686ead46fcb8f73" xml:space="preserve">
+    <value>Fracture classification and Grad-CAM localization.</value>
+  </data>
+  <data name="Research.Architecture.d6682b9a6570a31b" xml:space="preserve">
+    <value>Residual connections facilitate the optimization of deep neural networks.</value>
+  </data>
+  <data name="Research.Architecture.8a71f1102532d7c7" xml:space="preserve">
+    <value>Binary fracture classification.</value>
+  </data>
+  <data name="Research.Architecture.e0da996aeb94221d" xml:space="preserve">
+    <value>An efficient convolutional block architecture optimized for training speed and accuracy.</value>
+  </data>
+  <data name="Research.Architecture.6553669eebface3c" xml:space="preserve">
+    <value>A modernized CNN architecture using depthwise convolutions and an updated block structure.</value>
+  </data>
+  <data name="Research.Architecture.afb97f6813dd16f9" xml:space="preserve">
+    <value>A hierarchical transformer network using a shifted-window attention mechanism.</value>
+  </data>
+  <data name="Research.Architecture.9a2a256edfb3d4e1" xml:space="preserve">
+    <value>Single-stage object detection predicting object regions and confidence scores.</value>
+  </data>
+  <data name="Research.Architecture.6a3e4b041142bfd6" xml:space="preserve">
+    <value>Fracture region detection.</value>
+  </data>
+  <data name="Research.Architecture.74f8d3d9558085ba" xml:space="preserve">
+    <value>A single-stage detector with an updated feature-processing architecture.</value>
+  </data>
+  <data name="Research.Architecture.0ab85afbaac7a519" xml:space="preserve">
+    <value>Single-stage object detection architecture.</value>
+  </data>
+  <data name="Research.Architecture.fbed16b22ff95cde" xml:space="preserve">
+    <value>A two-stage detector: region proposal generation, classification and bounding box refinement.</value>
+  </data>
+  <data name="Research.Architecture.b0423d51f44ee470" xml:space="preserve">
+    <value>Object detection is extended with individual instance segmentation mask predictions.</value>
+  </data>
+  <data name="Research.Architecture.dea256f68ea65e2c" xml:space="preserve">
+    <value>Segmentation of anatomical humeral zones.</value>
+  </data>
+  <data name="Research.Architecture.79564321f06fb8cd" xml:space="preserve">
+    <value>Pretraining</value>
+  </data>
+  <data name="Research.Architecture.9e2a5327c1e7270c" xml:space="preserve">
+    <value>Gradient accumulation steps</value>
+  </data>
+  <data name="Research.Architecture.af816010baea159f" xml:space="preserve">
+    <value>Maximum number of epochs</value>
+  </data>
+  <data name="Research.Architecture.98977221ebdc3863" xml:space="preserve">
+    <value>Early stopping patience</value>
+  </data>
+  <data name="Research.Architecture.971adb369a8d8158" xml:space="preserve">
+    <value>Classification head learning rate</value>
+  </data>
+  <data name="Research.Architecture.6bd497eead146d75" xml:space="preserve">
+    <value>Weight decay</value>
+  </data>
+  <data name="Research.Architecture.7774753412673800" xml:space="preserve">
+    <value>Warm-up epochs</value>
+  </data>
+  <data name="Research.Architecture.57de7dda54da4eee" xml:space="preserve">
+    <value>Random seed</value>
+  </data>
+  <data name="Research.Architecture.24bea32182a9711a" xml:space="preserve">
+    <value>Minimum validation confidence</value>
+  </data>
+  <data name="Research.Architecture.b4fa5cb5b24b5c31" xml:space="preserve">
+    <value>Positive class weight</value>
+  </data>
+  <data name="Research.Architecture.f2ed3ef8b0634633" xml:space="preserve">
+    <value>Mixed precision</value>
+  </data>
+  <data name="Research.Architecture.66006aaa3829d6a2" xml:space="preserve">
+    <value>Test evaluation status</value>
+  </data>
+  <data name="Research.Architecture.47b631aa64885cda" xml:space="preserve">
+    <value>Failed to load the architecture catalog.</value>
+  </data>
+  <data name="Research.Architecture.6536b6cfd85e8fd7" xml:space="preserve">
+    <value>No hyperparameter data available.</value>
+  </data>
+  <data name="Research.Architecture.de6545365d80478f" xml:space="preserve">
+    <value>No numerical data available.</value>
+  </data>
+  <data name="Research.Architecture.e0f3a8fe6eb38e62" xml:space="preserve">
+    <value>Architectures</value>
+  </data>
+  <data name="Research.Architecture.fd30c5df38eaa172" xml:space="preserve">
+    <value>Network types investigated in the study</value>
+  </data>
+  <data name="Research.Architecture.bec9c21b15f24b0c" xml:space="preserve">
+    <value>Configuration records</value>
+  </data>
+  <data name="Research.Architecture.259a18d79b7c1857" xml:space="preserve">
+    <value>Unique configurations</value>
+  </data>
+  <data name="Research.Architecture.2ce62d73740b9e0d" xml:space="preserve">
+    <value>Records with training history</value>
+  </data>
+  <data name="Research.Scientific.aabc6f0ef1f947dc" xml:space="preserve">
+    <value>Classification models</value>
+  </data>
+  <data name="Research.Scientific.4a1ee637638286d8" xml:space="preserve">
+    <value>Fracture detection</value>
+  </data>
+  <data name="Research.Scientific.cd3e2260e6a7ac83" xml:space="preserve">
+    <value>Comparison of the previous and new methods</value>
+  </data>
+  <data name="Research.Scientific.b8772b343ac808f4" xml:space="preserve">
+    <value>Primary test dataset: 106 fracture images and 106 non-fracture images.</value>
+  </data>
+  <data name="Research.Scientific.7105139ea9736d14" xml:space="preserve">
+    <value>Additional exploratory testing. Results depend on the data sources.</value>
+  </data>
+  <data name="Research.Scientific.287dc95c086984ad" xml:space="preserve">
+    <value>Combined TEST212 and TEST289 dataset. This is not an additional independent test.</value>
+  </data>
+  <data name="Research.Scientific.da4928b19b9e3589" xml:space="preserve">
+    <value>Retrospective evaluation. Complete data independence has not been confirmed.</value>
+  </data>
+  <data name="Research.Scientific.546aa10b3672f689" xml:space="preserve">
+    <value>Sensitivity analysis subset of TEST515 after removing one image.</value>
+  </data>
+  <data name="Research.Scientific.cafc6c83a152b422" xml:space="preserve">
+    <value>Combined results of TEST212, TEST289 and TEST515. This is not a fourth independent test.</value>
+  </data>
+  <data name="Research.Scientific.b7b24d8625e1ac53" xml:space="preserve">
+    <value>Sensitivity analysis of the combined results using TEST514 instead of TEST515.</value>
+  </data>
+  <data name="Research.Scientific.e9fe0f99120ac385" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Research.Scientific.51f69081e372399b" xml:space="preserve">
+    <value>With fracture</value>
+  </data>
+  <data name="Research.Scientific.0b6fb0a0d1181323" xml:space="preserve">
+    <value>Without fracture</value>
+  </data>
+  <data name="Research.Scientific.e133943052da2f50" xml:space="preserve">
+    <value>Balanced accuracy</value>
+  </data>
+  <data name="Research.Scientific.dcad85ab83b554cd" xml:space="preserve">
+    <value>Failed to load ${path}</value>
+  </data>
+  <data name="Research.Scientific.ae237fd189358b79" xml:space="preserve">
+    <value>Table not found: ${id}</value>
+  </data>
+  <data name="Research.Scientific.4a6c919b5f1e7890" xml:space="preserve">
+    <value>Neural network architectures</value>
+  </data>
+  <data name="Research.Scientific.3dffcd812f20cf5b" xml:space="preserve">
+    <value>Documented method variants</value>
+  </data>
+  <data name="Research.Scientific.fa56d296728d8a07" xml:space="preserve">
+    <value>V6 model instances</value>
+  </data>
+  <data name="Research.Scientific.7e27558622427aca" xml:space="preserve">
+    <value>Original image files</value>
+  </data>
+  <data name="Research.Scientific.abc9b8478f61eef7" xml:space="preserve">
+    <value>Dataset versions</value>
+  </data>
+  <data name="Research.Scientific.576c1f2692e15e51" xml:space="preserve">
+    <value>Component methods</value>
+  </data>
+  <data name="Research.Scientific.60aa6563c8aa1538" xml:space="preserve">
+    <value>Zone determination algorithms</value>
+  </data>
+  <data name="Research.Scientific.0623651d50e22c67" xml:space="preserve">
+    <value>Classification architectures</value>
+  </data>
+  <data name="Research.Scientific.08e3246dfa6e9125" xml:space="preserve">
+    <value>Documented methods</value>
+  </data>
+  <data name="Research.Scientific.bedfffd126c02c45" xml:space="preserve">
+    <value>Detection architectures</value>
+  </data>
+  <data name="Research.Scientific.793ca92befb8695d" xml:space="preserve">
+    <value>Fusion methods</value>
+  </data>
+  <data name="Research.Scientific.cc25a642d21a3aa4" xml:space="preserve">
+    <value>Selected fusion method</value>
+  </data>
+  <data name="Research.Scientific.095a1e4b1933b037" xml:space="preserve">
+    <value>Segmentation architecture</value>
+  </data>
+  <data name="Research.Scientific.d7a59686733e65f9" xml:space="preserve">
+    <value>V6 segmentation models</value>
+  </data>
+  <data name="Research.Scientific.d452419e6cc8f210" xml:space="preserve">
+    <value>Selected method</value>
+  </data>
+  <data name="Research.Scientific.ea816e844798ec8a" xml:space="preserve">
+    <value>Documented CAM methods</value>
+  </data>
+  <data name="Research.Scientific.32161a61d06b902a" xml:space="preserve">
+    <value>V6 CAM architecture</value>
+  </data>
+  <data name="Research.Scientific.eb3101cf92384b30" xml:space="preserve">
+    <value>Model instances</value>
+  </data>
+  <data name="Research.Scientific.e5b9465c738fd578" xml:space="preserve">
+    <value>Selected zone determination method</value>
+  </data>
+  <data name="Research.Scientific.a86795e5d247e32e" xml:space="preserve">
+    <value>Shared fracture images</value>
+  </data>
+  <data name="Research.Scientific.7dffe45f92954dfb" xml:space="preserve">
+    <value>Shared non-fracture images</value>
+  </data>
+  <data name="Research.Scientific.b25c4ffd5ce1e485" xml:space="preserve">
+    <value>Combined TEST cohort</value>
+  </data>
+  <data name="Research.Scientific.d46c74428e12cdd6" xml:space="preserve">
+    <value>Missed fractures (FN)</value>
+  </data>
+  <data name="Research.Scientific.f80a6ba4089984c1" xml:space="preserve">
+    <value>Research prototype</value>
+  </data>
+  <data name="Research.Scientific.427b286323fcb87b" xml:space="preserve">
+    <value>Confirmation of independence</value>
+  </data>
+  <data name="Research.Scientific.b3156803b4436717" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Research.Scientific.0a994b62830c38f4" xml:space="preserve">
+    <value>Physician review</value>
+  </data>
+  <data name="Research.Scientific.4b6680656b5b3a17" xml:space="preserve">
+    <value>Images in the selected TEST dataset</value>
+  </data>
+  <data name="Research.Scientific.aa253e5c0224473b" xml:space="preserve">
+    <value>Classification accuracy</value>
+  </data>
+  <data name="Research.Scientific.f79e9e398bff4682" xml:space="preserve">
+    <value>Confusion matrix</value>
+  </data>
+  <data name="Research.Scientific.92a69ee9471035ce" xml:space="preserve">
+    <value>Diagnostic metrics</value>
+  </data>
+  <data name="Research.Scientific.033acaf649503a17" xml:space="preserve">
+    <value>DenseNet161, Grad-CAM, YOLO and Faster R-CNN. Development of the initial classification and localization methodology.</value>
+  </data>
+  <data name="Research.Scientific.e72635b3c0bd8395" xml:space="preserve">
+    <value>Dataset cleaning, anatomical zone segmentation and development of an integrated solution.</value>
+  </data>
+  <data name="Research.Scientific.72f8f9a93caa7dc3" xml:space="preserve">
+    <value>Extension of the independent study and analysis of DenseNet161 training strategies.</value>
+  </data>
+  <data name="Research.Scientific.5f00e095c6ad127d" xml:space="preserve">
+    <value>Experiments with heterogeneous classifiers and different detection architectures.</value>
+  </data>
+  <data name="Research.Scientific.f03bf5205a4e8ecd" xml:space="preserve">
+    <value>Dataset expansion, model training and refinement of anatomical segmentation.</value>
+  </data>
+  <data name="Research.Scientific.27169d0181e95c27" xml:space="preserve">
+    <value>Component ensembles, fusion of Grad-CAM methods and final integrated evaluation.</value>
+  </data>
+  <data name="Research.Scientific.bf119310fbba0fad" xml:space="preserve">
+    <value>Data collection</value>
+  </data>
+  <data name="Research.Scientific.d35b6b8d0c5d1e29" xml:space="preserve">
+    <value>Five original data sources.</value>
+  </data>
+  <data name="Research.Scientific.c503808283cda723" xml:space="preserve">
+    <value>Analysis of image suitability, annotations and anatomical zones.</value>
+  </data>
+  <data name="Research.Scientific.6591e69b932f5239" xml:space="preserve">
+    <value>Data audit</value>
+  </data>
+  <data name="Research.Scientific.c39f4b1d66aa189a" xml:space="preserve">
+    <value>SHA256 duplicate and patient overlap checks.</value>
+  </data>
+  <data name="Research.Scientific.97b1e0c9f046e0c1" xml:space="preserve">
+    <value>Model training</value>
+  </data>
+  <data name="Research.Scientific.b7462b6811d68179" xml:space="preserve">
+    <value>Experiments with individual architectures and hyperparameters.</value>
+  </data>
+  <data name="Research.Scientific.8a4eb7f30c6e588f" xml:space="preserve">
+    <value>Method fusion</value>
+  </data>
+  <data name="Research.Scientific.fc5c4158501c054a" xml:space="preserve">
+    <value>Classification, detection, anatomy and CAM ensembles.</value>
+  </data>
+  <data name="Research.Scientific.c457af71c2e176bb" xml:space="preserve">
+    <value>Testing of the fixed configuration and error analysis.</value>
+  </data>
+  <data name="Research.Scientific.f47c69a4e1315ccf" xml:space="preserve">
+    <value>Binary classification accuracy</value>
+  </data>
+  <data name="Research.Scientific.97cac59a4a7fc9f8" xml:space="preserve">
+    <value>Final four-class classification accuracy</value>
+  </data>
+  <data name="Research.Scientific.a43ef6536fb154de" xml:space="preserve">
+    <value>Correct zone across all fracture cases</value>
+  </data>
+  <data name="Research.Scientific.0cde53273cb02272" xml:space="preserve">
+    <value>Zone accuracy among correctly detected fractures</value>
+  </data>
+  <data name="Research.Scientific.821fc23dbf83360d" xml:space="preserve">
+    <value>Scope of the study</value>
+  </data>
+  <data name="Research.Scientific.6f2be82dddad240d" xml:space="preserve">
+    <value>Training configuration records</value>
+  </data>
+  <data name="Research.Scientific.1ecf98116d2a4573" xml:space="preserve">
+    <value>Unique configuration SHA256 hashes</value>
+  </data>
+  <data name="Research.Scientific.71917e8e6a001acf" xml:space="preserve">
+    <value>Diagnostic results of the final method</value>
+  </data>
+  <data name="Research.Scientific.39fe7e8365ae5da4" xml:space="preserve">
+    <value>Comparison of the previous and new methods</value>
+  </data>
+  <data name="Research.Scientific.c297a2c962a0045e" xml:space="preserve">
+    <value>Main contribution of the study</value>
+  </data>
+  <data name="Research.Scientific.759f8aa56d5f551a" xml:space="preserve">
+    <value>Evaluation principle</value>
+  </data>
+  <data name="Research.Scientific.d198620033c62c81" xml:space="preserve">
+    <value>Architecture of the integrated method</value>
+  </data>
+  <data name="Research.Scientific.dfa45aada7a67ccb" xml:space="preserve">
+    <value>Search table...</value>
+  </data>
+  <data name="Research.Scientific.fd0def3fb5cf740f" xml:space="preserve">
+    <value>Search table</value>
+  </data>
+  <data name="Research.Scientific.74821f2a980cf4d9" xml:space="preserve">
+    <value>Filter group</value>
+  </data>
+  <data name="Research.Scientific.dc1885f6a7197e08" xml:space="preserve">
+    <value>&lt;option value=""&gt;All groups&lt;/option&gt;</value>
+  </data>
+  <data name="Research.Scientific.fc689ed2c33f485a" xml:space="preserve">
+    <value>Loading results...</value>
+  </data>
+  <data name="Research.Scientific.86d289fe6e3a00e2" xml:space="preserve">
+    <value>Classifier comparison</value>
+  </data>
+  <data name="Research.Scientific.6344624ea5e38900" xml:space="preserve">
+    <value>Comparison of V4 and V5</value>
+  </data>
+  <data name="Research.Scientific.60b07c1a810a3474" xml:space="preserve">
+    <value>Results by anatomical zone</value>
+  </data>
+  <data name="Research.Scientific.c71a23f20a80eeb4" xml:space="preserve">
+    <value>Detection evaluation</value>
+  </data>
+  <data name="Research.Scientific.88d6b993fcd84791" xml:space="preserve">
+    <value>Results of detectors and MIX methods</value>
+  </data>
+  <data name="Research.Scientific.09aa160c272d852d" xml:space="preserve">
+    <value>Component contribution analysis</value>
+  </data>
+  <data name="Research.Scientific.464104abfce8dc7f" xml:space="preserve">
+    <value>Comparison of segmentation methods</value>
+  </data>
+  <data name="Research.Scientific.1cb0a6793a32b9ec" xml:space="preserve">
+    <value>Comparison of Grad-CAM methods</value>
+  </data>
+  <data name="Research.Scientific.fc603a522e494736" xml:space="preserve">
+    <value>Contribution of anatomical constraints</value>
+  </data>
+  <data name="Research.Scientific.4f979fe9569b28f4" xml:space="preserve">
+    <value>Comparison of anatomical constraints</value>
+  </data>
+  <data name="Research.Scientific.3ac8c1c62a0fd665" xml:space="preserve">
+    <value>Anatomical zone determination methods</value>
+  </data>
+  <data name="Research.Scientific.4402fc28abcb8c01" xml:space="preserve">
+    <value>Zone results by data source</value>
+  </data>
+  <data name="Research.Scientific.8dee0b31ec9c9be3" xml:space="preserve">
+    <value>Component execution time</value>
+  </data>
+  <data name="Research.Scientific.7ac6d844b1d95068" xml:space="preserve">
+    <value>Results of all TEST datasets</value>
+  </data>
+  <data name="Research.Scientific.59040f8c86ae5f81" xml:space="preserve">
+    <value>Paired comparison principle</value>
+  </data>
+  <data name="Research.Scientific.83fb498436604284" xml:space="preserve">
+    <value>Architecture comparison</value>
+  </data>
+  <data name="Research.Scientific.67b6159a2bdcbe14" xml:space="preserve">
+    <value>Paired method comparison</value>
+  </data>
+  <data name="Research.Scientific.65ff4ae0701313a8" xml:space="preserve">
+    <value>Statistical comparison</value>
+  </data>
+  <data name="Research.Scientific.17106305a90c3481" xml:space="preserve">
+    <value>Error structure of positive cases</value>
+  </data>
+  <data name="Research.Scientific.4a1f57cfd48c8e5c" xml:space="preserve">
+    <value>Errors by data source</value>
+  </data>
+  <data name="Research.Scientific.3624ef1035d037e4" xml:space="preserve">
+    <value>Relationship between classification scores and errors</value>
+  </data>
+  <data name="Research.Scientific.e6ee8d4214486d1b" xml:space="preserve">
+    <value>Localization of false-negative cases</value>
+  </data>
+  <data name="Research.Scientific.18377f952f6bc335" xml:space="preserve">
+    <value>Structure of observed errors</value>
+  </data>
+  <data name="Research.Scientific.da30540aa197a3d0" xml:space="preserve">
+    <value>${manifest.tables.length} tables ·</value>
+  </data>
+  <data name="Research.Scientific.6f6c3cffabc6e552" xml:space="preserve">
+    <value>Error loading research data:</value>
+  </data>
+  <data name="Research.Scientific.c7a708029536e341" xml:space="preserve">
+    <value>Quality control</value>
+  </data>
+  <data name="Research.Scientific.886f3abb2967683a" xml:space="preserve">
+    <value>Cleaned MURA</value>
+  </data>
+  <data name="Research.Scientific.8fb039b16020fbae" xml:space="preserve">
+    <value>Fracture YOLO V2 without implants</value>
+  </data>
+  <data name="Research.Scientific.ab8fa1890d04df97" xml:space="preserve">
+    <value>Expanded detection dataset</value>
+  </data>
+  <data name="Research.Scientific.3e2594ab287e2c67" xml:space="preserve">
+    <value>Anatomical segmentation test dataset</value>
+  </data>
+  <data name="Research.Scientific.6acf990404e51e78" xml:space="preserve">
+    <value>&lt;span class="ds-badge old"&gt;Initial study&lt;/span&gt;</value>
+  </data>
+  <data name="Research.Scientific.481846fe16810616" xml:space="preserve">
+    <value>&lt;span class="ds-badge new"&gt;New study&lt;/span&gt;</value>
+  </data>
+  <data name="Research.Scientific.6d1f1543092490f3" xml:space="preserve">
+    <value>Research stage</value>
+  </data>
+  <data name="Research.Scientific.f4cc8647286eeb6f" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Research.Scientific.27d43ad6050cd9ed" xml:space="preserve">
+    <value>Main sources</value>
+  </data>
+  <data name="Research.Scientific.c718cf94b9a1031a" xml:space="preserve">
+    <value>Dataset versions</value>
+  </data>
+  <data name="Research.Scientific.4fd81e716003936f" xml:space="preserve">
+    <value>Unique images by SHA256</value>
+  </data>
+  <data name="Research.Scientific.848c0b9cbf4e63e6" xml:space="preserve">
+    <value>Data preparation methodology</value>
+  </data>
+  <data name="Research.Scientific.e27ba9e98e3c47fc" xml:space="preserve">
+    <value>From original radiographs to neural network evaluation</value>
+  </data>
+  <data name="Research.Scientific.89ce159f51b93221" xml:space="preserve">
+    <value>Original data sources</value>
+  </data>
+  <data name="Research.Scientific.65a174d9c4bada8e" xml:space="preserve">
+    <value>Humeral radiographs</value>
+  </data>
+  <data name="Research.Scientific.fe11d12e731bb04f" xml:space="preserve">
+    <value>Duplicate and quality checks</value>
+  </data>
+  <data name="Research.Scientific.cc562a718119da89" xml:space="preserve">
+    <value>Models and integrated method</value>
+  </data>
+  <data name="Research.Scientific.4fce384fa553d672" xml:space="preserve">
+    <value>Main expanded datasets</value>
+  </data>
+  <data name="Research.Scientific.cea062e772c63ac3" xml:space="preserve">
+    <value>Classification, detection and segmentation dataset sizes</value>
+  </data>
+  <data name="Research.Scientific.85ce400725b351d1" xml:space="preserve">
+    <value>Images from different tasks and dataset versions may overlap. The total number of unique radiographs will be reported after a comprehensive inventory audit.</value>
+  </data>
+  <data name="Research.Scientific.54a6df24de1fb887" xml:space="preserve">
+    <value>Upper-limb radiographs. The local XR_HUMERUS directory contains 1,560 images.</value>
+  </data>
+  <data name="Research.Scientific.4740e306ef86d1c6" xml:space="preserve">
+    <value>Fracture classification and localization. Substantial overlap with MURA.</value>
+  </data>
+  <data name="Research.Scientific.5516f799dfe3e5bb" xml:space="preserve">
+    <value>Pediatric humeral fracture data. Original TRAIN and VALID images are counted.</value>
+  </data>
+  <data name="Research.Scientific.1d3d19b4276097d7" xml:space="preserve">
+    <value>Additional radiograph source and exploratory evaluation.</value>
+  </data>
+  <data name="Research.Scientific.37e1f29eac5884d4" xml:space="preserve">
+    <value>Additional data from various anatomical regions. Expansion of the V5 datasets.</value>
+  </data>
+  <data name="Research.Scientific.4d787f9f31201e79" xml:space="preserve">
+    <value>Original image volume</value>
+  </data>
+  <data name="Research.Scientific.aeaaa5c677c2fe5e" xml:space="preserve">
+    <value>Five main sources</value>
+  </data>
+  <data name="Research.Scientific.20f98f68995351ff" xml:space="preserve">
+    <value>Unique SHA256 hashes</value>
+  </data>
+  <data name="Research.Scientific.d22142e9bdad1fa2" xml:space="preserve">
+    <value>Original datasets</value>
+  </data>
+  <data name="Research.Scientific.1a0be5c1399b9287" xml:space="preserve">
+    <value>Size of the original data sources</value>
+  </data>
+  <data name="Research.Scientific.4e261b2ab66f4d8b" xml:space="preserve">
+    <value>Image counts in the initial local datasets and original archives</value>
+  </data>
+  <data name="Research.Scientific.8f9a005d17b50b59" xml:space="preserve">
+    <value>Data source statistics</value>
+  </data>
+  <data name="Research.Scientific.6a2ec0b101a91e8e" xml:space="preserve">
+    <value>Original dataset sizes and their purpose in the study</value>
+  </data>
+  <data name="Research.Scientific.f8150d1b7eb2748c" xml:space="preserve">
+    <value>Original images</value>
+  </data>
+  <data name="Research.Scientific.fc0591130dec2888" xml:space="preserve">
+    <value>Use and characteristics</value>
+  </data>
+  <data name="Research.Scientific.a797002e2729a58c" xml:space="preserve">
+    <value>&lt;strong&gt;Total&lt;/strong&gt;</value>
+  </data>
+  <data name="Research.Scientific.d571ef6445c1f3aa" xml:space="preserve">
+    <value>Combined size of the five sources</value>
+  </data>
+  <data name="Research.Scientific.75c776fe9ca68be2" xml:space="preserve">
+    <value>103,307 is the number of images in the original sources.</value>
+  </data>
+  <data name="Research.Scientific.b560a85f63769ac2" xml:space="preserve">
+    <value>This is not the number of individually reviewed, training-used</value>
+  </data>
+  <data name="Research.Scientific.6c806372bfa46231" xml:space="preserve">
+    <value>or mutually unique radiographs.</value>
+  </data>
+  <data name="Research.Scientific.4be9ec5c01493739" xml:space="preserve">
+    <value>V3 data registry</value>
+  </data>
+  <data name="Research.Scientific.71353a67c71bcd55" xml:space="preserve">
+    <value>Consolidation of data from three sources using SHA256</value>
+  </data>
+  <data name="Research.Scientific.9779e7a1c0374efa" xml:space="preserve">
+    <value>Primary source</value>
+  </data>
+  <data name="Research.Scientific.ba18b40bd3e024c4" xml:space="preserve">
+    <value>Unique SHA256 hashes in the registry</value>
+  </data>
+  <data name="Research.Scientific.e00291b3024f94fa" xml:space="preserve">
+    <value>Data selection and protection</value>
+  </data>
+  <data name="Research.Scientific.ac4801e5814e4a14" xml:space="preserve">
+    <value>Audit of documented experimental manifests</value>
+  </data>
+  <data name="Research.Scientific.8b68c66858a51139" xml:space="preserve">
+    <value>Interim SHA256 statistics for distinct images</value>
+  </data>
+  <data name="Research.Scientific.97a988912058d2b0" xml:space="preserve">
+    <value>Unidentified source</value>
+  </data>
+  <data name="Research.Scientific.99c2f3724d7850b5" xml:space="preserve">
+    <value>The manifest audit is preliminary. Different image</value>
+  </data>
+  <data name="Research.Scientific.2b6796d5fcf74f35" xml:space="preserve">
+    <value>transformations may have different SHA256 hashes.</value>
+  </data>
+  <data name="Research.Scientific.3234203d6f2f5e86" xml:space="preserve">
+    <value>The total number of original radiographs actually used</value>
+  </data>
+  <data name="Research.Scientific.20c6a9075d3b2f64" xml:space="preserve">
+    <value>has not yet been confirmed.</value>
+  </data>
+  <data name="Research.Scientific.afac46726b81e4b8" xml:space="preserve">
+    <value>Roboflow is used for data annotation and preparation.</value>
+  </data>
+  <data name="Research.Scientific.c6d87c4d544cc3bd" xml:space="preserve">
+    <value>It is not an additional source of original radiographs.</value>
+  </data>
+  <data name="Research.Scientific.2dc2f7d7bcb20ddf" xml:space="preserve">
+    <value>Classification V5 – class distribution</value>
+  </data>
+  <data name="Research.Scientific.8d138f4a0ea5c1c0" xml:space="preserve">
+    <value>Training and validation data of the refined dataset</value>
+  </data>
+  <data name="Research.Scientific.8f721cd123c95f6a" xml:space="preserve">
+    <value>Radiographs</value>
+  </data>
+  <data name="Research.Scientific.4e581fbb5a9197f4" xml:space="preserve">
+    <value>Fracture bounding boxes</value>
+  </data>
+  <data name="Research.Scientific.0da2810ed38582e7" xml:space="preserve">
+    <value>Detection V5 – dataset composition</value>
+  </data>
+  <data name="Research.Scientific.e01bae229391b1be" xml:space="preserve">
+    <value>Image and fracture localization annotation counts</value>
+  </data>
+  <data name="Research.Scientific.4590f4f8d87f86f3" xml:space="preserve">
+    <value>The table shows the sizes of the prepared datasets. Subsets used to train individual models may be smaller.</value>
+  </data>
+  <data name="Research.Scientific.00d0d2e0feb00bb5" xml:space="preserve">
+    <value>dataset evolution</value>
+  </data>
+  <data name="Research.Scientific.cf1230295bf500b1" xml:space="preserve">
+    <value>Comparison of documented dataset version sizes</value>
+  </data>
+  <data name="Research.Scientific.fd13f07c4641280a" xml:space="preserve">
+    <value>Detailed dataset statistics</value>
+  </data>
+  <data name="Research.Scientific.62b57f47330dceb1" xml:space="preserve">
+    <value>Roboflow anatomy</value>
+  </data>
+  <data name="Research.Scientific.5d2040b7e860d191" xml:space="preserve">
+    <value>Registry records</value>
+  </data>
+  <data name="Research.Scientific.650f35a46915c4e5" xml:space="preserve">
+    <value>MURA fractures</value>
+  </data>
+  <data name="Research.Scientific.ec9788afa39e0fe1" xml:space="preserve">
+    <value>PediaSHF anatomy</value>
+  </data>
+  <data name="Research.Scientific.51a83660c09b9750" xml:space="preserve">
+    <value>Annotation methods</value>
+  </data>
+  <data name="Research.Scientific.b56e5d484476d3b2" xml:space="preserve">
+    <value>Data prepared for different neural network tasks</value>
+  </data>
+  <data name="Research.Scientific.7541139967242de5" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="Research.Scientific.9d0c0fd300ac6a9b" xml:space="preserve">
+    <value>Class label</value>
+  </data>
+  <data name="Research.Scientific.de5a3e38491ff1f6" xml:space="preserve">
+    <value>Fracture / no fracture</value>
+  </data>
+  <data name="Research.Scientific.19040f7d2d2d5f01" xml:space="preserve">
+    <value>Fracture region localization</value>
+  </data>
+  <data name="Research.Scientific.4f5db08a4c4dcad3" xml:space="preserve">
+    <value>Polygons and masks</value>
+  </data>
+  <data name="Research.Scientific.20e0070e25b2daf8" xml:space="preserve">
+    <value>Delineation of anatomical zones</value>
+  </data>
+  <data name="Research.Scientific.0a46d28985ab511d" xml:space="preserve">
+    <value>Roboflow anatomical segmentation</value>
+  </data>
+  <data name="Research.Scientific.243cb02c0ffcedb2" xml:space="preserve">
+    <value>Anatomical polygon statistics</value>
+  </data>
+  <data name="Research.Scientific.fcfef983bf52393e" xml:space="preserve">
+    <value>Number of polygons</value>
+  </data>
+  <data name="Research.Scientific.d374882b27f0d6d2" xml:space="preserve">
+    <value>Dataset prepared for anatomical segmentation evaluation</value>
+  </data>
+  <data name="Research.Scientific.084e8dadf7ae799c" xml:space="preserve">
+    <value>Unique patients</value>
+  </data>
+  <data name="Research.Scientific.24323c97acc4f364" xml:space="preserve">
+    <value>The dataset is not used for new training or hyperparameter selection. Historical exposure of V3 models to these data has been identified.</value>
+  </data>
+  <data name="Research.Scientific.62f0e61235aa9f1e" xml:space="preserve">
+    <value>Model test datasets</value>
+  </data>
+  <data name="Research.Scientific.2ffd886bce289629" xml:space="preserve">
+    <value>Test subsets documented in individual dataset versions</value>
+  </data>
+  <data name="Research.Scientific.bf7a3077686f33bd" xml:space="preserve">
+    <value>Structure of Full Fusion V6 evaluation populations</value>
+  </data>
+  <data name="Research.Scientific.bcb96d4bf8916796" xml:space="preserve">
+    <value>Primary evaluation of the integrated method</value>
+  </data>
+  <data name="Research.Scientific.18dbfd37c4dc6ecc" xml:space="preserve">
+    <value>Sensitivity analysis subset of TEST515</value>
+  </data>
+  <data name="Research.Scientific.07cfd34bb3ae0a21" xml:space="preserve">
+    <value>Combined descriptive evaluation population</value>
+  </data>
+  <data name="Research.Scientific.c6deabd339187a73" xml:space="preserve">
+    <value>Sensitivity analysis of the combined population</value>
+  </data>
+  <data name="Research.Scientific.adc74ccf84efad70" xml:space="preserve">
+    <value>Combined test datasets are not additional independent experiments. Their image counts are not added together as separate unique data.</value>
+  </data>
+  <data name="Research.Scientific.0b758c9f6fe15361" xml:space="preserve">
+    <value>Data quality and independence</value>
+  </data>
+  <data name="Research.Scientific.8f4c0640f1d4839b" xml:space="preserve">
+    <value>Data control procedures applied in the study</value>
+  </data>
+  <data name="Research.Scientific.4739379ffc974207" xml:space="preserve">
+    <value>Identification of exact image duplicates</value>
+  </data>
+  <data name="Research.Scientific.4f215f87a3333d65" xml:space="preserve">
+    <value>Search for visually similar images</value>
+  </data>
+  <data name="Research.Scientific.42e092482dee170d" xml:space="preserve">
+    <value>Patient identifiers</value>
+  </data>
+  <data name="Research.Scientific.8de9f064eaea2d45" xml:space="preserve">
+    <value>Patient overlap checks</value>
+  </data>
+  <data name="Research.Scientific.ab19aba645379643" xml:space="preserve">
+    <value>Annotation audit</value>
+  </data>
+  <data name="Research.Scientific.f7adf02cc02ae47c" xml:space="preserve">
+    <value>Quality control of bounding boxes and anatomical masks</value>
+  </data>
+  <data name="Research.Scientific.fe0e36ddaa7c85a2" xml:space="preserve">
+    <value>Data provenance registries</value>
+  </data>
+  <data name="Research.Scientific.5a982236ba4811cd" xml:space="preserve">
+    <value>Traceability of datasets and annotations</value>
+  </data>
+  <data name="Research.Scientific.eddb792dd11a34e5" xml:space="preserve">
+    <value>Medical consultations</value>
+  </data>
+  <data name="Research.Scientific.2b9c896ae2ab4f79" xml:space="preserve">
+    <value>Physician contribution to the study</value>
+  </data>
+  <data name="Research.Scientific.658c7633a0e2c04f" xml:space="preserve">
+    <value>The absence of exact duplicates does not by itself establish complete patient-level or data independence.</value>
+  </data>
+  <data name="Research.Scientific.bbf0b74c17de4ed7" xml:space="preserve">
+    <value>Accuracy</value>
+  </data>
+  <data name="Research.Scientific.50aad27b00a843a2" xml:space="preserve">
+    <value>Proportion of correctly classified cases.</value>
+  </data>
+  <data name="Research.Scientific.dec6ba9b5bfd1b0d" xml:space="preserve">
+    <value>A higher value is better, but the metric depends on class distribution.</value>
+  </data>
+  <data name="Research.Scientific.d0e6df14906e4f46" xml:space="preserve">
+    <value>Sensitivity</value>
+  </data>
+  <data name="Research.Scientific.68e9299462e14f38" xml:space="preserve">
+    <value>Proportion of actual fractures that were correctly detected.</value>
+  </data>
+  <data name="Research.Scientific.aa71ae2a89d69fd1" xml:space="preserve">
+    <value>Higher sensitivity means fewer missed fractures.</value>
+  </data>
+  <data name="Research.Scientific.25facf35dfe544dd" xml:space="preserve">
+    <value>Specificity</value>
+  </data>
+  <data name="Research.Scientific.66ab465d1899718a" xml:space="preserve">
+    <value>Proportion of non-fracture images that were correctly classified.</value>
+  </data>
+  <data name="Research.Scientific.da526455139ebf7f" xml:space="preserve">
+    <value>Higher specificity means fewer false-positive results.</value>
+  </data>
+  <data name="Research.Scientific.9c8dbc36de0e76b5" xml:space="preserve">
+    <value>Proportion of positive predictions that are actually correct.</value>
+  </data>
+  <data name="Research.Scientific.64bc0c8df3eb7450" xml:space="preserve">
+    <value>The metric also depends on fracture prevalence in the evaluated dataset.</value>
+  </data>
+  <data name="Research.Scientific.eb081fc8b7fe7db7" xml:space="preserve">
+    <value>Harmonic mean of precision and sensitivity.</value>
+  </data>
+  <data name="Research.Scientific.81619f182f73053b" xml:space="preserve">
+    <value>A higher value indicates a better balance between the two metrics.</value>
+  </data>
+  <data name="Research.Scientific.d82350aaf8472db4" xml:space="preserve">
+    <value>Mean of the recognition rates of both classes.</value>
+  </data>
+  <data name="Research.Scientific.08036641a9b7b7b6" xml:space="preserve">
+    <value>Useful when the class distribution is imbalanced.</value>
+  </data>
+  <data name="Research.Scientific.b6fd3d0ffa1143c3" xml:space="preserve">
+    <value>The ability of a model to distinguish positive and negative cases across decision thresholds.</value>
+  </data>
+  <data name="Research.Scientific.25caeb7ba9b04216" xml:space="preserve">
+    <value>1 indicates perfect discrimination, while 0.5 corresponds to random ranking.</value>
+  </data>
+  <data name="Research.Scientific.9e9a45ef88f746bc" xml:space="preserve">
+    <value>Summary measure of the precision–recall curve.</value>
+  </data>
+  <data name="Research.Scientific.28ec11aa6133858e" xml:space="preserve">
+    <value>A higher value is better. The proportion of positive cases should be considered when comparing datasets.</value>
+  </data>
+  <data name="Research.Scientific.e97d38704ea581a7" xml:space="preserve">
+    <value>Brier score</value>
+  </data>
+  <data name="Research.Scientific.4eb006299d6666e2" xml:space="preserve">
+    <value>Squared error of predicted probabilities.</value>
+  </data>
+  <data name="Research.Scientific.a0e201338ee74c52" xml:space="preserve">
+    <value>A lower value is better. Zero indicates perfect binary probability predictions.</value>
+  </data>
+  <data name="Research.Scientific.f5a3e522262f5403" xml:space="preserve">
+    <value>A binary classification quality metric using all four elements of the confusion matrix.</value>
+  </data>
+  <data name="Research.Scientific.ea9201df69f6d308" xml:space="preserve">
+    <value>Values range from −1 to 1. A higher value is better.</value>
+  </data>
+  <data name="Research.Scientific.42960c2c7722175b" xml:space="preserve">
+    <value>The boundary at which a classification score is converted into a binary decision.</value>
+  </data>
+  <data name="Research.Scientific.5114c61959f0ff4a" xml:space="preserve">
+    <value>p ≥ threshold → positive class</value>
+  </data>
+  <data name="Research.Scientific.908d29b0fa0fd697" xml:space="preserve">
+    <value>Lowering the threshold generally increases sensitivity but may reduce specificity.</value>
+  </data>
+  <data name="Research.Scientific.3c1a2d70063ac50c" xml:space="preserve">
+    <value>0 indicates no overlap between regions, while 1 indicates complete overlap.</value>
+  </data>
+  <data name="Research.Scientific.1e4d7f0b28a2b360" xml:space="preserve">
+    <value>Mean object detection AP using an IoU matching criterion of 0.50.</value>
+  </data>
+  <data name="Research.Scientific.12a5576de37ad7e3" xml:space="preserve">
+    <value>Evaluates detection performance and candidate ranking.</value>
+  </data>
+  <data name="Research.Scientific.64b34ef5df467597" xml:space="preserve">
+    <value>Object detection AP using a stricter IoU criterion.</value>
+  </data>
+  <data name="Research.Scientific.391a459a7ce48bb4" xml:space="preserve">
+    <value>Requires more accurate localization than mAP50.</value>
+  </data>
+  <data name="Research.Scientific.cb1c153af91ea734" xml:space="preserve">
+    <value>Mean AP across ten IoU thresholds.</value>
+  </data>
+  <data name="Research.Scientific.a7df06edcc835d38" xml:space="preserve">
+    <value>Evaluates detection performance across different localization accuracy requirements.</value>
+  </data>
+  <data name="Research.Scientific.d1af3ba688d07df7" xml:space="preserve">
+    <value>Overlap between predicted and reference segmentation masks.</value>
+  </data>
+  <data name="Research.Scientific.5dcb5c747a3c4ae3" xml:space="preserve">
+    <value>A higher value indicates better mask overlap.</value>
+  </data>
+  <data name="Research.Scientific.7f5a1f3aa8c62c1b" xml:space="preserve">
+    <value>Mean overlap of the highest-ranked detection candidate with the reference.</value>
+  </data>
+  <data name="Research.Scientific.b84ef724f890144f" xml:space="preserve">
+    <value>The first-ranked candidate is evaluated rather than the best candidate selected using the known reference.</value>
+  </data>
+  <data name="Research.Scientific.44424a193141af9c" xml:space="preserve">
+    <value>Mean IoU of the best candidate selected using the known reference.</value>
+  </data>
+  <data name="Research.Scientific.945b55d04f02c286" xml:space="preserve">
+    <value>Mean of the maximum candidate IoU values</value>
+  </data>
+  <data name="Research.Scientific.2a78c36b68772aa8" xml:space="preserve">
+    <value>Theoretical candidate potential. This is not a practically available selection algorithm.</value>
+  </data>
+  <data name="Research.Scientific.59a5d7760799ee78" xml:space="preserve">
+    <value>An existing fracture is correctly identified.</value>
+  </data>
+  <data name="Research.Scientific.8d5627148c714506" xml:space="preserve">
+    <value>Reference = 1, prediction = 1</value>
+  </data>
+  <data name="Research.Scientific.6b68850d22dc2048" xml:space="preserve">
+    <value>True-positive result.</value>
+  </data>
+  <data name="Research.Scientific.edf719e487aa540d" xml:space="preserve">
+    <value>The absence of a fracture is correctly identified.</value>
+  </data>
+  <data name="Research.Scientific.729b1044378f3761" xml:space="preserve">
+    <value>Reference = 0, prediction = 0</value>
+  </data>
+  <data name="Research.Scientific.a592d5b66ae004c7" xml:space="preserve">
+    <value>True-negative result.</value>
+  </data>
+  <data name="Research.Scientific.f2ab753f4ef1c44f" xml:space="preserve">
+    <value>A fracture is incorrectly identified.</value>
+  </data>
+  <data name="Research.Scientific.cd40e9bb4ed9894a" xml:space="preserve">
+    <value>Reference = 0, prediction = 1</value>
+  </data>
+  <data name="Research.Scientific.863939e4e98bf744" xml:space="preserve">
+    <value>False-positive result.</value>
+  </data>
+  <data name="Research.Scientific.e6c28f92885763cd" xml:space="preserve">
+    <value>An existing fracture is missed.</value>
+  </data>
+  <data name="Research.Scientific.b62bfec3c53aed97" xml:space="preserve">
+    <value>Reference = 1, prediction = 0</value>
+  </data>
+  <data name="Research.Scientific.b2d81ea9f5a122cf" xml:space="preserve">
+    <value>False-negative result.</value>
+  </data>
+  <data name="Research.Scientific.cf6adb32de9cff5a" xml:space="preserve">
+    <value>Threshold determination</value>
+  </data>
+  <data name="Research.Scientific.6d2084d01e54a56f" xml:space="preserve">
+    <value>Model weights</value>
+  </data>
+  <data name="Research.Scientific.528b57d282876489" xml:space="preserve">
+    <value>Score fusion</value>
+  </data>
+  <data name="Research.Scientific.56a08c65462f34a6" xml:space="preserve">
+    <value>Architecture balancing</value>
+  </data>
+  <data name="Research.Scientific.c1777d090887a4e8" xml:space="preserve">
+    <value>Initial candidate threshold</value>
+  </data>
+  <data name="Research.Scientific.5fc71d10f92ba553" xml:space="preserve">
+    <value>Number of candidates per model</value>
+  </data>
+  <data name="Research.Scientific.44be6fef48ae02bb" xml:space="preserve">
+    <value>Anatomy before fusion</value>
+  </data>
+  <data name="Research.Scientific.45a19191dc52b289" xml:space="preserve">
+    <value>Anatomy after fusion</value>
+  </data>
+  <data name="Research.Scientific.e217ed558af7aad7" xml:space="preserve">
+    <value>Initial correction coefficient</value>
+  </data>
+  <data name="Research.Scientific.532a276e1e1dd571" xml:space="preserve">
+    <value>Final correction coefficient</value>
+  </data>
+  <data name="Research.Scientific.6bb592b46a61ff0b" xml:space="preserve">
+    <value>Selection rule</value>
+  </data>
+  <data name="Research.Scientific.6a810e519770e0d9" xml:space="preserve">
+    <value>Anatomical correction</value>
+  </data>
+  <data name="Research.Scientific.20ff8fd5674a3221" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Research.Scientific.14bb2acb5bca756f" xml:space="preserve">
+    <value>OOF results</value>
+  </data>
+  <data name="Research.Scientific.e0f5936a9956b1a7" xml:space="preserve">
+    <value>Top-${k} localization success</value>
+  </data>
+  <data name="Research.Scientific.3605f663d9ca37ea" xml:space="preserve">
+    <value>Proportion of cases in which at least one of the first ${k} candidates meets the IoU criterion.</value>
+  </data>
+  <data name="Research.Scientific.7114ed4eebb4d33c" xml:space="preserve">
+    <value>A higher value indicates greater localization candidate potential.</value>
+  </data>
+  <data name="Research.Scientific.8c9c1265085c32b5" xml:space="preserve">
+    <value>Show explanation</value>
+  </data>
+  <data name="Research.Scientific.fed92aa870739cf7" xml:space="preserve">
+    <value>${esc(key)} – explanation</value>
+  </data>
+  <data name="Research.Scientific.4a3cecfeca3cc667" xml:space="preserve">
+    <value>Selected for Full Fusion V6</value>
+  </data>
+  <data name="Research.Scientific.e61840b84a2464f2" xml:space="preserve">
+    <value>Experimental comparison variant</value>
+  </data>
+  <data name="Research.Scientific.3a1a923f511eaee0" xml:space="preserve">
+    <value>Zone determination</value>
+  </data>
+  <data name="Research.Scientific.6af4c89e39595dcc" xml:space="preserve">
+    <value>Metrics glossary</value>
+  </data>
+  <data name="Research.Scientific.32097ea502cd5401" xml:space="preserve">
+    <value>Threshold determination method</value>
+  </data>
+  <data name="Research.Scientific.2f6521712069c8c2" xml:space="preserve">
+    <value>Confidence score fusion</value>
+  </data>
+  <data name="Research.Scientific.a22135b091d73968" xml:space="preserve">
+    <value>Region fusion IoU threshold</value>
+  </data>
+  <data name="Research.Scientific.600b3fe3b7bc2077" xml:space="preserve">
+    <value>Initial anatomical feature</value>
+  </data>
+  <data name="Research.Scientific.6eb78557327adc76" xml:space="preserve">
+    <value>Final anatomical feature</value>
+  </data>
+  <data name="Research.Scientific.adc419eb03091e0c" xml:space="preserve">
+    <value>Initial correction algorithm</value>
+  </data>
+  <data name="Research.Scientific.e4ce23eb1cd1ed7c" xml:space="preserve">
+    <value>Final correction algorithm</value>
+  </data>
+  <data name="Research.Scientific.d0248defea0dda73" xml:space="preserve">
+    <value>Mask selection rule</value>
+  </data>
+  <data name="Research.Scientific.20e991d9c309ca31" xml:space="preserve">
+    <value>Legacy configuration</value>
+  </data>
+  <data name="Research.Scientific.9f9bdd069638ad77" xml:space="preserve">
+    <value>Number of points per map</value>
+  </data>
+  <data name="Research.Scientific.d31552acd466fa86" xml:space="preserve">
+    <value>Minimum distance between points</value>
+  </data>
+  <data name="Research.Scientific.5a573c309b2d2469" xml:space="preserve">
+    <value>Candidate ranking</value>
+  </data>
+  <data name="Research.Scientific.92081e08104b04dc" xml:space="preserve">
+    <value>Maximum number of candidates</value>
+  </data>
+  <data name="Research.Scientific.4b1f8151b03878c9" xml:space="preserve">
+    <value>OOF evaluation results</value>
+  </data>
+  <data name="Research.Scientific.a0eb87c10fe52285" xml:space="preserve">
+    <value>Two-model fusion</value>
+  </data>
+  <data name="Research.Scientific.83f7345b676d4f0b" xml:space="preserve">
+    <value>Uncalibrated scores</value>
+  </data>
+  <data name="Research.Scientific.b9f5ec82e2e97500" xml:space="preserve">
+    <value>Fusion of RAW and Beta scores</value>
+  </data>
+  <data name="Research.Scientific.88a79679e4dcc12f" xml:space="preserve">
+    <value>Heatmap</value>
+  </data>
+  <data name="Research.Scientific.60a76cece87ac243" xml:space="preserve">
+    <value>Ranked localization points</value>
+  </data>
+  <data name="Research.Scientific.4cc7df0cce74e541" xml:space="preserve">
+    <value>Model consensus</value>
+  </data>
+  <data name="Research.Scientific.4b4bd2ee77dd9373" xml:space="preserve">
+    <value>Primary model rule</value>
+  </data>
+  <data name="Research.Scientific.142a448cbb1833c4" xml:space="preserve">
+    <value>Solo rule</value>
+  </data>
+  <data name="Research.Scientific.695390faed95a5c2" xml:space="preserve">
+    <value>No selection rule</value>
+  </data>
+  <data name="Research.Scientific.743590f229d03034" xml:space="preserve">
+    <value>Failed to load the method catalog.</value>
+  </data>
+  <data name="Research.Scientific.02d5756bff65be4f" xml:space="preserve">
+    <value>Models</value>
+  </data>
+  <data name="Research.Scientific.898c1739471d69ca" xml:space="preserve">
+    <value>PRE anatomy</value>
+  </data>
+  <data name="Research.Scientific.500fa2ac34fd94da" xml:space="preserve">
+    <value>POST anatomy</value>
+  </data>
+  <data name="Research.Scientific.2d69eea8cb366202" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Research.Scientific.bfd05372eabc4ca1" xml:space="preserve">
+    <value>Experimental variants documented in the configurations</value>
+  </data>
+  <data name="Research.Scientific.c4544179da80537b" xml:space="preserve">
+    <value>Fusion of detection, anatomy and CAM information</value>
+  </data>
+  <data name="Research.Scientific.a1cd082b926f4893" xml:space="preserve">
+    <value>Final Full Fusion V6 zone determination algorithm</value>
+  </data>
+  <data name="Research.Scientific.d4bb5f2c83a75400" xml:space="preserve">
+    <value>Proportion of correct predictions. (TP + TN) / N.</value>
+  </data>
+  <data name="Research.Scientific.7a99c4f08aa3a03f" xml:space="preserve">
+    <value>Proportion of correctly detected positive cases. TP / (TP + FN).</value>
+  </data>
+  <data name="Research.Scientific.2e6c06de32bb1754" xml:space="preserve">
+    <value>Proportion of correctly identified negative cases. TN / (TN + FP).</value>
+  </data>
+  <data name="Research.Scientific.65ada894bf415918" xml:space="preserve">
+    <value>Precision of positive predictions</value>
+  </data>
+  <data name="Research.Scientific.ad57212c30c22891" xml:space="preserve">
+    <value>Proportion of correct positive predictions. TP / (TP + FP).</value>
+  </data>
+  <data name="Research.Scientific.4f3ed07e59400b9a" xml:space="preserve">
+    <value>Harmonic mean of sensitivity and precision.</value>
+  </data>
+  <data name="Research.Scientific.9f55e26afdc45843" xml:space="preserve">
+    <value>The ability of a model to distinguish classes across thresholds.</value>
+  </data>
+  <data name="Research.Scientific.e2721d4d577ccf12" xml:space="preserve">
+    <value>Mean squared error between predicted probabilities and actual binary values. Lower is better.</value>
+  </data>
+  <data name="Research.Scientific.a7173d5e5f7995f2" xml:space="preserve">
+    <value>Ratio of the intersection area to the union area of two regions.</value>
+  </data>
+  <data name="Research.Scientific.6f066ef4fe2e6dab" xml:space="preserve">
+    <value>Object detection metric using an IoU criterion of 0.50.</value>
+  </data>
+  <data name="Research.Scientific.14f00e06abecffe5" xml:space="preserve">
+    <value>A stricter object detection evaluation criterion.</value>
+  </data>
+  <data name="Research.Scientific.8d91ae20e263da77" xml:space="preserve">
+    <value>Mean AP across multiple IoU thresholds</value>
+  </data>
+  <data name="Research.Scientific.c09910a0975a51dc" xml:space="preserve">
+    <value>Segmentation mask overlap. 2|A ∩ B| / (|A| + |B|).</value>
+  </data>
+  <data name="Research.Scientific.ede47d51ed743dce" xml:space="preserve">
+    <value>The highest-ranked candidate is evaluated.</value>
+  </data>
+  <data name="Research.Scientific.5c1cb6dd06f9fb5e" xml:space="preserve">
+    <value>Evaluates whether at least one of the three candidates meets the criterion.</value>
+  </data>
+  <data name="Research.Scientific.092614889e384f07" xml:space="preserve">
+    <value>Evaluates whether at least one of the five candidates meets the criterion.</value>
+  </data>
+  <data name="Research.Scientific.0645f3ad519e24d6" xml:space="preserve">
+    <value>Theoretical candidate potential</value>
+  </data>
+  <data name="Research.Scientific.ee6711e7daaece63" xml:space="preserve">
+    <value>Best candidate selected using the known reference. Not a practical selection algorithm.</value>
+  </data>
+  <data name="Research.Scientific.8c572d4f21c71b1c" xml:space="preserve">
+    <value>Out-of-fold evaluation</value>
+  </data>
+  <data name="Research.Scientific.b6469b9974caca8d" xml:space="preserve">
+    <value>Predictions for the evaluation subset that was not used to train the corresponding fusion stage.</value>
+  </data>
+  <data name="Research.Scientific.95855efcf10850bd" xml:space="preserve">
+    <value>Evaluation metrics glossary</value>
+  </data>
+  <data name="Research.Scientific.6fe453b185279c6b" xml:space="preserve">
+    <value>Explanations of the main metrics used in the study</value>
+  </data>
+  <data name="Research.Scientific.684ffaf58d93d2b8" xml:space="preserve">
+    <value>Classification result notation</value>
+  </data>
+  <data name="Research.Scientific.79bf0a085b1ef182" xml:space="preserve">
+    <value>Binary classification confusion matrix</value>
+  </data>
+  <data name="Research.Scientific.d1d2964db753eb61" xml:space="preserve">
+    <value>Notation</value>
+  </data>
+  <data name="Research.Scientific.c7e2b2ff4bfc277f" xml:space="preserve">
+    <value>Correctly identified fracture</value>
+  </data>
+  <data name="Research.Scientific.7ddfc594208e78a3" xml:space="preserve">
+    <value>Correctly identified absence of fracture</value>
+  </data>
+  <data name="Research.Scientific.35c0858014122ae9" xml:space="preserve">
+    <value>Incorrectly identified fracture</value>
+  </data>
+  <data name="Research.Scientific.93e02286b03238a2" xml:space="preserve">
+    <value>Missed existing fracture</value>
+  </data>
+  <data name="Research.Scientific.95815028db74f385" xml:space="preserve">
+    <value>Final Full Fusion V6 architecture</value>
+  </data>
+  <data name="Research.Scientific.ba317f9a73cc7c08" xml:space="preserve">
+    <value>Four components and integrated zone determination</value>
+  </data>
+  <data name="Research.Scientific.569972bd141e01a1" xml:space="preserve">
+    <value>8 models</value>
+  </data>
+  <data name="Research.Scientific.dccc574c788739da" xml:space="preserve">
+    <value>4 models</value>
+  </data>
+  <data name="Research.Scientific.7458aaab6cfd5286" xml:space="preserve">
+    <value>3 models</value>
+  </data>
+  <data name="Research.Scientific.4c7baa513f41cbe7" xml:space="preserve">
+    <value>Four method groups</value>
+  </data>
+  <data name="Research.Scientific.1eafc2692a643807" xml:space="preserve">
+    <value>Zone algorithms</value>
+  </data>
+  <data name="Research.Scientific.c17e98fe7a8f8e14" xml:space="preserve">
+    <value>Anatomical localization variants</value>
+  </data>
+  <data name="Research.Scientific.66ab86d522f588f9" xml:space="preserve">
+    <value>Component and zone methods</value>
+  </data>
+  <data name="Research.Scientific.24fe1ecf08810336" xml:space="preserve">
+    <value>Final Full Fusion V6 composition</value>
+  </data>
+  <data name="Research.Scientific.bec5e0c9fb6ca372" xml:space="preserve">
+    <value>Loading architecture catalog...</value>
+  </data>
+  <data name="VisibleUI.a5123620a04eecf8" xml:space="preserve">
+    <value>02 / Data engineering</value>
+  </data>
+  <data name="VisibleUI.82250696bae791b6" xml:space="preserve">
+    <value>From original data to training datasets</value>
+  </data>
+  <data name="VisibleUI.748557e06f751c76" xml:space="preserve">
+    <value>Before training models, suitable images must be selected, their provenance verified, annotations prepared, and data overlap controlled.</value>
+  </data>
+  <data name="VisibleUI.61d136c1fdd79a97" xml:space="preserve">
+    <value>Data source</value>
+  </data>
+  <data name="VisibleUI.e706b7e510e48e88" xml:space="preserve">
+    <value>Total volume of original data sources</value>
+  </data>
+  <data name="VisibleUI.6acdabebbef1cc1a" xml:space="preserve">
+    <value>Including images of other anatomical regions, unsuitable candidates and potential duplicates.</value>
+  </data>
+  <data name="VisibleUI.5ad224987a3c9601" xml:space="preserve">
+    <value>Data preparation process</value>
+  </data>
+  <data name="VisibleUI.eaba3d50d21653fc" xml:space="preserve">
+    <value>Dataset splitting</value>
+  </data>
+  <data name="VisibleUI.93f73604f55b91df" xml:space="preserve">
+    <value>04 / AI methodology</value>
+  </data>
+  <data name="VisibleUI.0bc687bf8a0715e4" xml:space="preserve">
+    <value>Four complementary AI components</value>
+  </data>
+  <data name="VisibleUI.434fada408438672" xml:space="preserve">
+    <value>Each component addresses a different task. Their outputs are not equivalent and cannot be interpreted as a single probability score.</value>
+  </data>
+  <data name="VisibleUI.02f9f070b8ca2c09" xml:space="preserve">
+    <value>Eight classifiers separately evaluate the same radiograph. Their outputs are combined into a weighted classification score.</value>
+  </data>
+  <data name="VisibleUI.2588ebe7b3120f12" xml:space="preserve">
+    <value>weight</value>
+  </data>
+  <data name="VisibleUI.a534f8ac41808e07" xml:space="preserve">
+    <value>MIX_B · Weighted average of predictions</value>
+  </data>
+  <data name="VisibleUI.05b45bfe4bc8b3fb" xml:space="preserve">
+    <value>Detection</value>
+  </data>
+  <data name="VisibleUI.a4233730de607368" xml:space="preserve">
+    <value>In which image region might the fracture be located?</value>
+  </data>
+  <data name="VisibleUI.bf35a9c48fe8575c" xml:space="preserve">
+    <value>Four detectors produce candidate fracture bounding boxes. The fusion algorithm evaluates their overlap, scores, model support and anatomical information.</value>
+  </data>
+  <data name="VisibleUI.b87527172c4a9fff" xml:space="preserve">
+    <value>Candidate regions</value>
+  </data>
+  <data name="VisibleUI.ca04ba946b22a6ec" xml:space="preserve">
+    <value>Technical fusion parameters</value>
+  </data>
+  <data name="VisibleUI.72313e1d3edf061c" xml:space="preserve">
+    <value>A detection candidate is not an independent final fracture diagnosis.</value>
+  </data>
+  <data name="VisibleUI.88a48c824aec1f3a" xml:space="preserve">
+    <value>Where are the anatomical regions of the humerus?</value>
+  </data>
+  <data name="VisibleUI.389168f62c4df153" xml:space="preserve">
+    <value>Three anatomical segmentation models produce humeral zone masks. Their outputs are combined using the MIX_E method.</value>
+  </data>
+  <data name="VisibleUI.e20fcf61af7b67d5" xml:space="preserve">
+    <value>MIX_E · Anatomical mask fusion</value>
+  </data>
+  <data name="VisibleUI.1a668f51727e26c1" xml:space="preserve">
+    <value>Explainable AI</value>
+  </data>
+  <data name="VisibleUI.9b08aec68181ef28" xml:space="preserve">
+    <value>Which image regions activate the model?</value>
+  </data>
+  <data name="VisibleUI.b945ae78361a6147" xml:space="preserve">
+    <value>Grad-CAM uses neural network activations and gradients to highlight image regions associated with the target class.</value>
+  </data>
+  <data name="VisibleUI.42be950e649e30e5" xml:space="preserve">
+    <value>Original image</value>
+  </data>
+  <data name="VisibleUI.02875ddd5db30472" xml:space="preserve">
+    <value>Activation enhancement</value>
+  </data>
+  <data name="VisibleUI.66d99b5419f0f449" xml:space="preserve">
+    <value>Activation intensity</value>
+  </data>
+  <data name="VisibleUI.5a4afae0a49072d0" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="VisibleUI.c87d344a849701da" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="VisibleUI.4587cc661518c6a1" xml:space="preserve">
+    <value>Schematic activation map. The colour does not represent clinical fracture probability.</value>
+  </data>
+  <data name="VisibleUI.e2799e714d5e3b88" xml:space="preserve">
+    <value>Grad-CAM highlights model activation regions but does not independently establish fracture presence or its precise location.</value>
+  </data>
+  <data name="VisibleUI.8bd4749e534c84e2" xml:space="preserve">
+    <value>Detectors and Grad-CAM do not change the final fracture decision of the classifier ensemble. A fixed classification threshold of 0.56 is used.</value>
+  </data>
+  <data name="VisibleUI.d7558055cd55be6d" xml:space="preserve">
+    <value>How is the anatomical zone determined?</value>
+  </data>
+  <data name="VisibleUI.9a7ba41fccf5f0c3" xml:space="preserve">
+    <value>Region overlap</value>
+  </data>
+  <data name="VisibleUI.42263da0ea8d01b3" xml:space="preserve">
+    <value>Proximal</value>
+  </data>
+  <data name="VisibleUI.44ff85cdd82a3f88" xml:space="preserve">
+    <value>Distal</value>
+  </data>
+  <data name="VisibleUI.b1df17d421a1652e" xml:space="preserve">
+    <value>The zone score is not a clinically calibrated probability of fracture location.</value>
+  </data>
+  <data name="VisibleUI.34d18faa8968eab1" xml:space="preserve">
+    <value>06 / Experimental evaluation</value>
+  </data>
+  <data name="VisibleUI.0a21a41a758e2883" xml:space="preserve">
+    <value>How is method performance evaluated?</value>
+  </data>
+  <data name="VisibleUI.f84bf3c1a54e5ac7" xml:space="preserve">
+    <value>Main evaluation metrics</value>
+  </data>
+  <data name="VisibleUI.47cc3f201a33aa40" xml:space="preserve">
+    <value>TEST1016 is a combined evaluation cohort, not an additional independent experiment. Complete independence of all datasets has not been established.</value>
+  </data>
+  <data name="VisibleUI.341b9d5bb2eb0a87" xml:space="preserve">
+    <value>View all metrics and model comparisons</value>
+  </data>
+  <data name="VisibleUI.3656f40eec69c52d" xml:space="preserve">
+    <value>View all metrics and model comparisons →</value>
+  </data>
+  <data name="VisibleUI.75ace2ff603cfda2" xml:space="preserve">
+    <value>07 / Software system</value>
+  </data>
+  <data name="VisibleUI.437cffafc4ed432a" xml:space="preserve">
+    <value>The software system applies the developed method to radiograph analysis, displays AI results and documents the physician's decision.</value>
+  </data>
+  <data name="VisibleUI.13451dec83639214" xml:space="preserve">
+    <value>Back to study cases</value>
+  </data>
+  <data name="VisibleUI.7f47768999cff99e" xml:space="preserve">
+    <value>← Back to study cases</value>
+  </data>
+  <data name="VisibleUI.4e0cc530e6c4b338" xml:space="preserve">
+    <value>Repeat AI analysis</value>
+  </data>
+  <data name="VisibleUI.70fa2f527969a0dc" xml:space="preserve">
+    <value>Consultation</value>
+  </data>
+  <data name="VisibleUI.1acdfb12bb744444" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="VisibleUI.f232f9d12ecdee1c" xml:space="preserve">
+    <value>Final AI result</value>
+  </data>
+  <data name="VisibleUI.c0b7cf97bb590569" xml:space="preserve">
+    <value>Diagnostic image</value>
+  </data>
+  <data name="VisibleUI.689ac0184e526301" xml:space="preserve">
+    <value>Clinical review</value>
+  </data>
+  <data name="VisibleUI.1b9dc424603bfe57" xml:space="preserve">
+    <value>Verify AI annotations against the original radiograph.</value>
+  </data>
+  <data name="VisibleUI.f4ac7ca4ba506b71" xml:space="preserve">
+    <value>AI decision summary</value>
+  </data>
+  <data name="VisibleUI.a4c98431b2cadfab" xml:space="preserve">
+    <value>Integrated AI assessment · physician review required</value>
+  </data>
+  <data name="VisibleUI.8e50efb80653b505" xml:space="preserve">
+    <value>Research prototype. Clinical validation has not been completed. AI results do not constitute an independent diagnosis. The final decision is made by the physician.</value>
+  </data>
+  <data name="VisibleUI.7331c5cebdbca70a" xml:space="preserve">
+    <value>Analysis completed</value>
+  </data>
+  <data name="VisibleUI.fd1368d439029776" xml:space="preserve">
+    <value>AI and physician decision</value>
+  </data>
+  <data name="VisibleUI.08cee3ff4a4a3f3c" xml:space="preserve">
+    <value>The physician's final structured conclusion has not yet been provided.</value>
+  </data>
+  <data name="VisibleUI.3b4750657de811b6" xml:space="preserve">
+    <value>Compare original and AI side by side</value>
+  </data>
+  <data name="VisibleUI.e101916a10265481" xml:space="preserve">
+    <value>Compare using slider</value>
+  </data>
+  <data name="VisibleUI.fbdbcedc547d6a15" xml:space="preserve">
+    <value>Original study image uploaded by the physician.</value>
+  </data>
+  <data name="Cases.Targeted.b033d78758c8d97f" xml:space="preserve">
+    <value>Case #{0}</value>
+  </data>
+  <data name="Cases.Targeted.25cee9a7d8ff421e" xml:space="preserve">
+    <value>Final AI result</value>
+  </data>
+  <data name="Cases.Targeted.10efdbf17ee732ad" xml:space="preserve">
+    <value>Combined fracture localization and preliminary anatomical region.</value>
+  </data>
+  <data name="Cases.Targeted.22f08ec56972c95d" xml:space="preserve">
+    <value>Perform AI analysis</value>
+  </data>
+  <data name="Cases.Targeted.3771ec7f45566e68" xml:space="preserve">
+    <value>Detector ensemble localization</value>
+  </data>
+  <data name="Cases.Targeted.65eb22ce350cde6b" xml:space="preserve">
+    <value>Faster R-CNN localization</value>
+  </data>
+  <data name="Cases.Targeted.42e0d593d07f4bc9" xml:space="preserve">
+    <value>Region marked by the detector ensemble</value>
+  </data>
+  <data name="Cases.Targeted.41eb5d31c7c30be8" xml:space="preserve">
+    <value>Region marked by Faster R-CNN</value>
+  </data>
+  <data name="Cases.Targeted.2516d70a62e6225c" xml:space="preserve">
+    <value>◧ Compare using slider</value>
+  </data>
+  <data name="Cases.Targeted.12fa81996bca6313" xml:space="preserve">
+    <value>Fracture signs not detected</value>
+  </data>
+  <data name="Cases.Targeted.412555b39b01da80" xml:space="preserve">
+    <value>Unknown result</value>
+  </data>
+  <data name="Cases.Targeted.50f91ad2f9b6b1a1" xml:space="preserve">
+    <value>Potential fracture location detected</value>
+  </data>
+  <data name="Cases.Targeted.8d31d801b4768ec2" xml:space="preserve">
+    <value>Fracture location not detected</value>
+  </data>
+  <data name="Cases.Targeted.81ab463d62a919f0" xml:space="preserve">
+    <value>⚠ Model decisions disagree</value>
+  </data>
+  <data name="Cases.Targeted.5b5eab670e25aaf3" xml:space="preserve">
+    <value>✓ Model decisions agree</value>
+  </data>
+  <data name="Cases.Targeted.86909826186417e1" xml:space="preserve">
+    <value>Fracture identified</value>
+  </data>
+  <data name="Cases.Targeted.8cff02723e66cf79" xml:space="preserve">
+    <value>No fracture identified</value>
+  </data>
+  <data name="Cases.Targeted.8b164a6457aecc17" xml:space="preserve">
+    <value>✓ AI and physician conclusions agree</value>
+  </data>
+  <data name="Cases.Targeted.c683098d85420e50" xml:space="preserve">
+    <value>⚠ AI and physician conclusions disagree</value>
+  </data>
+  <data name="Cases.Targeted.aa5c5052ca024f56" xml:space="preserve">
+    <value>Consultant not specified</value>
+  </data>
+  <data name="Cases.Targeted.576fb89cb54f6b6b" xml:space="preserve">
+    <value>✓ Completed</value>
+  </data>
+  <data name="Cases.Targeted.d1d49b44c12ff66c" xml:space="preserve">
+    <value>Awaiting response</value>
+  </data>
+  <data name="Cases.Targeted.1253461e50d7fdfe" xml:space="preserve">
+    <value>View / edit</value>
+  </data>
+  <data name="Cases.Targeted.3f36a4118db1af58" xml:space="preserve">
+    <value>Respond as consultant</value>
+  </data>
+  <data name="Cases.Targeted.42ee6b573d95ac71" xml:space="preserve">
+    <value>Open final report</value>
+  </data>
+  <data name="Cases.Targeted.c10beb542b4f237a" xml:space="preserve">
+    <value>Prepare final report</value>
+  </data>
+  <data name="Cases.Targeted.a8a3ba657085651f" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="Cases.Targeted.ce674c0d608f6966" xml:space="preserve">
+    <value>✕ Close slider</value>
+  </data>
+  <data name="Cases.Targeted.42263da0ea8d01b3" xml:space="preserve">
+    <value>Proximal humerus</value>
+  </data>
+  <data name="Cases.Targeted.44ff85cdd82a3f88" xml:space="preserve">
+    <value>Distal humerus</value>
+  </data>
+  <data name="Cases.Targeted.d64127761cc0715d" xml:space="preserve">
+    <value>Result undetermined</value>
+  </data>
+  <data name="Cases.Targeted.d56c91f6dd1da786" xml:space="preserve">
+    <value>event</value>
+  </data>
+  <data name="Cases.Targeted.428f4cd39f1e6404" xml:space="preserve">
+    <value>events</value>
+  </data>
+  <data name="Cases.Targeted.e4c0c8c506be5cbe" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="Cases.Targeted.cb58e4600bf0142c" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Cases.Targeted.9521dc26b82a1281" xml:space="preserve">
+    <value>Edit case #{0}</value>
+  </data>
+  <data name="Clinical.Visible.848ea30ca9bb1243" xml:space="preserve">
+    <value>Normalized fusion score</value>
+  </data>
+  <data name="Clinical.Visible.f7eedc398a744061" xml:space="preserve">
+    <value>Classifier disagreement</value>
+  </data>
+  <data name="Clinical.Visible.f799b4bacb401e1e" xml:space="preserve">
+    <value>Detector support</value>
+  </data>
+  <data name="Clinical.Visible.5abc089e09ec88d8" xml:space="preserve">
+    <value>Grad-CAM Top-1 inside bounding box</value>
+  </data>
+  <data name="Clinical.Visible.930ac19a560f74c7" xml:space="preserve">
+    <value>Model agreement does not guarantee diagnostic accuracy. The localization result does not change the classification decision.</value>
+  </data>
+  <data name="Clinical.Visible.8387fd0c7de1837f" xml:space="preserve">
+    <value>Anatomical zone analysis</value>
+  </data>
+  <data name="Clinical.Visible.43cf0ab6747fd601" xml:space="preserve">
+    <value>Zone scores are calculated by combining detector, anatomical segmentation and Grad-CAM information. They are not clinical probabilities.</value>
+  </data>
+  <data name="Clinical.Visible.c36e3b3b56f012da" xml:space="preserve">
+    <value>Individual classifiers · 8 models</value>
+  </data>
+  <data name="Clinical.Visible.9fa0b9d9d32fb489" xml:space="preserve">
+    <value>Detector ensemble analysis</value>
+  </data>
+  <data name="Clinical.Visible.0478363d67b2ee0a" xml:space="preserve">
+    <value>Localization candidates</value>
+  </data>
+  <data name="Clinical.Visible.0ed927057051cad5" xml:space="preserve">
+    <value>Detector support proportion</value>
+  </data>
+  <data name="Clinical.Visible.0b4379018d983818" xml:space="preserve">
+    <value>Mean best pairwise IoU</value>
+  </data>
+  <data name="Clinical.Visible.29ff6717771ba309" xml:space="preserve">
+    <value>YOLOv8s, YOLO11s, YOLO26s and Faster R-CNN. Pairwise IoU does not measure overlap with a physician's annotation.</value>
+  </data>
+  <data name="Clinical.Visible.dd8db97e52307bae" xml:space="preserve">
+    <value>Grad-CAM explainability analysis</value>
+  </data>
+  <data name="Clinical.Visible.aac193f111219d20" xml:space="preserve">
+    <value>Visualization color legend</value>
+  </data>
+  <data name="Clinical.Visible.4d2f6578e32a1e8e" xml:space="preserve">
+    <value>Technical analysis information</value>
+  </data>
+  <data name="Clinical.Visible.18ba7eccabbad5fb" xml:space="preserve">
+    <value>How to interpret AI metrics correctly?</value>
+  </data>
+  <data name="Clinical.Visible.9b27a2765a05d58d" xml:space="preserve">
+    <value>⇄ Compare original and AI side by side</value>
+  </data>
+  <data name="Clinical.Visible.0f1ebeeef098943f" xml:space="preserve">
+    <value>Patient / study ID</value>
+  </data>
+  <data name="Clinical.Visible.00240583978fa828" xml:space="preserve">
+    <value>Final clinical assessment by the physician and document submission status.</value>
+  </data>
+  <data name="Clinical.Visible.32f5fff3b4cd0f57" xml:space="preserve">
+    <value>Model scores and research methodology. Scores do not guarantee clinical accuracy.</value>
+  </data>
+  <data name="Clinical.Visible.fa6ccd1981feb8ba" xml:space="preserve">
+    <value>← Back to case</value>
+  </data>
+  <data name="Clinical.Visible.20779a3bc14e2b2d" xml:space="preserve">
+    <value>Study created</value>
+  </data>
+  <data name="Clinical.Visible.3accea80d7903f01" xml:space="preserve">
+    <value>Preliminary AI decision</value>
+  </data>
+  <data name="Clinical.Visible.54a2073a6581485b" xml:space="preserve">
+    <value>Fracture classification</value>
+  </data>
+  <data name="Clinical.Visible.5d9a719e1f4d62e2" xml:space="preserve">
+    <value>Detection score</value>
+  </data>
+  <data name="Clinical.Visible.7290276d647e0913" xml:space="preserve">
+    <value>Candidate region detection</value>
+  </data>
+  <data name="Clinical.Visible.0a5ab39ef4a4654f" xml:space="preserve">
+    <value>Integrated zone assessment</value>
+  </data>
+  <data name="Clinical.Visible.76eaa8b8868e9336" xml:space="preserve">
+    <value>Classification decision threshold</value>
+  </data>
+  <data name="Clinical.Visible.bf9993b07fcfe02d" xml:space="preserve">
+    <value>Classifier decision disagreement</value>
+  </data>
+  <data name="Clinical.Visible.0da389a3e9b15366" xml:space="preserve">
+    <value>Additional AI analysis information</value>
+  </data>
+  <data name="Clinical.Visible.029cd0e4d238b54a" xml:space="preserve">
+    <value>AI results are supporting information. The final conclusion is made after the physician independently evaluates the radiograph.</value>
+  </data>
+  <data name="Clinical.Visible.d02b07eae17d1ab5" xml:space="preserve">
+    <value>After selecting the structured physician conclusion, the system automatically compares it with the AI result.</value>
+  </data>
+  <data name="Clinical.Visible.bf66a99e6cd1f0d4" xml:space="preserve">
+    <value>Structured physician conclusion</value>
+  </data>
+  <data name="Clinical.Visible.61ea2e71dd90e14d" xml:space="preserve">
+    <value>Fracture</value>
+  </data>
+  <data name="Clinical.Visible.fea4e1f34edb409f" xml:space="preserve">
+    <value>Select...</value>
+  </data>
+  <data name="Clinical.Visible.492d879d64cef9c9" xml:space="preserve">
+    <value>Yes – fracture identified</value>
+  </data>
+  <data name="Clinical.Visible.2613f681b046f1c8" xml:space="preserve">
+    <value>No – no fracture identified</value>
+  </data>
+  <data name="Clinical.Visible.1e547a3b3013d0ec" xml:space="preserve">
+    <value>AI is provided as supporting information. The final clinical decision is made by the physician.</value>
+  </data>
+  <data name="Clinical.Remaining.e7d4ee1277ae8db3" xml:space="preserve">
+    <value>✓ Both AI models produced matching decisions</value>
+  </data>
+  <data name="Clinical.Remaining.d64d0ca1b8c25b28" xml:space="preserve">
+    <value>The final study report has not yet been prepared.</value>
+  </data>
+  <data name="Clinical.Remaining.1d1548e63ffc0d2e" xml:space="preserve">
+    <value>Physician's conclusion →</value>
+  </data>
+  <data name="Clinical.Remaining.2e5d3f686be5b1e4" xml:space="preserve">
+    <value>Enter the final study report...</value>
+  </data>
+<data name="FusionV6.State.Detected"><value>Fracture detected</value></data><data name="FusionV6.State.Suspected"><value>Suspected fracture</value></data><data name="FusionV6.State.NotDetected"><value>No fracture signs detected</value></data><data name="FusionV6.State.Unavailable"><value>Insufficient data</value></data><data name="FusionV6.State.Incomplete"><value>No fracture signs detected – additional evidence incomplete</value></data><data name="FusionV6.OriginalDecision"><value>Original V6 decision</value></data><data name="FusionV6.PositiveVotes"><value>Positive classifier votes</value></data><data name="FusionV6.IncompleteEvidence"><value>Individual classifier evidence is incomplete.</value></data><data name="FusionV6.SuspectedExplanation"><value>At least one classifier indicated possible fracture signs, but the ensemble result did not reach the decision threshold. This is an informational warning, not a confirmed fracture.</value></data><data name="FusionV6.ReviewRequired"><value>Physician review is required. The AI result is not a final diagnosis.</value></data><data name="FusionV6.Dashboard.EnsembleScore"><value>AI fracture probability estimate</value></data><data name="FusionV6.Dashboard.Threshold"><value>Decision threshold</value></data><data name="FusionV6.Dashboard.ClassifierVotes"><value>Classifier votes</value></data><data name="FusionV6.Dashboard.Positive"><value>Detected fracture signs</value></data><data name="FusionV6.Dashboard.Negative"><value>No fracture signs detected</value></data><data name="FusionV6.Dashboard.VoteThreshold"><value>Individual positive vote threshold: 50%</value></data><data name="FusionV6.Dashboard.Disagreement"><value>Model disagreement</value></data><data name="FusionV6.Dashboard.Review"><value>Physician review required</value></data><data name="FusionV6.Dashboard.NotDiagnosis"><value>The AI result is not a final diagnosis.</value></data><data name="PatientAI.NotAnalyzed"><value>Analysis not performed</value></data><data name="PatientAI.Detected"><value>Detected</value></data><data name="PatientAI.NotDetected"><value>Not detected</value></data><data name="PatientAI.LegacyDisagreement"><value>Classifier and detector results differ.</value></data><data name="PatientAI.LegacyWarning"><value>Model disagreement warning from an earlier analysis.</value></data><data name="PatientAI.SubmittedDemo"><value>Submitted to e-health (DEMO)</value></data><data name="FusionV6.Dashboard.Agreement"><value>Classifier agreement</value></data><data name="FusionV6.Dashboard.Unanimous"><value>All 8 models voted the same way</value></data><data name="FusionV6.Dashboard.EqualVotes"><value>Votes evenly split: 4 / 4</value></data><data name="FusionV6.Dashboard.MajorityVotes"><value>Majority votes</value></data><data name="FusionV6.Dashboard.AgreementExplanation"><value>Voting agreement does not guarantee a correct result.</value></data><data name="FusionV6.BBox.DetectorRegion"><value>Region marked by the detector ensemble</value></data><data name="FusionV6.BBox.PositiveRegion"><value>AI-localized fracture region</value></data><data name="FusionV6.BBox.CandidateRegion"><value>Unconfirmed candidate fracture region</value></data><data name="FusionV6.BBox.UnverifiedRegion"><value>Unverified localization</value></data><data name="FusionV6.BBox.LocalizationScore"><value>Localization score</value></data><data name="FusionV6.BBox.ScoreExplanation"><value>The detector region score is not a fracture probability.</value></data><data name="FusionV6.BBox.NegativeExplanation"><value>The classifier ensemble did not detect fracture signs. The marked region requires physician review.</value></data><data name="FusionV6.BBox.NoLocalization"><value>Detector localization was not established or data are unavailable.</value></data>  <data name="Cases.Viewer.LegacyFractureLocation" xml:space="preserve"><value>Estimated fracture location.</value></data>
+  <data name="Cases.Viewer.OriginalDescription" xml:space="preserve"><value>Original study image without AI annotations.</value></data>
+  <data name="Cases.Viewer.CombinedDescription" xml:space="preserve"><value>Combined visualization of AI localization, attention regions and anatomy.</value></data>
+  <data name="Cases.Viewer.GradCamDescription" xml:space="preserve"><value>Visualization of neural network attention regions.</value></data>
+  <data name="Cases.Viewer.AnatomyTitle" xml:space="preserve"><value>Anatomical segmentation</value></data>
+  <data name="Cases.Viewer.AnatomyDescription" xml:space="preserve"><value>Segmentation of anatomical regions of the humerus.</value></data>
+</root>

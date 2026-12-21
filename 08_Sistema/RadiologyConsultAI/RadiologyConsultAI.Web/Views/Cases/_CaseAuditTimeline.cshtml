@@ -1,0 +1,716 @@
+@model RadiologyConsultAI.Web.ViewModels.Cases.CaseDetailsViewModel
+
+<style>
+    .case-history-section {
+        margin-top: 16px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 2px 10px rgba(15, 23, 42, .04);
+    }
+
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+
+    .case-history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 16px;
+
+        padding: 16px 18px;
+
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .case-history-heading {
+        display: flex;
+        align-items: center;
+
+        gap: 11px;
+    }
+
+    .case-history-icon {
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 10px;
+
+        background: #eff6ff;
+        color: #2563eb;
+
+        font-size: 1rem;
+        font-weight: 750;
+    }
+
+    .case-history-title {
+        margin: 0;
+
+        color: #111827;
+
+        font-size: .93rem;
+        font-weight: 750;
+    }
+
+    .case-history-subtitle {
+        margin-top: 2px;
+
+        color: #64748b;
+
+        font-size: .64rem;
+    }
+
+    .case-history-count {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 5px;
+
+        padding: 5px 9px;
+
+        border-radius: 999px;
+
+        background: #f1f5f9;
+        color: #475569;
+
+        font-size: .64rem;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       TIMELINE
+       ========================================================= */
+
+    .case-timeline {
+        position: relative;
+
+        padding: 17px 20px 20px 20px;
+    }
+
+    .timeline-item {
+        position: relative;
+
+        display: grid;
+
+        grid-template-columns:
+            46px minmax(0, 1fr);
+
+        gap: 12px;
+
+        min-height: 78px;
+    }
+
+
+    /* vertical line */
+
+    .timeline-item:not(:last-child)::before {
+        content: "";
+
+        position: absolute;
+
+        left: 22px;
+        top: 39px;
+        bottom: -1px;
+
+        width: 2px;
+
+        background:
+            linear-gradient(180deg,
+                #dce4ec 0%,
+                #edf1f5 100%);
+    }
+
+
+    /* =========================================================
+       ICON
+       ========================================================= */
+
+    .timeline-marker {
+        position: relative;
+        z-index: 2;
+
+        width: 44px;
+        height: 44px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        border: 1px solid #e2e8f0;
+
+        background: #f8fafc;
+        color: #64748b;
+
+        font-size: .9rem;
+        font-weight: 800;
+
+        box-shadow:
+            0 2px 7px rgba(15, 23, 42, .06);
+    }
+
+
+    /* AI */
+
+    .audit-ai .timeline-marker {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #2563eb;
+    }
+
+
+    /* consultation */
+
+    .audit-consultation .timeline-marker {
+        background: #f5f3ff;
+        border-color: #ddd6fe;
+        color: #7c3aed;
+    }
+
+
+    /* report */
+
+    .audit-report .timeline-marker {
+        background: #fffbeb;
+        border-color: #fde68a;
+        color: #a16207;
+    }
+
+
+    /* success */
+
+    .audit-success .timeline-marker {
+        background: #ecfdf3;
+        border-color: #bbf7d0;
+        color: #15803d;
+    }
+
+
+    /* mismatch / warning */
+
+    .audit-warning .timeline-marker {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #c2410c;
+    }
+
+
+    /* =========================================================
+       CONTENT
+       ========================================================= */
+
+    .timeline-content {
+        min-width: 0;
+
+        padding-bottom: 18px;
+    }
+
+    .timeline-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        gap: 14px;
+    }
+
+    .timeline-title {
+        color: #1f2937;
+
+        font-size: .77rem;
+        font-weight: 720;
+    }
+
+    .timeline-date {
+        flex-shrink: 0;
+
+        color: #94a3b8;
+
+        font-size: .61rem;
+
+        white-space: nowrap;
+    }
+
+    .timeline-summary {
+        margin-top: 3px;
+
+        color: #475569;
+
+        font-size: .69rem;
+        line-height: 1.5;
+    }
+
+    .timeline-details {
+        margin-top: 6px;
+
+        padding: 8px 10px;
+
+        background: #f8fafc;
+
+        border: 1px solid #edf1f5;
+        border-radius: 8px;
+
+        color: #64748b;
+
+        font-size: .64rem;
+        line-height: 1.55;
+
+        white-space: pre-line;
+    }
+
+
+    /* =========================================================
+       META
+       ========================================================= */
+
+    .timeline-meta {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: 6px;
+
+        margin-top: 7px;
+    }
+
+    .timeline-meta-pill {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 4px;
+
+        padding: 4px 7px;
+
+        border-radius: 999px;
+
+        background: #f1f5f9;
+        color: #64748b;
+
+        font-size: .58rem;
+        font-weight: 650;
+    }
+
+    .timeline-source {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .timeline-confidence {
+        background: #ecfdf3;
+        color: #15803d;
+    }
+
+    .timeline-warning-pill {
+        background: #fff7ed;
+        color: #c2410c;
+    }
+
+
+    /* =========================================================
+       CURRENT WORKFLOW SUMMARY
+       ========================================================= */
+
+    .history-current-state {
+        margin: 0 18px 16px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 11px 13px;
+
+        background:
+            linear-gradient(135deg,
+                #f8fafc,
+                #f1f5f9);
+
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+    }
+
+    .history-current-label {
+        color: #64748b;
+
+        font-size: .61rem;
+        font-weight: 650;
+
+        text-transform: uppercase;
+        letter-spacing: .035em;
+    }
+
+    .history-current-value {
+        margin-top: 2px;
+
+        color: #1f2937;
+
+        font-size: .76rem;
+        font-weight: 720;
+    }
+
+    .history-current-badge {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 5px;
+
+        padding: 6px 10px;
+
+        border-radius: 999px;
+
+        background: #ecfdf3;
+        color: #15803d;
+
+        border: 1px solid #bbf7d0;
+
+        font-size: .64rem;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       EMPTY
+       ========================================================= */
+
+    .case-history-empty {
+        padding: 38px 20px;
+
+        text-align: center;
+
+        color: #64748b;
+
+        font-size: .7rem;
+    }
+
+    .case-history-empty-icon {
+        width: 48px;
+        height: 48px;
+
+        margin: 0 auto 9px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        background: #f1f5f9;
+
+        font-size: 1.1rem;
+    }
+
+
+    /* =========================================================
+       MOBILE
+       ========================================================= */
+
+    @@media (max-width: 700px) {
+
+        .case-history-header {
+            align-items: flex-start;
+        }
+
+        .case-history-count {
+            display: none;
+        }
+
+        .timeline-item {
+            grid-template-columns:
+                40px minmax(0, 1fr);
+
+            gap: 9px;
+        }
+
+        .timeline-marker {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+        }
+
+        .timeline-item:not(:last-child)::before {
+            left: 19px;
+            top: 35px;
+        }
+
+        .timeline-top {
+            flex-direction: column;
+
+            gap: 2px;
+        }
+
+        .history-current-state {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<section class="case-history-section">
+
+    <!-- ===================================================== -->
+    <!-- HEADER                                                -->
+    <!-- ===================================================== -->
+
+    <div class="case-history-header">
+
+        @* <div class="case-history-heading">
+
+            <div class="case-history-icon">
+                ↺
+            </div>
+
+            <div>
+
+                <h2 class="case-history-title">
+                    Atvejo istorija
+                </h2>
+
+                <div class="case-history-subtitle">
+                    Tyrimo atvejo veiksmų, DI analizės ir klinikinių sprendimų atsekamumas.
+                </div>
+
+            </div>
+
+        </div> *@
+
+
+        <div class="case-history-count">
+
+            @Model.AuditEvents.Count
+
+            @(Model.AuditEvents.Count == 1
+                ? L["Cases.Targeted.d56c91f6dd1da786"].Value
+                : L["Cases.Targeted.428f4cd39f1e6404"].Value)
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- TIMELINE                                              -->
+    <!-- ===================================================== -->
+
+    @if (Model.HasAuditEvents)
+    {
+        <div class="case-timeline">
+
+            @foreach (var auditEvent in Model.AuditEvents)
+            {
+                <div class="timeline-item @auditEvent.CssClass">
+
+
+                    <!-- MARKER -->
+
+                    <div class="timeline-marker">
+
+                        @auditEvent.Icon
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="timeline-content">
+
+                        <div class="timeline-top">
+
+                            <div class="timeline-title">
+                                @auditEvent.DisplayTitle
+                            </div>
+
+
+                            <div class="timeline-date">
+
+                                @(auditEvent.CreatedAt
+                                    .ToLocalTime()
+                                    .ToString("yyyy-MM-dd HH:mm"))
+
+                            </div>
+
+                        </div>
+
+
+                        @if (!string.IsNullOrWhiteSpace(
+                            auditEvent.Summary))
+                        {
+                            <div class="timeline-summary">
+
+                                @auditEvent.Summary
+
+                            </div>
+                        }
+
+
+                        @if (!string.IsNullOrWhiteSpace(
+                            auditEvent.Details))
+                        {
+                            <div class="timeline-details">
+
+                                @auditEvent.Details
+
+                            </div>
+                        }
+
+
+                        <!-- META -->
+
+                        <div class="timeline-meta">
+
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                auditEvent.Source))
+                            {
+                                <span class="timeline-meta-pill timeline-source">
+
+                                    Šaltinis:
+                                    @auditEvent.Source
+
+                                </span>
+                            }
+
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                auditEvent.ActorName))
+                            {
+                                <span class="timeline-meta-pill">
+
+                                    Atliko:
+                                    @auditEvent.ActorName
+
+                                </span>
+                            }
+
+
+                            @if (auditEvent.FractureDetected.HasValue)
+                            {
+                                <span class="timeline-meta-pill">
+
+                                    Lūžis:
+                                    @(auditEvent.FractureDetected.Value
+                                        ? L["Cases.Targeted.e4c0c8c506be5cbe"].Value
+                                        : L["Cases.Targeted.cb58e4600bf0142c"].Value)
+
+                                </span>
+                            }
+
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                auditEvent.DetectedZone))
+                            {
+                                var translatedZone =
+                                    auditEvent.DetectedZone switch
+                                    {
+                                        "Proximal" => L["Cases.Targeted.42263da0ea8d01b3"].Value,
+                                        "Shaft" => L["Home.Shaft"].Value,
+                                        "Distal" => L["Cases.Targeted.44ff85cdd82a3f88"].Value,
+                                        "Undetermined" => L["Zone.Undetermined"].Value,
+                                        _ => auditEvent.DetectedZone
+                                    };
+
+                                <span class="timeline-meta-pill">
+
+                                    Zona:
+                                    @translatedZone
+
+                                </span>
+                            }
+
+
+                            @if (auditEvent.Confidence.HasValue)
+                            {
+                                <span class="timeline-meta-pill timeline-confidence">
+
+                                    Patikimumas:
+                                    @auditEvent.Confidence.Value.ToString("P1")
+
+                                </span>
+                            }
+
+
+                            @if (auditEvent.EventType ==
+                                 "AIAndDoctorMismatch")
+                            {
+                                <span class="timeline-meta-pill timeline-warning-pill">
+
+                                    Reikalinga peržiūra
+
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- CURRENT STATE                                     -->
+        <!-- ================================================= -->
+
+        <div class="history-current-state">
+
+            <div>
+
+                <div class="history-current-label">
+                    Dabartinė atvejo būsena
+                </div>
+
+                <div class="history-current-value">
+                    @Model.WorkflowStatusText
+                </div>
+
+            </div>
+
+
+            @if (Model.FinalReportSubmittedToESveikata)
+            {
+                <span class="history-current-badge">
+                    ✓ Procesas užbaigtas
+                </span>
+            }
+            else
+            {
+                <span class="timeline-meta-pill">
+                    Procesas tęsiamas
+                </span>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="case-history-empty">
+
+            <div class="case-history-empty-icon">
+                ↺
+            </div>
+
+            Audito istorijos šiam atvejui dar nėra.
+
+        </div>
+    }
+
+</section>

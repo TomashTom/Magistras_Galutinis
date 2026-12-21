@@ -1,0 +1,1253 @@
+@model RadiologyConsultAI.Web.ViewModels.FinalReports.FinalReportViewModel
+
+@{
+    ViewData["Title"] = L["Global.2fb2fc9fa6b7"].Value;
+
+    var aiFractureText =
+        Model.AIFractureDetected == true
+            ? global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Diagnosis.FractureSignsDetected", "Lūžio požymiai aptikti")
+            : Model.AIFractureDetected == false
+                ? global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.12fa81996bca6313", "Lūžio požymių neaptikta")
+                : "Nėra duomenų";
+
+    var aiZoneText = Model.AIDetectedZone switch
+    {
+        "Proximal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.42263da0ea8d01b3", "Proksimalinė"),
+        "Shaft" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Home.Shaft", "Diafizė"),
+        "Distal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.44ff85cdd82a3f88", "Distalinė"),
+        "Undetermined" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Zone.Undetermined", "Nenustatyta"),
+        _ => Model.AIDetectedZone ?? global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Zone.Undetermined", "Nenustatyta")
+    };
+
+    var doctorZoneText = Model.DoctorDetectedZone switch
+    {
+        "Proximal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.42263da0ea8d01b3", "Proksimalinė"),
+        "Shaft" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Home.Shaft", "Diafizė"),
+        "Distal" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Cases.Targeted.44ff85cdd82a3f88", "Distalinė"),
+        "Undetermined" => global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Zone.Undetermined", "Nenustatyta"),
+        _ => Model.DoctorDetectedZone ?? global::RadiologyConsultAI.Web.Services.ClinicalDisplayText.Get("Zone.Undetermined", "Nenustatyta")
+    };
+}
+
+<style>
+    .final-report-page {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 1.5rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .page-title {
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 700;
+    }
+
+    .page-subtitle {
+        color: #6c757d;
+        margin-top: .25rem;
+        font-size: .9rem;
+    }
+
+    .workflow-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-top: .85rem;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .42rem .65rem;
+        border-radius: 999px;
+        border: 1px solid #dee2e6;
+        background: #f8f9fa;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .status-pill.done {
+        background: #ecfdf3;
+        border-color: #b7e4c7;
+        color: #157347;
+    }
+
+    .status-pill.pending {
+        color: #6c757d;
+    }
+
+    .report-layout {
+        display: grid;
+        grid-template-columns: minmax(300px, .75fr) minmax(0, 1.25fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .report-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+    }
+
+    .report-card+.report-card {
+        margin-top: 1rem;
+    }
+
+    .report-card h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .72rem 0;
+        border-bottom: 1px solid #eef0f2;
+    }
+
+    .info-row:last-child {
+        border-bottom: 0;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: .8rem;
+    }
+
+    .info-value {
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .ai-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .ai-summary-item {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: .8rem;
+        background: #fafafa;
+    }
+
+    .ai-summary-label {
+        font-size: .72rem;
+        color: #6c757d;
+        margin-bottom: .2rem;
+    }
+
+    .ai-summary-value {
+        font-size: .9rem;
+        font-weight: 700;
+    }
+
+    .comparison-box {
+        margin-top: 1rem;
+        border-radius: 10px;
+        padding: .9rem;
+        border: 1px solid #dee2e6;
+    }
+
+    .comparison-box.match {
+        background: #ecfdf3;
+        border-color: #b7e4c7;
+    }
+
+    .comparison-box.mismatch {
+        background: #fff3cd;
+        border-color: #ffe69c;
+    }
+
+    .comparison-box.neutral {
+        background: #f8f9fa;
+    }
+
+    .report-textarea {
+        min-height: 300px;
+        resize: vertical;
+    }
+
+    .structured-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .workflow-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .65rem;
+        margin-top: 1rem;
+    }
+
+    .status-card {
+        padding: .9rem;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        background: #f8f9fa;
+    }
+
+    .status-card.success {
+        background: #ecfdf3;
+        border-color: #b7e4c7;
+    }
+
+    .status-card-title {
+        font-weight: 700;
+        margin-bottom: .2rem;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: 1rem;
+    }
+
+    @@media (max-width: 950px) {
+        .report-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .structured-grid,
+        .ai-summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="final-report-page">
+
+    <div class="page-header">
+
+        <div>
+            <h1 class="page-title">
+                @L["Global.2fb2fc9fa6b7"]
+            </h1>
+
+            <div class="page-subtitle">
+                @Model.PatientCode · @Model.CaseTitle
+            </div>
+
+            <div class="workflow-status">
+
+                <span class="status-pill @(Model.HasFinalReport ? "done" : "pending")">
+                    @(Model.HasFinalReport ? "✓" : "○")
+                    @L["Workflow.ReportPrepared"]
+                </span>
+
+                <span class="status-pill @(Model.ReviewedByDoctor ? "done" : "pending")">
+                    @(Model.ReviewedByDoctor ? "✓" : "○")
+                    @L["Workflow.Reviewed"]
+                </span>
+
+                <span class="status-pill @(Model.ApprovedByDoctor ? "done" : "pending")">
+                    @(Model.ApprovedByDoctor ? "✓" : "○")
+                    @L["Workflow.Approved"]
+                </span>
+
+                <span class="status-pill @(Model.SubmittedToESveikata ? "done" : "pending")">
+                    @(Model.SubmittedToESveikata ? "✓" : "○")
+                    @L["Workflow.Submitted"]
+                </span>
+
+            </div>
+        </div>
+
+
+        <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.MedicalCaseId"
+           class="btn btn-outline-secondary">
+            @L["Clinical.Visible.fa6ccd1981feb8ba"]
+        </a>
+
+    </div>
+
+
+    <div class="report-layout">
+
+        <!-- ================================================= -->
+        <!-- LEFT -->
+        <!-- ================================================= -->
+
+        <div>
+
+            <div class="report-card">
+
+                <h3>@L["Global.322e92952ab0"]</h3>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        @L["Patients.Code"]
+                    </div>
+                    <div class="info-value">
+                        @if (Model.PatientId.HasValue)
+                        {
+                            <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId.Value">
+                                @Model.PatientCode
+                            </a>
+                        }
+                        else
+                        {
+                            @Model.PatientCode
+                        }
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        @L["Global.6c4adad14833"]
+                    </div>
+                    <div class="info-value">
+                        @Model.CaseTitle
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        @L["Global.a682c20aade3"]
+                    </div>
+                    <div class="info-value">
+                        @Model.StudyType
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">
+                        @L["Clinical.Visible.20779a3bc14e2b2d"]
+                    </div>
+                    <div class="info-value">
+                        @(Model.CaseCreatedAt
+                            .ToLocalTime()
+                            .ToString("yyyy-MM-dd HH:mm"))
+                    </div>
+                </div>
+
+                @if (Model.ReportCreatedAt.HasValue)
+                {
+                    <div class="info-row">
+                        <div class="info-label">
+                            Aprašas sukurtas
+                        </div>
+                        <div class="info-value">
+                            @(Model.ReportCreatedAt.Value
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm"))
+                        </div>
+                    </div>
+                }
+
+                @if (Model.ReportUpdatedAt.HasValue)
+                {
+                    <div class="info-row">
+                        <div class="info-label">
+                            Aprašas atnaujintas
+                        </div>
+                        <div class="info-value">
+                            @(Model.ReportUpdatedAt.Value
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm"))
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+
+            <div class="report-card">
+
+                <h3>@L["VisibleUI.f4ac7ca4ba506b71"]</h3>
+
+                @if (Model.HasAIAnalysis)
+                {
+                    <div class="fr-v6-summary">
+
+    <div class="fr-v6-version">
+        @L["Global.9502e7167e6a"]
+    </div>
+
+    <div class="fr-v6-decision @(Model.AIFractureDetected == true ? "positive" : Model.AIFractureDetected == false ? "negative" : "neutral")">
+        <span>@L["Clinical.Visible.3accea80d7903f01"]</span>
+        <strong>@aiFractureText</strong>
+    </div>
+
+    <div class="fr-v6-grid">
+
+        <div class="fr-v6-metric">
+            <span>@L["Global.917cd70fd0b8"]</span>
+            <strong>
+                @(Model.AIFractureProbability.HasValue
+                    ? Model.AIFractureProbability.Value.ToString("P1")
+                    : "—")
+            </strong>
+            <small>@L["Clinical.Visible.54a2073a6581485b"]</small>
+        </div>
+
+        <div class="fr-v6-metric">
+            <span>@L["Global.9e551317fc81"]</span>
+            <strong>
+                @(Model.AIFractureDetected == false
+                    ? "Netaikoma"
+                    : aiZoneText)
+            </strong>
+            <small>@L["Global.227abe138d2e"]</small>
+        </div>
+
+        <div class="fr-v6-metric">
+            <span>@L["Clinical.Visible.5d9a719e1f4d62e2"]</span>
+            <strong>
+                @(Model.AIDetectionConfidence.HasValue
+                    ? Model.AIDetectionConfidence.Value.ToString("P1")
+                    : "—")
+            </strong>
+            <small>@L["Clinical.Visible.7290276d647e0913"]</small>
+        </div>
+
+        <div class="fr-v6-metric">
+            <span>@L["Global.b660a404508e"]</span>
+            <strong>
+                @(Model.AIFractureDetected == true &&
+                  Model.AIFusionScore.HasValue
+                    ? Model.AIFusionScore.Value.ToString("P1")
+                    : "—")
+            </strong>
+            <small>@L["Clinical.Visible.0a5ab39ef4a4654f"]</small>
+        </div>
+
+    </div>
+
+    @if (Model.AIModelVersion?.StartsWith("Full Fusion V6") == true)
+{
+    <div class="fr-v6-grid fr-v6-extra">
+
+        <div class="fr-v6-metric">
+            <span>@L["Global.3709d1706636"]</span>
+            <strong>
+                @(Model.AIClassificationThreshold?.ToString("P1") ?? "—")
+            </strong>
+            <small>@L["Clinical.Visible.76eaa8b8868e9336"]</small>
+        </div>
+
+        <div class="fr-v6-metric">
+            <span>@L["Metric.Disagreement"]</span>
+            <strong>
+                @(Model.AIModelDisagreementScore?.ToString("P1") ?? "—")
+            </strong>
+            <small>@L["Clinical.Visible.bf9993b07fcfe02d"]</small>
+        </div>
+
+    </div>
+
+    @if (Model.AIModelDisagreementScore > 0)
+    {
+        <div class="fr-v6-warning">
+            <strong>Klasifikatorių sprendimai nesutampa</strong>
+            <span>
+                Rekomenduojama atidžiai įvertinti rentgenogramą
+                ir papildomus DI lokalizacijos rezultatus.
+            </span>
+        </div>
+    }
+
+    <details class="fr-v6-technical">
+
+        <summary>@L["Clinical.Visible.0da389a3e9b15366"]</summary>
+
+        <div class="fr-v6-technical-body">
+
+            <div class="fr-v6-tech-row">
+                <span>Sistemos versija</span>
+                <strong>@Model.AIModelVersion</strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>@L["Global.0b566aaadb31"]</span>
+                <strong>
+                    @(Model.AILocalizationAvailable == true
+                        ? "Prieinama"
+                        : Model.AILocalizationAvailable == false
+                            ? "Neprieinama" : "Nėra duomenų")
+                </strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>Detekcijos kandidatų skaičius</span>
+                <strong>
+                    @(Model.AIDetectorCandidateCount?.ToString() ?? "—")
+                </strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>@L["Global.ff544951cd1b"]</span>
+                <strong>
+                    @(Model.AIAnatomyAvailable == true
+                        ? "Prieinamas"
+                        : Model.AIAnatomyAvailable == false
+                            ? "Neprieinamas" : "Nėra duomenų")
+                </strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>Grad-CAM vizualizacija</span>
+                <strong>
+                    @(Model.AIGradCamAvailable == true
+                        ? "Prieinama"
+                        : Model.AIGradCamAvailable == false
+                            ? "Neprieinama" : "Nėra duomenų")
+                </strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>@L["Global.bd44b9d12850"]</span>
+                <strong>
+                    @(Model.AITotalInferenceMs.HasValue
+                        ? $"{Model.AITotalInferenceMs.Value / 1000.0:F2} s"
+                        : "—")
+                </strong>
+            </div>
+
+            <div class="fr-v6-tech-row">
+                <span>@L["Global.988315a9e432"]</span>
+                <strong>
+                    @(Model.AIClinicalValidationCompleted == true
+                        ? "Atlikta"
+                        : Model.AIClinicalValidationCompleted == false
+                            ? "Neatlikta" : "Nėra duomenų")
+                </strong>
+            </div>
+
+        </div>
+
+    </details>
+}
+else
+{
+    <div class="fr-v6-legacy">
+        Ankstesnės sistemos analizė:
+        @(Model.AIModelVersion ?? "Versija nenurodyta")
+    </div>
+}
+
+<div class="fr-v6-notice">
+        <strong>@L["Home.PhysicianReview"]</strong>
+        <div>
+            @L["Clinical.Visible.029cd0e4d238b54a"]
+        </div>
+    </div>
+
+</div>
+@if (Model.CanCompareDoctorAndAI)
+                    {
+                        var comparisonClass =
+                            Model.DoctorAndAIFractureMatch == true &&
+                            Model.DoctorAndAIZoneMatch != false
+                                ? "match"
+                                : "mismatch";
+
+                        <div class="comparison-box @comparisonClass">
+
+                            <strong>
+                                @(comparisonClass == "match"
+                                    ? L["Cases.Targeted.8b164a6457aecc17"].Value
+                                    : L["Cases.Targeted.c683098d85420e50"].Value)
+                            </strong>
+
+                            <div class="small mt-1">
+                                @Model.DoctorAndAIComparisonText
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="comparison-box neutral">
+                            <div class="small text-muted">
+                                @L["Clinical.Visible.d02b07eae17d1ab5"]
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-muted">
+                        @L["Global.3bf16ee7d54d"]
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- RIGHT -->
+        <!-- ================================================= -->
+
+        <div>
+
+            <form asp-action="Edit" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="MedicalCaseId" />
+
+                <input type="hidden" asp-for="FinalReportId" />
+
+
+                <div class="report-card">
+
+                    <h3>@L["Clinical.Visible.bf66a99e6cd1f0d4"]</h3>
+
+                    <div class="structured-grid">
+
+                        <div>
+                            <label asp-for="DoctorFractureDetected" class="form-label">
+                                @L["Clinical.Visible.61ea2e71dd90e14d"]
+                            </label>
+
+                            <select asp-for="DoctorFractureDetected" class="form-select">
+
+                                <option value="">
+                                    @L["Clinical.Visible.fea4e1f34edb409f"]
+                                </option>
+
+                                <option value="true">
+                                    @L["Clinical.Visible.492d879d64cef9c9"]
+                                </option>
+
+                                <option value="false">
+                                    @L["Clinical.Visible.2613f681b046f1c8"]
+                                </option>
+
+                            </select>
+                        </div>
+
+
+                        <div>
+                            <label asp-for="DoctorDetectedZone" class="form-label">
+                                @L["Global.9e551317fc81"]
+                            </label>
+
+                            <select asp-for="DoctorDetectedZone" class="form-select">
+
+                                <option value="">
+                                    @L["Clinical.Visible.fea4e1f34edb409f"]
+                                </option>
+
+                                <option value="Proximal">
+                                    @L["Cases.Targeted.42263da0ea8d01b3"]
+                                </option>
+
+                                <option value="Shaft">
+                                    @L["Home.Shaft"]
+                                </option>
+
+                                <option value="Distal">
+                                    @L["Cases.Targeted.44ff85cdd82a3f88"]
+                                </option>
+
+                                <option value="Undetermined">
+                                    @L["Zone.Undetermined"]
+                                </option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <h3>@L["Global.655c5cb51de3"]</h3>
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="AuthorName" class="form-label">
+                        </label>
+
+                        <input asp-for="AuthorName" class="form-control" />
+
+                        <span asp-validation-for="AuthorName" class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label asp-for="ReportText" class="form-label">
+                        </label>
+
+                        <textarea asp-for="ReportText" class="form-control report-textarea"
+                                  placeholder="@(L["Clinical.Remaining.2e5d3f686be5b1e4"].Value)"></textarea>
+
+                        <span asp-validation-for="ReportText" class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="alert alert-warning small mb-0">
+                        @L["Clinical.Visible.1e547a3b3013d0ec"]
+                    </div>
+
+
+                    <div class="actions">
+
+                        <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.MedicalCaseId"
+                           class="btn btn-outline-secondary">
+                            @L["Common.Cancel"]
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            @L["Global.ddbea0a389b0"]
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            @if (Model.HasFinalReport)
+            {
+                <div class="report-card">
+
+                    <h3>@L["Global.1ae8d602d42d"]</h3>
+
+
+                    @if (Model.ReviewedByDoctor)
+                    {
+                        <div class="status-card success mb-2">
+
+                            <div class="status-card-title">
+                                ✓ @L["Workflow.Reviewed"]
+                            </div>
+
+                            @if (Model.ReviewedByDoctorAt.HasValue)
+                            {
+                                <div class="small text-muted">
+                                    @(Model.ReviewedByDoctorAt.Value
+                                        .ToLocalTime()
+                                        .ToString("yyyy-MM-dd HH:mm"))
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+
+                    @if (Model.ApprovedByDoctor)
+                    {
+                        <div class="status-card success mb-2">
+
+                            <div class="status-card-title">
+                                ✓ @L["Workflow.Approved"]
+                            </div>
+
+                            @if (Model.ApprovedByDoctorAt.HasValue)
+                            {
+                                <div class="small text-muted">
+                                    @(Model.ApprovedByDoctorAt.Value
+                                        .ToLocalTime()
+                                        .ToString("yyyy-MM-dd HH:mm"))
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+
+                    <div class="workflow-actions">
+
+                        @if (!Model.ReviewedByDoctor)
+                        {
+                            <form asp-action="MarkReviewed" method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="medicalCaseId" value="@Model.MedicalCaseId" />
+
+                                <button type="submit" class="btn btn-outline-primary">
+                                    @L["Global.10f0bf26bcd6"]
+                                </button>
+
+                            </form>
+                        }
+
+
+                        @if (Model.ReviewedByDoctor &&
+                             !Model.ApprovedByDoctor)
+                        {
+                            <form asp-action="Approve" method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="medicalCaseId" value="@Model.MedicalCaseId" />
+
+                                <button type="submit" class="btn btn-primary">
+                                    @L["Global.69bbabb3a5b8"]
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <h3>E. sveikata</h3>
+
+                    @if (Model.SubmittedToESveikata)
+                    {
+                        <div class="status-card success">
+
+                            <div class="status-card-title">
+                                ✓ @L["Workflow.Submitted"]
+                            </div>
+
+                            <div class="small text-muted">
+                                @L["Global.ea50e30b6859"]
+                            </div>
+
+                            @if (Model.SubmittedToESveikataAt.HasValue)
+                            {
+                                <div class="small mt-2">
+                                    Pateikta:
+                                    @(Model.SubmittedToESveikataAt.Value
+                                        .ToLocalTime()
+                                        .ToString("yyyy-MM-dd HH:mm"))
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                Model.ESveikataReferenceNumber
+                            ))
+                            {
+                                <div class="small mt-1">
+                                    Pateikimo Nr.:
+                                    <strong>
+                                        @Model.ESveikataReferenceNumber
+                                    </strong>
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else if (!Model.ApprovedByDoctor)
+                    {
+                        <div class="text-muted small">
+                            Dokumentą į e. sveikatą galima pateikti tik
+                            po gydytojo peržiūros ir patvirtinimo.
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            Dokumentas patvirtintas ir paruoštas pateikimui.
+                        </p>
+
+                        <form asp-action="SubmitToESveikata" method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="medicalCaseId" value="@Model.MedicalCaseId" />
+
+                            <button type="submit" class="btn btn-success">
+                                @L["Global.3dd7e5fd49bf"]
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+<div class="report-card" id="fr-pdf-document">
+
+    <h3>@L["Global.e8368bfe6058"]</h3>
+
+    <div class="fr-pdf-layout">
+
+        <div class="fr-pdf-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M8 13h8M8 17h8"/>
+            </svg>
+        </div>
+
+        <div class="fr-pdf-description">
+
+            <strong>@L["Global.2fb2fc9fa6b7"]</strong>
+
+            <span>
+                Gydytojo išvada, DI analizės rezultatai,
+                specialistų konsultacijos ir dokumento
+                patvirtinimo informacija.
+            </span>
+
+            <small>PDF dokumentas</small>
+
+        </div>
+
+        @if (Model.ApprovedByDoctor)
+        {
+            <a asp-controller="FinalReports"
+               asp-action="ExportPdf"
+               asp-route-medicalCaseId="@Model.MedicalCaseId"
+               class="fr-pdf-button">
+
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 17v4h16v-4"/>
+                </svg>
+
+                @L["Global.a93d0fc41310"]
+            </a>
+        }
+        else
+        {
+            <span class="fr-pdf-pending">
+                @L["Global.7a2a3c35f833"]
+            </span>
+        }
+
+    </div>
+
+</div>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<style id="fr-v6-summary-style">
+
+.final-report-page {
+    max-width: 100% !important;
+    padding: 24px 28px !important;
+}
+
+.final-report-page .report-card {
+    border: 1px solid #dce5e9;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(19,45,60,.045);
+}
+
+.fr-v6-summary {
+    display: grid;
+    gap: 14px;
+}
+
+.fr-v6-version {
+    justify-self: start;
+    background: #e7f4f2;
+    color: #087c80;
+    border: 1px solid #cce5e1;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fr-v6-decision {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #dce5e9;
+    border-left: 5px solid #64748b;
+    background: #f5f7f9;
+}
+
+.fr-v6-decision span {
+    font-size: 12px;
+    color: #526371;
+}
+
+.fr-v6-decision strong {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.fr-v6-decision.positive {
+    background: #edf8f1;
+    border-color: #cbe8d5;
+    border-left-color: #16834b;
+    color: #146534;
+}
+
+.fr-v6-decision.negative {
+    background: #fff1f1;
+    border-color: #f0cccc;
+    border-left-color: #c83232;
+    color: #a51f1f;
+}
+
+.fr-v6-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.fr-v6-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #f6f8fa;
+    border: 1px solid #e0e7eb;
+    border-radius: 11px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.fr-v6-metric span {
+    font-size: 12px;
+    color: #526371;
+}
+
+.fr-v6-metric strong {
+    color: #163747;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.fr-v6-metric small {
+    color: #71818b;
+    font-size: 11px;
+}
+
+.fr-v6-notice {
+    background: #fff9eb;
+    border: 1px solid #eedcb1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #795a22;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.fr-v6-notice strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+@@media (max-width: 650px) {
+    .fr-v6-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-report-page {
+        padding: 12px !important;
+    }
+}
+
+</style>
+
+<style id="fr-v6-technical-style">
+
+.fr-v6-extra {
+    margin-top: -4px;
+}
+
+.fr-v6-warning {
+    display: grid;
+    gap: 5px;
+    background: #fff7e6;
+    border: 1px solid #efd6a1;
+    border-left: 4px solid #d69a27;
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: #805a17;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.fr-v6-technical {
+    border: 1px solid #dce5e9;
+    border-radius: 11px;
+    background: #f8fafb;
+    overflow: hidden;
+}
+
+.fr-v6-technical > summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #087c80;
+}
+
+.fr-v6-technical > summary:hover {
+    background: #edf5f5;
+}
+
+.fr-v6-technical-body {
+    padding: 0 16px 10px;
+}
+
+.fr-v6-tech-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-top: 1px solid #e3eaee;
+    font-size: 12px;
+}
+
+.fr-v6-tech-row span {
+    color: #637783;
+}
+
+.fr-v6-tech-row strong {
+    color: #173c4b;
+    text-align: right;
+}
+
+.fr-v6-legacy {
+    padding: 12px;
+    background: #f0f3f5;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #526371;
+}
+
+</style>
+
+<style id="fr-pdf-document-style">
+
+.fr-pdf-layout {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #dce5e9;
+    border-radius: 12px;
+    background: #f7fafb;
+}
+
+.fr-pdf-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e3f2f1;
+    color: #087c80;
+    border: 1px solid #cce5e1;
+    border-radius: 12px;
+}
+
+.fr-pdf-description {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.fr-pdf-description strong {
+    color: #173747;
+    font-size: 15px;
+}
+
+.fr-pdf-description span {
+    color: #637783;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.fr-pdf-description small {
+    color: #087c80;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.fr-pdf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 9px;
+    background: #087c80;
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.fr-pdf-button:hover {
+    background: #065e62;
+}
+
+.fr-pdf-pending {
+    color: #946b23;
+    background: #fff7e6;
+    border: 1px solid #eedcb1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+@@media (max-width: 850px) {
+    .fr-pdf-layout {
+        flex-wrap: wrap;
+    }
+
+    .fr-pdf-button {
+        width: 100%;
+    }
+}
+
+</style>

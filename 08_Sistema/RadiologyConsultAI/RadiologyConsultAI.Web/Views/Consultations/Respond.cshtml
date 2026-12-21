@@ -1,0 +1,527 @@
+@model RadiologyConsultAI.Web.ViewModels.Consultations.RespondConsultationViewModel
+
+@{
+    ViewData["Title"] = L["Global.17f6ebb41e3d"].Value;
+}
+
+<style>
+    .response-page {
+        width: 100%;
+    }
+
+    .response-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 18px;
+    }
+
+    .response-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        text-decoration: none;
+        color: #6c757d;
+        font-size: 0.78rem;
+    }
+
+    .response-back:hover {
+        color: #0d6efd;
+    }
+
+    .response-title {
+        margin: 7px 0 0 0;
+        font-size: 1.55rem;
+        font-weight: 720;
+    }
+
+    .response-subtitle {
+        margin-top: 4px;
+        color: #7b848e;
+        font-size: 0.8rem;
+    }
+
+    .response-grid {
+        display: grid;
+        grid-template-columns:
+            minmax(320px, 0.75fr) minmax(0, 1.25fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .response-card {
+        background: white;
+        border: 1px solid #e1e6eb;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .response-card-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .response-info-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .response-info-item {
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eef1f3;
+    }
+
+    .response-info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .response-info-label {
+        color: #7b848e;
+        font-size: 0.67rem;
+        margin-bottom: 3px;
+    }
+
+    .response-info-value {
+        font-size: 0.8rem;
+        font-weight: 620;
+        line-height: 1.5;
+    }
+
+    .question-box {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #f7f9fb;
+        border: 1px solid #e6eaee;
+    }
+
+    .question-label {
+        color: #7b848e;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 5px;
+    }
+
+    .question-text {
+        font-size: 0.78rem;
+        line-height: 1.55;
+        white-space: pre-line;
+    }
+
+    .consultant-box {
+        margin-top: 15px;
+        padding: 11px;
+        border-radius: 8px;
+        background: #eef5ff;
+        border: 1px solid #d9e8ff;
+    }
+
+    .consultant-name {
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .consultant-specialty {
+        margin-top: 2px;
+        color: #60758c;
+        font-size: 0.65rem;
+    }
+
+    .form-section {
+        margin-bottom: 18px;
+    }
+
+    .form-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .form-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .form-step {
+        width: 29px;
+        height: 29px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: #e8f1ff;
+        color: #0d6efd;
+        font-size: 0.72rem;
+        font-weight: 750;
+    }
+
+    .form-section-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .form-section-description {
+        margin-top: 1px;
+        color: #7a838d;
+        font-size: 0.64rem;
+    }
+
+    .form-label {
+        margin-bottom: 5px;
+        color: #3d454d;
+        font-size: 0.73rem;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border-color: #dce1e6;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+    }
+
+    .form-text {
+        font-size: 0.64rem;
+    }
+
+    .response-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+
+        margin-top: 18px;
+        padding-top: 16px;
+
+        border-top: 1px solid #edf0f2;
+    }
+
+    .response-actions-note {
+        color: #7b848e;
+        font-size: 0.65rem;
+        max-width: 420px;
+    }
+
+    .response-actions-buttons {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .save-response-button {
+        min-width: 180px;
+    }
+
+    @@media (max-width: 900px) {
+
+        .response-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @@media (max-width: 650px) {
+
+        .response-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .response-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .response-actions-buttons {
+            width: 100%;
+        }
+
+        .response-actions-buttons .btn {
+            flex: 1;
+        }
+
+    }
+</style>
+
+
+<div class="response-page">
+
+    <div class="response-header">
+
+        <div>
+
+            <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.MedicalCaseId" class="response-back">
+
+                ← Grįžti į tyrimo atvejį
+
+            </a>
+
+            <h1 class="response-title">
+                @L["Global.17f6ebb41e3d"]
+            </h1>
+
+            <div class="response-subtitle">
+                Peržiūrėkite konsultacijos klausimą ir pateikite specialisto vertinimą.
+            </div>
+
+        </div>
+
+        <span class="badge rounded-pill bg-light text-dark border px-3 py-2">
+            Konsultacija #@Model.ConsultationId
+        </span>
+
+    </div>
+
+
+    <form asp-action="Respond" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input asp-for="ConsultationId" type="hidden" />
+
+        <input asp-for="MedicalCaseId" type="hidden" />
+
+        <input asp-for="PatientCode" type="hidden" />
+
+        <input asp-for="CaseTitle" type="hidden" />
+
+        <input asp-for="RequestedByName" type="hidden" />
+
+        <input asp-for="ConsultantName" type="hidden" />
+
+        <input asp-for="ConsultantSpecialty" type="hidden" />
+
+        <input asp-for="Question" type="hidden" />
+
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger">
+        </div>
+
+
+        <div class="response-grid">
+
+
+            <!-- LEFT -->
+
+            <aside class="response-card">
+
+                <div class="response-card-title">
+                    @L["Global.1f514c974278"]
+                </div>
+
+
+                <div class="response-info-list">
+
+                    <div class="response-info-item">
+
+                        <div class="response-info-label">
+                            Paciento / tyrimo kodas
+                        </div>
+
+                        <div class="response-info-value">
+                            @Model.PatientCode
+                        </div>
+
+                    </div>
+
+
+                    <div class="response-info-item">
+
+                        <div class="response-info-label">
+                            @L["Global.cd091be9eb2f"]
+                        </div>
+
+                        <div class="response-info-value">
+                            @Model.CaseTitle
+                        </div>
+
+                    </div>
+
+
+                    <div class="response-info-item">
+
+                        <div class="response-info-label">
+                            Konsultacijos prašė
+                        </div>
+
+                        <div class="response-info-value">
+                            @Model.RequestedByName
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="consultant-box">
+
+                    <div class="response-info-label">
+                        Konsultantas
+                    </div>
+
+                    <div class="consultant-name">
+
+                        @(string.IsNullOrWhiteSpace(Model.ConsultantName)
+                            ? "Konsultantas nenurodytas"
+                            : Model.ConsultantName)
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ConsultantSpecialty))
+                    {
+                        <div class="consultant-specialty">
+                            @Model.ConsultantSpecialty
+                        </div>
+                    }
+
+                </div>
+
+
+                <div class="question-box">
+
+                    <div class="question-label">
+                        Klausimas konsultantui
+                    </div>
+
+                    <div class="question-text">
+                        @Model.Question
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- RIGHT -->
+
+            <section class="response-card">
+
+
+                <div class="form-section">
+
+                    <div class="form-section-heading">
+
+                        <div class="form-step">
+                            1
+                        </div>
+
+                        <div>
+
+                            <div class="form-section-title">
+                                @L["Global.b87bc8ff68dd"]
+                            </div>
+
+                            <div class="form-section-description">
+                                Pateikite atsakymą į konsultacijos klausimą
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <label asp-for="Response" class="form-label">
+                    </label>
+
+                    <textarea asp-for="Response" class="form-control" rows="9"
+                              placeholder="Pvz. Rentgenogramoje matoma įtartina lūžio linija distalinėje žastikaulio dalyje...">
+                    </textarea>
+
+                    <span asp-validation-for="Response" class="text-danger">
+                    </span>
+
+                </div>
+
+
+
+                <div class="form-section">
+
+                    <div class="form-section-heading">
+
+                        <div class="form-step">
+                            2
+                        </div>
+
+                        <div>
+
+                            <div class="form-section-title">
+                                Rekomendacija
+                            </div>
+
+                            <div class="form-section-description">
+                                Jei reikia, nurodykite tolimesnius veiksmus
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <label asp-for="Recommendation" class="form-label">
+                    </label>
+
+                    <textarea asp-for="Recommendation" class="form-control" rows="5"
+                              placeholder="Pvz. Rekomenduojama klinikinė koreliacija arba papildomas KT tyrimas.">
+                    </textarea>
+
+                    <span asp-validation-for="Recommendation" class="text-danger">
+                    </span>
+
+                    <div class="form-text mt-2">
+                        Rekomendacija nėra privaloma.
+                    </div>
+
+                </div>
+
+
+
+                <div class="response-actions">
+
+                    <div class="response-actions-note">
+                        Išsaugojus atsakymą konsultacija bus pažymėta kaip užbaigta.
+                    </div>
+
+
+                    <div class="response-actions-buttons">
+
+                        <a asp-controller="Cases" asp-action="Details" asp-route-id="@Model.MedicalCaseId"
+                           class="btn btn-outline-secondary">
+
+                            @L["Common.Cancel"]
+
+                        </a>
+
+
+                        <button type="submit" class="btn btn-primary save-response-button">
+
+                            @L["Global.75b0a7c742ec"]
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

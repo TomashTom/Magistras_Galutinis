@@ -1,0 +1,569 @@
+/* ============================================================
+   RADIOLOGY CONSULT AI - GLOBAL THEME
+   ============================================================ */
+
+:root {
+  --rc-bg: #f5f7fb;
+  --rc-surface: #ffffff;
+  --rc-surface-soft: #f8fafc;
+
+  --rc-text: #15202b;
+  --rc-text-muted: #6b7280;
+
+  --rc-primary: #2563eb;
+  --rc-primary-hover: #1d4ed8;
+
+  --rc-success: #16a34a;
+  --rc-warning: #d97706;
+  --rc-danger: #dc2626;
+
+  --rc-border: #e5e7eb;
+  --rc-border-strong: #d1d5db;
+
+  --rc-radius-sm: 8px;
+  --rc-radius-md: 12px;
+  --rc-radius-lg: 16px;
+
+  --rc-shadow-sm:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
+
+  --rc-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+
+  --rc-transition: all 0.18s ease;
+}
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+
+html {
+  font-size: 14px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background: linear-gradient(180deg, #f8fafc 0%, var(--rc-bg) 100%);
+
+  color: var(--rc-text);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--rc-primary);
+  text-decoration: none;
+
+  transition: var(--rc-transition);
+}
+
+a:hover {
+  color: var(--rc-primary-hover);
+}
+
+.app-shell {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.app-content {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--rc-text);
+  letter-spacing: -0.02em;
+}
+
+.text-muted {
+  color: var(--rc-text-muted) !important;
+}
+
+small,
+.small {
+  line-height: 1.45;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.navbar {
+  background: linear-gradient(90deg, #111827 0%, #182235 100%) !important;
+
+  border-bottom: 1px solid hsl(0, 17%, 94%) !important;
+
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16) !important;
+}
+
+.navbar-brand {
+  white-space: nowrap;
+  text-align: left;
+  word-break: normal;
+
+  color: #fff !important;
+}
+
+.navbar-brand:hover {
+  color: #fff !important;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.navbar .nav-link:hover {
+  color: #fff;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+  border-radius: var(--rc-radius-sm);
+
+  font-weight: 600;
+  font-size: 0.88rem;
+
+  padding: 0.55rem 0.85rem;
+
+  transition: var(--rc-transition);
+
+  box-shadow: none;
+}
+
+.btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.btn-primary {
+  color: #fff;
+
+  background: linear-gradient(180deg, #3478f6 0%, var(--rc-primary) 100%);
+
+  border-color: var(--rc-primary);
+
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18);
+}
+
+.btn-primary:hover {
+  color: #fff;
+
+  background: linear-gradient(180deg, #2f6fe8 0%, var(--rc-primary-hover) 100%);
+
+  border-color: var(--rc-primary-hover);
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
+}
+
+.btn-outline-primary {
+  color: var(--rc-primary);
+  border-color: #bfdbfe;
+  background: #fff;
+}
+
+.btn-outline-primary:hover {
+  background: #eff6ff;
+  color: var(--rc-primary-hover);
+  border-color: #93c5fd;
+}
+
+.btn-outline-secondary {
+  color: #4b5563;
+
+  border-color: var(--rc-border-strong);
+
+  background: #fff;
+}
+
+.btn-outline-secondary:hover {
+  color: #111827;
+
+  background: #f3f4f6;
+
+  border-color: #cbd5e1;
+}
+
+.btn-success {
+  background: var(--rc-success);
+  border-color: var(--rc-success);
+}
+
+.btn-success:hover {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+.card,
+.report-card,
+.audit-card,
+.filter-card,
+.kpi-card {
+  border: 1px solid var(--rc-border);
+
+  border-radius: var(--rc-radius-lg);
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow: var(--rc-shadow-sm);
+
+  transition: var(--rc-transition);
+}
+
+.card:hover,
+.kpi-card:hover {
+  border-color: #dbe3ee;
+
+  box-shadow: var(--rc-shadow-md);
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+
+.form-label {
+  margin-bottom: 0.4rem;
+
+  color: #374151;
+
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.form-control,
+.form-select {
+  min-height: 40px;
+
+  border: 1px solid var(--rc-border-strong);
+
+  border-radius: var(--rc-radius-sm);
+
+  background-color: #fff;
+
+  color: var(--rc-text);
+
+  font-size: 0.88rem;
+
+  transition: var(--rc-transition);
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: #b7c1cf;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #60a5fa;
+
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+textarea.form-control {
+  line-height: 1.55;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+
+.table,
+.audit-table {
+  margin-bottom: 0;
+}
+
+.table thead th,
+.audit-table th {
+  color: #475569;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.025em;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid var(--rc-border);
+}
+
+.table tbody td,
+.audit-table td {
+  vertical-align: middle;
+
+  border-color: #eef2f7;
+}
+
+.table tbody tr,
+.audit-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover,
+.audit-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+
+.badge {
+  border-radius: 999px;
+  padding: 0.38rem 0.6rem;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.bg-success {
+  background-color: #16a34a !important;
+}
+
+.bg-warning {
+  background-color: #f59e0b !important;
+}
+
+.bg-danger {
+  background-color: #dc2626 !important;
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+.alert {
+  border-radius: var(--rc-radius-md);
+
+  border: 1px solid transparent;
+}
+
+.alert-warning {
+  background: #fff8e7;
+
+  border-color: #fde7ad;
+
+  color: #8a5a00;
+}
+
+.alert-success {
+  background: #ecfdf3;
+
+  border-color: #bbf7d0;
+
+  color: #166534;
+}
+
+.alert-danger {
+  background: #fef2f2;
+
+  border-color: #fecaca;
+
+  color: #991b1b;
+}
+
+/* ============================================================
+   STATUS / PILLS
+   ============================================================ */
+
+.status-pill {
+  border-radius: 999px !important;
+
+  font-weight: 650 !important;
+
+  padding: 0.38rem 0.65rem !important;
+}
+
+.status-pill.done {
+  background: #ecfdf3 !important;
+
+  border-color: #bbf7d0 !important;
+
+  color: #15803d !important;
+}
+
+.status-pill.pending {
+  background: #f8fafc !important;
+
+  border-color: #e2e8f0 !important;
+
+  color: #64748b !important;
+}
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+}
+
+.kpi-label {
+  color: var(--rc-text-muted) !important;
+
+  font-weight: 600;
+}
+
+.kpi-value {
+  color: #111827;
+
+  letter-spacing: -0.035em;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+
+.modal-content {
+  border: 0;
+
+  border-radius: var(--rc-radius-lg);
+
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--rc-border);
+}
+
+/* ============================================================
+   BORDERS / SHADOWS
+   ============================================================ */
+
+.border-top {
+  border-top: 1px solid var(--rc-border) !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--rc-border) !important;
+}
+
+.box-shadow {
+  box-shadow: var(--rc-shadow-sm);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+  background: rgba(255, 255, 255, 0.88) !important;
+
+  backdrop-filter: blur(8px);
+
+  border-top: 1px solid var(--rc-border) !important;
+}
+
+.footer {
+  position: static;
+  width: 100%;
+  white-space: normal;
+  line-height: normal;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 999px;
+
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+
+  color: #111827;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (min-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .btn {
+    font-size: 0.84rem;
+  }
+}

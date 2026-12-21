@@ -1,0 +1,2224 @@
+@{
+    ViewData["Title"] = "Apie projektą";
+
+    // ============================================================
+    // TYRIMO ETAPAI
+    // ============================================================
+
+    var phases = new[]
+    {
+        new
+        {
+            Id = "data",
+            Number = "01",
+            Name = "Duomenys",
+            Subtitle = "Duomenų rinkinių surinkimas ir paruošimas",
+            Tag = "MURA · PediaSHF · Mendeley",
+
+            Problem =
+                "Pradėdamas tyrimą susidūriau su viena svarbiausių "
+                + "medicininių vaizdų analizės problemų – tinkamų "
+                + "ir kokybiškai pažymėtų duomenų trūkumu. "
+                + "Viešuose duomenų rinkiniuose rentgenogramos "
+                + "dažnai pateikiamos su skirtingomis etiketėmis, "
+                + "todėl ne visi vaizdai iš karto tinka "
+                + "lūžių klasifikavimo ar lokalizavimo uždaviniams.",
+
+            Work =
+                "Pirmiausia surinkau ir išanalizavau kelis "
+                + "rentgenogramų šaltinius: MURA, PediaSHF "
+                + "ir Mendeley. Tikrinau jų struktūrą, "
+                + "anotacijų pobūdį ir galimus pasikartojimus. "
+                + "Tam naudojau SHA-256 kontrolines sumas "
+                + "ir papildomus vaizdų panašumo tikrinimo metodus. "
+                + "Atskyriau klasifikavimui, lūžių lokalizavimui "
+                + "ir anatominių zonų segmentavimui "
+                + "reikalingus duomenis.",
+
+            Decision =
+                "Nusprendžiau naudoti bendrą MASTER duomenų "
+                + "rinkinį ir atskirai valdyti skirtingų uždavinių "
+                + "anotacijas. Taip galėjau palaikyti vienodą "
+                + "duomenų organizavimo struktūrą ir sumažinti "
+                + "atsitiktinio vaizdų dubliavimo riziką.",
+
+            Result =
+                "Iš 27 180 pradinių įrašų parengiau "
+                + "26 241 unikalių vaizdų MASTER rinkinį. "
+                + "Taip pat paruošiau 10 127 klasifikavimo, "
+                + "228 lūžio stačiakampių ir "
+                + "571 anatomijos segmentavimo anotaciją.",
+
+            Link = "densenet"
+        },
+
+        new
+        {
+            Id = "classification",
+            Number = "02",
+            Name = "Klasifikavimas",
+            Subtitle = "DenseNet161 modelio kūrimas",
+            Tag = "DenseNet161 · Transfer Learning",
+
+            Problem =
+                "Pirmasis sistemos uždavinys buvo nustatyti, "
+                + "ar žastikaulio rentgenogramoje matomi "
+                + "patologiniai požymiai. "
+                + "Tam reikėjo pasirinkti tinkamą "
+                + "vaizdų klasifikavimo neuroninį tinklą.",
+
+            Work =
+                "Pasirinkau DenseNet161 architektūrą. "
+                + "Atlikau eksperimentus su dviem modelio "
+                + "variantais. Pirmąjį mokiau naudodamas "
+                + "iš anksto ImageNet duomenimis išmokytus "
+                + "svorius, o antrąjį – nuo nulio. "
+                + "Mokymo metu stebėjau nuostolio funkcijos "
+                + "kitimą ir klasifikavimo rodiklius. "
+                + "Abu modelius palyginau tame pačiame "
+                + "INTERNAL TEST rinkinyje.",
+
+            Decision =
+                "Palyginęs rezultatus pasirinkau iš anksto "
+                + "apmokytą DenseNet161, nes jis pasiekė "
+                + "geresnius klasifikavimo rodiklius. "
+                + "Galutinėje sistemoje šis modelis "
+                + "naudojamas kaip pradinis analizės etapas.",
+
+            Result =
+                "Pretrained DenseNet161 tikslumas buvo 82,35 %, "
+                + "o nuo nulio mokyto varianto – 64,71 %. "
+                + "Pasirinkto modelio ROC-AUC siekė 0,809, "
+                + "o PR-AUC – 0,601.",
+
+            Link = "densenet"
+        },
+
+        new
+        {
+            Id = "gradcam",
+            Number = "03",
+            Name = "Paaiškinamumas",
+            Subtitle = "Grad-CAM aktyvacijos žemėlapiai",
+            Tag = "Grad-CAM · Explainable AI",
+
+            Problem =
+                "Vien klasifikavimo rezultato nepakanka, "
+                + "jeigu nėra aišku, į kurias rentgenogramos "
+                + "sritis modelis kreipė dėmesį. "
+                + "Todėl nusprendžiau papildomai "
+                + "ištirti modelio sprendimų paaiškinamumą.",
+
+            Work =
+                "Pritaikiau Grad-CAM metodą DenseNet161 "
+                + "neuroniniam tinklui. "
+                + "Sugeneravau aktyvacijos žemėlapius "
+                + "ir palyginau skirtingus tinklo sluoksnius. "
+                + "Vertinau, kaip dažnai stipriausia "
+                + "aktyvacijos vieta patenka į rankiniu "
+                + "būdu pažymėtą lūžio sritį.",
+
+            Decision =
+                "Pasirinkau denseblock4 sluoksnį, nes "
+                + "jis geriausiai atitiko pagrindinį "
+                + "mano pasirinktą Pointing Accuracy kriterijų. "
+                + "Grad-CAM palikau kaip pagalbinę "
+                + "vizualaus paaiškinimo priemonę.",
+
+            Result =
+                "Pasirinkto denseblock4 sluoksnio "
+                + "Pointing Accuracy INTERNAL TEST rinkinyje "
+                + "siekė 65 %. "
+                + "Tai parodė, kad aktyvacijos žemėlapiai "
+                + "gali būti informatyvūs, tačiau "
+                + "nepakeičia tikslaus lūžio detektoriaus.",
+
+            Link = "gradcam"
+        },
+
+        new
+        {
+            Id = "detection",
+            Number = "04",
+            Name = "Lūžio aptikimas",
+            Subtitle = "YOLO ir Faster R-CNN palyginimas",
+            Tag = "YOLOv8 · Faster R-CNN",
+
+            Problem =
+                "Toliau reikėjo nustatyti ne tik tai, "
+                + "kad rentgenogramoje yra galimo lūžio "
+                + "požymių, bet ir pažymėti konkrečią "
+                + "lūžio vietą. "
+                + "Tai sudėtingesnis uždavinys, "
+                + "kuriam būtinos lokalizavimo anotacijos.",
+
+            Work =
+                "Išbandžiau YOLOv8 ir Faster R-CNN modelius. "
+                + "YOLO modelį tobulinau keliais etapais, "
+                + "lygindamas skirtingų versijų rezultatus. "
+                + "Vėliau galutinį YOLO V3 ir Faster R-CNN "
+                + "palyginimą atlikau tame pačiame "
+                + "testavimo rinkinyje. "
+                + "Vertinau jautrumą, Precision, F1, "
+                + "mAP ir prognozuotų stačiakampių "
+                + "persidengimą su anotacijomis.",
+
+            Decision =
+                "Nors YOLO kai kuriais rodikliais "
+                + "pasirodė geriau, Faster R-CNN "
+                + "pasiekė gerokai didesnį jautrumą. "
+                + "Kadangi galutinėje sistemoje svarbu "
+                + "nepraleisti tikro lūžio, "
+                + "pasirinkau Faster R-CNN.",
+
+            Result =
+                "Faster R-CNN Recall siekė 96,97 %, "
+                + "o YOLO V3 – 69,70 %. "
+                + "Lokalizavimo sėkmė pagal IoU ≥ 0,50 "
+                + "atitinkamai buvo 51,52 % ir 36,36 %.",
+
+            Link = "detectors"
+        },
+
+        new
+        {
+            Id = "anatomy",
+            Number = "05",
+            Name = "Anatomija",
+            Subtitle = "Žastikaulio zonų segmentavimas",
+            Tag = "YOLOv8s-seg · Anatomy V2",
+
+            Problem =
+                "Aptikus lūžio vietą dar reikėjo nustatyti, "
+                + "kuriai žastikaulio anatominei daliai "
+                + "ji priklauso. "
+                + "Vien lūžio stačiakampio koordinatės "
+                + "tokios informacijos nepateikia.",
+
+            Work =
+                "Žastikaulį suskirsčiau į tris anatomines "
+                + "zonas: proksimalinę dalį, diafizę "
+                + "ir distalinę dalį. "
+                + "Paruošiau rankines segmentavimo "
+                + "anotacijas ir mokiau YOLOv8s-seg "
+                + "modelį. Pirmiausia sukūriau Anatomy V1. "
+                + "Vėliau papildžiau anotacijų rinkinį "
+                + "ir parengiau Anatomy V2.",
+
+            Decision =
+                "Anatomy V2 pasiekė geresnius segmentavimo "
+                + "rezultatus, todėl galutiniam "
+                + "anatominės zonos nustatymui "
+                + "pasirinkau šį variantą.",
+
+            Result =
+                "TEST49 rinkinyje Anatomy V1 mask mAP50 "
+                + "buvo 54,88 %, o Anatomy V2 – 84,17 %. "
+                + "V2 mask mAP50–95 siekė 39,57 %.",
+
+            Link = "anatomy"
+        },
+
+        new
+        {
+            Id = "fusion",
+            Number = "06",
+            Name = "Fusion",
+            Subtitle = "Lūžio vietos ir anatomijos sujungimas",
+            Tag = "Fusion V1 · Fusion V2",
+
+            Problem =
+                "Turėdamas atskirą lūžio detektorių "
+                + "ir anatomijos segmentavimo modelį, "
+                + "turėjau sugalvoti, kaip jų rezultatus "
+                + "sujungti į vieną galutinį atsakymą.",
+
+            Work =
+                "Sukūriau Fusion algoritmą, kuris "
+                + "lygina Faster R-CNN aptiktą lūžio "
+                + "stačiakampį su Anatomy V2 "
+                + "segmentavimo kaukėmis. "
+                + "Pagal jų erdvinį persidengimą "
+                + "nustatoma preliminari žastikaulio zona. "
+                + "Išbandžiau skirtingas taisykles "
+                + "ir papildomai įvedžiau "
+                + "Shaft margin parametrą.",
+
+            Decision =
+                "Galutiniam variantui pasirinkau "
+                + "Fusion V2 su Shaft margin = 0,27. "
+                + "Šią taisyklę naudojau siekdamas "
+                + "sumažinti neteisingą diafizės "
+                + "priskyrimą ribiniais atvejais.",
+
+            Result =
+                "106 lūžio atvejų FINAL HOLDOUT rinkinyje "
+                + "Fusion V2 zoną nustatė 77 atvejais. "
+                + "Iš jų 62 buvo teisingi, todėl "
+                + "tikslumas tarp nustatytų zonų "
+                + "siekė 80,52 %.",
+
+            Link = "fusion"
+        },
+
+        new
+        {
+            Id = "final",
+            Number = "07",
+            Name = "Galutinis testas",
+            Subtitle = "Integruotos sistemos vertinimas",
+            Tag = "End-to-End · 212 vaizdų",
+
+            Problem =
+                "Atskirų modelių geri rezultatai "
+                + "dar nereiškia, kad visa sistema "
+                + "veiks taip pat tiksliai. "
+                + "Todėl paskutiniame etape "
+                + "turėjau įvertinti visą "
+                + "analizės grandinę.",
+
+            Work =
+                "Sujungiau DenseNet161, Grad-CAM, "
+                + "Faster R-CNN, Anatomy V2 ir Fusion V2. "
+                + "Užfiksavęs modelius bei "
+                + "sprendimo slenksčius atlikau "
+                + "integruotos sistemos vertinimą. "
+                + "Tam panaudojau 212 rentgenogramų: "
+                + "106 patvirtintus lūžio atvejus "
+                + "ir 106 rankiniu būdu patikrintus "
+                + "nelūžio atvejus.",
+
+            Decision =
+                "Galutinius rezultatus vertinau "
+                + "atskirdamas du uždavinius: "
+                + "lūžio / nelūžio klasifikavimą "
+                + "ir visiškai teisingo galutinio "
+                + "atsakymo pateikimą. "
+                + "Taip galėjau matyti, "
+                + "kurie analizės etapai "
+                + "labiausiai riboja sistemos veikimą.",
+
+            Result =
+                "Lūžio / nelūžio klasifikavimo tikslumas "
+                + "siekė 83,49 %. "
+                + "Visiškai teisingą keturių klasių "
+                + "atsakymą sistema pateikė "
+                + "145 iš 212 atvejų (68,40 %). "
+                + "Teisinga lūžio zona nustatyta "
+                + "50 iš 106 tikrų lūžio atvejų.",
+
+            Link = "pipeline"
+        }
+    };
+}
+
+<style>
+    /* ============================================================
+       BENDRAS PUSLAPIO DIZAINAS
+       ============================================================ */
+
+    .project-page {
+        max-width: 1500px;
+        margin: 0 auto;
+        color: #17243a;
+    }
+
+    .project-page * {
+        box-sizing: border-box;
+    }
+
+    .project-hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(125deg,
+                #0b1426 0%,
+                #122b4c 55%,
+                #1b4771 100%);
+        border-radius: 20px;
+        padding: 43px;
+        color: white;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, .12);
+    }
+
+    .project-hero::after {
+        content: "";
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        right: -110px;
+        top: -130px;
+        border-radius: 50%;
+        background: rgba(96, 165, 250, .06);
+        border: 1px solid rgba(147, 197, 253, .12);
+        pointer-events: none;
+    }
+
+    .project-eyebrow {
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: #93c5fd;
+    }
+
+    .project-hero h1 {
+        max-width: 1080px;
+        font-size: clamp(1.7rem, 3vw, 2.65rem);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -.035em;
+        margin: 15px 0;
+    }
+
+    .project-hero p {
+        max-width: 1000px;
+        font-size: .9rem;
+        line-height: 1.85;
+        color: #cbd5e1;
+        margin-bottom: 0;
+    }
+
+    .project-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 24px 0;
+    }
+
+    .project-badges span {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .13);
+        color: #dbeafe;
+        font-size: .72rem;
+        font-weight: 600;
+    }
+
+    .project-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .project-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 17px;
+        background: #3b82f6;
+        border: 1px solid #3b82f6;
+        border-radius: 10px;
+        color: white;
+        text-decoration: none;
+        font-weight: 750;
+        font-size: .8rem;
+        transition: .15s ease;
+    }
+
+    .project-button:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .project-button-outline {
+        background: rgba(255, 255, 255, .06);
+        border-color: rgba(255, 255, 255, .25);
+    }
+
+    .project-button-outline:hover {
+        background: rgba(255, 255, 255, .12);
+    }
+
+    /* ============================================================
+       GREITA NAVIGACIJA
+       ============================================================ */
+
+    .project-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .project-navigation a {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: #475569;
+        text-decoration: none;
+        font-size: .76rem;
+        font-weight: 700;
+    }
+
+    .project-navigation a:hover {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+    }
+
+    /* ============================================================
+       SEKCIJOS
+       ============================================================ */
+
+    .project-section {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        margin-top: 20px;
+        padding: 28px;
+        box-shadow: 0 3px 18px rgba(15, 23, 42, .035);
+        scroll-margin-top: 25px;
+    }
+
+    .project-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .project-section-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-weight: 800;
+        font-size: .78rem;
+    }
+
+    .project-section h2 {
+        margin: 0;
+        font-size: 1.23rem;
+        font-weight: 800;
+        letter-spacing: -.015em;
+        color: #17243a;
+    }
+
+    .project-lead {
+        color: #475569;
+        line-height: 1.9;
+        font-size: .84rem;
+        max-width: 1150px;
+    }
+
+    .project-muted {
+        color: #64748b;
+        line-height: 1.8;
+        font-size: .78rem;
+    }
+
+    .project-subheading {
+        font-size: .92rem;
+        font-weight: 800;
+        color: #17243a;
+        margin: 20px 0 12px;
+    }
+
+    /* ============================================================
+       KORTELĖS
+       ============================================================ */
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 18px;
+    }
+
+    .project-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+        padding: 20px;
+    }
+
+    .project-card-tag {
+        font-size: .67rem;
+        color: #2563eb;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .project-card h3 {
+        font-size: .91rem;
+        font-weight: 800;
+        margin: 10px 0;
+        color: #17243a;
+    }
+
+    .project-card p {
+        font-size: .77rem;
+        color: #475569;
+        line-height: 1.85;
+        margin-bottom: 0;
+    }
+
+    /* ============================================================
+       DARBO TIKSLAS
+       ============================================================ */
+
+    .project-goal {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 17px;
+    }
+
+    .project-goal strong {
+        display: block;
+        color: #1d4ed8;
+        font-size: .8rem;
+        margin-bottom: 9px;
+    }
+
+    .project-goal p {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.85;
+        color: #1e3a8a;
+        font-weight: 550;
+    }
+
+    /* ============================================================
+       DUOMENŲ IR REZULTATŲ RODIKLIAI
+       ============================================================ */
+
+    .project-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin: 19px 0;
+    }
+
+    .project-metric {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .project-metric strong {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #1d4ed8;
+        letter-spacing: -.025em;
+        margin-bottom: 7px;
+    }
+
+    .project-metric span {
+        display: block;
+        font-size: .73rem;
+        line-height: 1.6;
+        color: #64748b;
+    }
+
+    /* ============================================================
+       TYRIMO ETAPŲ NAVIGACIJA
+       ============================================================ */
+
+    .project-phase-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 19px 0;
+    }
+
+    .project-phase-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #475569;
+        padding: 10px 14px;
+        font-size: .76rem;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .15s ease;
+    }
+
+    .project-phase-button:hover {
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+        background: #eff6ff;
+    }
+
+    .project-phase-button.active {
+        color: white;
+        border-color: #2563eb;
+        background: #2563eb;
+    }
+
+    .project-phase-button span {
+        opacity: .75;
+        font-size: .68rem;
+    }
+
+    .project-phase-panel {
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #f8fafc;
+        padding: 25px;
+    }
+
+    .project-phase-panel[hidden] {
+        display: none !important;
+    }
+
+    .project-phase-tag {
+        color: #2563eb;
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    .project-phase-panel h3 {
+        font-size: 1.13rem;
+        font-weight: 800;
+        margin: 9px 0 15px;
+    }
+
+    .project-phase-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .project-phase-block {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 11px;
+        padding: 17px;
+    }
+
+    .project-phase-block h4 {
+        font-size: .8rem;
+        font-weight: 800;
+        margin-bottom: 9px;
+        color: #1e40af;
+    }
+
+    .project-phase-block p {
+        font-size: .77rem;
+        line-height: 1.85;
+        color: #475569;
+        margin: 0;
+    }
+
+    .project-phase-result {
+        margin-top: 14px;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 11px;
+        padding: 18px;
+    }
+
+    .project-phase-result strong {
+        display: block;
+        font-size: .79rem;
+        color: #166534;
+        margin-bottom: 8px;
+    }
+
+    .project-phase-result p {
+        color: #166534;
+        font-size: .78rem;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .project-phase-link {
+        display: inline-block;
+        margin-top: 14px;
+        color: #1d4ed8;
+        font-size: .78rem;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    /* ============================================================
+       SISTEMOS SCHEMA
+       ============================================================ */
+
+    .project-pipeline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin: 21px 0;
+    }
+
+    .project-pipeline-step {
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1e40af;
+        padding: 12px 15px;
+        border-radius: 10px;
+        font-size: .75rem;
+        font-weight: 750;
+    }
+
+    .project-arrow {
+        color: #94a3b8;
+        font-weight: 800;
+        font-size: 1.2rem;
+    }
+
+    .project-highlight {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 18px;
+        color: #334155;
+        font-size: .79rem;
+        line-height: 1.85;
+        margin-top: 15px;
+    }
+
+    /* ============================================================
+       LENTELĖS
+       ============================================================ */
+
+    .project-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .76rem;
+        margin-top: 15px;
+    }
+
+    .project-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 800;
+        padding: 13px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .project-table td {
+        padding: 13px;
+        border-bottom: 1px solid #edf2f7;
+        color: #475569;
+        vertical-align: middle;
+    }
+
+    .project-table strong {
+        color: #17243a;
+    }
+
+    /* ============================================================
+       GALUTINIO TESTO EIGA
+       ============================================================ */
+
+    .project-funnel {
+        display: grid;
+        gap: 11px;
+        margin-top: 20px;
+    }
+
+    .project-funnel-row {
+        display: grid;
+        grid-template-columns: 185px minmax(0, 1fr) 55px;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .project-funnel-label {
+        font-size: .76rem;
+        font-weight: 700;
+        color: #475569;
+    }
+
+    .project-funnel-track {
+        height: 17px;
+        border-radius: 6px;
+        background: #edf2f7;
+        overflow: hidden;
+    }
+
+    .project-funnel-fill {
+        height: 100%;
+        display: block;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
+
+    .project-funnel-value {
+        text-align: right;
+        font-size: .8rem;
+        font-weight: 800;
+        color: #17243a;
+    }
+
+    /* ============================================================
+       PASTABOS IR IŠVADOS
+       ============================================================ */
+
+    .project-warning {
+        margin-top: 18px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 11px;
+        padding: 18px;
+        color: #92400e;
+        font-size: .78rem;
+        line-height: 1.85;
+    }
+
+    .project-conclusion {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 17px;
+    }
+
+    .project-conclusion strong {
+        display: block;
+        color: #166534;
+        font-size: .83rem;
+        margin-bottom: 8px;
+    }
+
+    .project-conclusion p {
+        color: #166534;
+        font-size: .8rem;
+        line-height: 1.9;
+        margin: 0;
+    }
+
+    .project-details {
+        margin-top: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 11px;
+        overflow: hidden;
+    }
+
+    .project-details summary {
+        padding: 17px;
+        cursor: pointer;
+        font-size: .8rem;
+        font-weight: 800;
+        color: #17243a;
+        background: #f8fafc;
+    }
+
+    .project-details-content {
+        padding: 18px;
+        color: #475569;
+        font-size: .79rem;
+        line-height: 1.9;
+    }
+
+    .project-details-content p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+
+    @@media (max-width: 1100px) {
+        .project-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 800px) {
+        .project-phase-details {
+            grid-template-columns: 1fr;
+        }
+
+        .project-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .project-funnel-row {
+            grid-template-columns: 130px minmax(0, 1fr) 40px;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .project-hero {
+            padding: 25px;
+        }
+
+        .project-section {
+            padding: 18px;
+        }
+
+        .project-metrics {
+            grid-template-columns: 1fr;
+        }
+
+        .project-funnel-row {
+            grid-template-columns: 110px minmax(0, 1fr) 35px;
+            gap: 7px;
+        }
+
+        .project-funnel-label {
+            font-size: .68rem;
+        }
+
+        .project-phase-panel {
+            padding: 15px;
+        }
+
+        .project-phase-button {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="project-page">
+
+    <!-- ========================================================
+         1. PRISTATYMAS
+         ======================================================== -->
+
+    <header class="project-hero">
+
+        <div class="project-eyebrow">
+            VILNIUS TECH · MAGISTRINIO DARBO PROJEKTAS
+        </div>
+
+        <h1>
+            Žastikaulio lūžių klasifikavimas rentgenogramose
+            taikant neuroninių tinklų metodus
+        </h1>
+
+        <p>
+            Šiame magistriniame darbe nagrinėju neuroninių tinklų
+            pritaikymą žastikaulio rentgenogramų analizei.
+            Mano tikslas buvo sukurti metodą, kuris neapsiribotų
+            vien bendru atsakymu apie galimus lūžio požymius,
+            bet papildomai padėtų nustatyti jų vietą
+            ir preliminarią anatominę žastikaulio zoną.
+        </p>
+
+        <p class="mt-3">
+            Darbą pradėjau nuo mokslinės literatūros ir viešų
+            rentgenogramų rinkinių analizės. Vėliau paruošiau
+            duomenis, mokiau kelis neuroninių tinklų modelius,
+            lyginau jų rezultatus ir galiausiai sujungiau
+            pasirinktus metodus į veikiančią internetinę sistemą.
+        </p>
+
+        <div class="project-badges">
+            <span>DenseNet161</span>
+            <span>Grad-CAM</span>
+            <span>YOLOv8</span>
+            <span>Faster R-CNN</span>
+            <span>YOLOv8s-seg</span>
+            <span>Fusion V2</span>
+            <span>ASP.NET Core MVC</span>
+            <span>FastAPI</span>
+            <span>SQL Server</span>
+        </div>
+
+        <div class="project-hero-actions">
+
+            <a class="project-button" asp-controller="ModelStatistics" asp-action="Experiments">
+                Peržiūrėti eksperimentus →
+            </a>
+
+            <a class="project-button project-button-outline" href="#tyrimo-eiga">
+                Kaip vyko tyrimas?
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- GREITA NAVIGACIJA -->
+
+    <nav class="project-navigation" aria-label="Projekto skyriai">
+
+        <a href="#apie-darba">Apie darbą</a>
+        <a href="#duomenys">Duomenys</a>
+        <a href="#tyrimo-eiga">Tyrimo eiga</a>
+        <a href="#metodai">Naudoti metodai</a>
+        <a href="#architektura">Architektūra</a>
+        <a href="#testavimas">Galutinis testas</a>
+        <a href="#technologijos">Technologijos</a>
+        <a href="#isvados">Išvados</a>
+        <a href="#sistemos-schema">Sistemos schema</a>
+        <a href="#analizes-pavyzdziai">Analizės pavyzdžiai</a>
+
+    </nav>
+
+
+    <!-- ========================================================
+         2. APIE MAGISTRINĮ DARBĄ
+         ======================================================== -->
+
+    <section class="project-section" id="apie-darba">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">01</span>
+            <h2>Apie magistrinį darbą</h2>
+        </div>
+
+        <p class="project-lead">
+            Rentgenografija yra vienas pagrindinių tyrimo metodų,
+            naudojamų kaulų pažeidimams nustatyti.
+            Tačiau rentgenogramų vertinimas ne visada yra paprastas.
+            Kai kurie lūžiai matomi aiškiai, o kiti gali būti
+            sunkiai pastebimi dėl jų vietos, projekcijos
+            ar nedidelių radiologinių pokyčių.
+        </p>
+
+        <p class="project-lead">
+            Dėl šios priežasties pasirinkau nagrinėti,
+            kaip neuroninių tinklų metodai galėtų būti naudojami
+            kaip papildoma rentgenogramų analizės priemonė.
+            Mane domino ne tik automatinis patologinių požymių
+            atpažinimas, bet ir galimybė vizualiai paaiškinti
+            modelio sprendimą bei pateikti preliminarią
+            lūžio lokalizaciją.
+        </p>
+
+        <div class="project-goal">
+
+            <strong>MAGISTRINIO DARBO TIKSLAS</strong>
+
+            <p>
+                Pasiūlyti ir įvertinti žastikaulio lūžių aptikimo
+                bei preliminarios lokalizacijos metodą,
+                paremtą neuroninių tinklų metodais,
+                siekiant pagerinti rentgenogramų analizės
+                tikslumą ir sumažinti sprendimo subjektyvumą.
+            </p>
+
+        </div>
+
+        <h3 class="project-subheading">Pagrindiniai darbo uždaviniai</h3>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="project-card-tag">01 · Teorinė analizė</span>
+                <h3>Mokslinės literatūros analizė</h3>
+                <p>
+                    Išanalizavau mokslinėje literatūroje
+                    aprašytus neuroninių tinklų metodus
+                    ir jų taikymo galimybes kaulų
+                    rentgenogramų analizei.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">02 · Metodo kūrimas</span>
+                <h3>Metodo ir architektūros pasiūlymas</h3>
+                <p>
+                    Pasiūliau kelių etapų metodą, kuriame
+                    sujungiau vaizdų klasifikavimą,
+                    sprendimų paaiškinamumą, objektų
+                    aptikimą ir anatominių zonų segmentavimą.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">03 · Eksperimentai</span>
+                <h3>Įgyvendinimas ir vertinimas</h3>
+                <p>
+                    Įgyvendinau pasirinktus algoritmus,
+                    atlikau eksperimentus ir įvertinau
+                    jų rezultatus naudodamas
+                    paruoštus testavimo rinkinius.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         3. DUOMENYS
+         ======================================================== -->
+
+    <section class="project-section" id="duomenys">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">02</span>
+            <h2>Duomenų rinkimas ir paruošimas</h2>
+        </div>
+
+        <p class="project-lead">
+            Didelę magistrinio darbo dalį skyriau duomenų paruošimui.
+            Nors viešai prieinamų medicininių vaizdų rinkinių yra,
+            ne visi jie tinka tam pačiam uždaviniui.
+            Pavyzdžiui, klasifikavimo modeliui pakanka bendros
+            vaizdo etiketės, tačiau norint aptikti konkrečią
+            lūžio vietą būtina turėti ir jos koordinates.
+        </p>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+
+                <span class="project-card-tag">DUOMENŲ ŠALTINIS</span>
+                <h3>MURA</h3>
+
+                <p>
+                    Šį rinkinį naudojau kaip pagrindą
+                    žastikaulio rentgenogramų klasifikavimui.
+                    MURA vaizdai žymimi kaip
+                    Normal arba Abnormal, todėl
+                    šias etiketes vertinau atsižvelgdamas
+                    į jų klinikinę reikšmę ir apribojimus.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">DUOMENŲ ŠALTINIS</span>
+                <h3>PediaSHF</h3>
+
+                <p>
+                    Šio rinkinio duomenis naudojau
+                    papildomai lūžių analizės imčiai.
+                    Vertinau jų tinkamumą
+                    lokalizavimo eksperimentams
+                    ir tikrinau galimus pasikartojimus.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">DUOMENŲ ŠALTINIS</span>
+                <h3>Mendeley</h3>
+
+                <p>
+                    Analizuodamas šį rinkinį nustatiau
+                    didelį persidengimą su MURA vaizdais.
+                    Todėl papildomai tikrinau
+                    identiškus failus ir jų
+                    galimą įtaką duomenų rinkinių
+                    nepriklausomumui.
+                </p>
+
+            </div>
+
+        </div>
+
+        <h3 class="project-subheading">Duomenų paruošimo rezultatai</h3>
+
+        <div class="project-metrics">
+
+            <div class="project-metric">
+                <strong>27 180</strong>
+                <span>Pradiniai duomenų įrašai</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>26 241</strong>
+                <span>Unikalūs MASTER vaizdai</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>10 127</strong>
+                <span>Klasifikavimo anotacijos</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>228</strong>
+                <span>Lūžio srities bbox anotacijos</span>
+            </div>
+
+        </div>
+
+        <div class="project-highlight">
+
+            <strong>Kodėl buvo svarbu šalinti pasikartojančius vaizdus?</strong>
+
+            <p class="mb-0 mt-2">
+                Jeigu tas pats rentgenogramos vaizdas patektų ir
+                į modelio mokymo, ir į testavimo rinkinį,
+                vertinimo rezultatai galėtų būti pernelyg optimistiški.
+                Todėl prieš modelių vertinimą tikrinau
+                vaizdų pasikartojimus, duomenų šaltinius
+                ir rinkinių atskyrimą.
+            </p>
+
+        </div>
+
+        <h3 class="project-subheading">Anotacijų tipai</h3>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="project-card-tag">KLASIFIKAVIMAS</span>
+                <h3>Vaizdo etiketė</h3>
+                <p>
+                    Nurodo bendrą vaizdo klasę.
+                    Ši informacija reikalinga
+                    DenseNet161 mokymui ir vertinimui.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">APTIKIMAS</span>
+                <h3>Bounding box</h3>
+                <p>
+                    Stačiakampiu pažymėta galima lūžio sritis.
+                    Tokios anotacijos naudojamos
+                    YOLO ir Faster R-CNN modeliams.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">SEGMENTAVIMAS</span>
+                <h3>Anatominės kaukės</h3>
+                <p>
+                    Žymi žastikaulio anatominių zonų
+                    užimamus vaizdo plotus.
+                    Paruošiau 571 šio tipo anotaciją.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         4. TYRIMO EIGA
+         ======================================================== -->
+
+    <section class="project-section" id="tyrimo-eiga">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">03</span>
+            <h2>Kaip vyko magistrinio darbo tyrimas?</h2>
+        </div>
+
+        <p class="project-lead">
+            Magistrinio darbo metu tyrimą vykdžiau etapais.
+            Nepradėjau nuo iš karto veikiančios galutinės sistemos.
+            Pirmiausia reikėjo paruošti duomenis,
+            pasirinkti tinkamus algoritmus,
+            atlikti pradinius eksperimentus
+            ir tik tuomet sujungti atskirus
+            modelius į bendrą analizės grandinę.
+        </p>
+
+        <p class="project-lead">
+            Kiekviename etape vertinau gautus rezultatus
+            ir pagal juos sprendžiau, ką verta tobulinti.
+            Toliau galima pasirinkti konkretų etapą
+            ir peržiūrėti, su kokia problema susidūriau,
+            ką atlikau ir kokį sprendimą priėmiau.
+        </p>
+
+        <!-- TYRIMO ETAPŲ MYGTUKAI -->
+
+        <div class="project-phase-selector" role="group" aria-label="Tyrimo etapų pasirinkimas">
+
+            @foreach (var phase in phases)
+            {
+                <button type="button" class="project-phase-button @(phase.Id == "data" ? "active" : "")"
+                        data-project-phase="@phase.Id" aria-pressed="@(phase.Id == "data" ? "true" : "false")">
+
+                    <span>@phase.Number</span>
+                    @phase.Name
+
+                </button>
+            }
+
+        </div>
+
+        <!-- TYRIMO ETAPŲ TURINYS -->
+
+        @foreach (var phase in phases)
+        {
+            <article class="project-phase-panel" data-project-phase-panel="@phase.Id"
+                     hidden="@(phase.Id == "data" ? null : "hidden")">
+
+                <div class="project-phase-tag">
+                    @phase.Tag
+                </div>
+
+                <h3>@phase.Subtitle</h3>
+
+                <div class="project-phase-details">
+
+                    <div class="project-phase-block">
+
+                        <h4>Su kokia problema susidūriau?</h4>
+
+                        <p>@phase.Problem</p>
+
+                    </div>
+
+                    <div class="project-phase-block">
+
+                        <h4>Ką atlikau?</h4>
+
+                        <p>@phase.Work</p>
+
+                    </div>
+
+                    <div class="project-phase-block">
+
+                        <h4>Kokį sprendimą priėmiau?</h4>
+
+                        <p>@phase.Decision</p>
+
+                    </div>
+
+                    <div class="project-phase-block">
+
+                        <h4>Kodėl šis etapas buvo svarbus?</h4>
+
+                        <p>
+                            Šio etapo rezultatus panaudojau
+                            tolesniam sistemos kūrimui.
+                            Taip galėjau nuosekliai
+                            įvertinti atskirus metodus
+                            prieš sujungdamas juos į
+                            bendrą analizės procesą.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="project-phase-result">
+
+                    <strong>Gautas rezultatas</strong>
+
+                    <p>@phase.Result</p>
+
+                </div>
+
+                @if (phase.Id != "data")
+                {
+                    <a class="project-phase-link" asp-controller="ModelStatistics" asp-action="Experiments"
+                       asp-fragment="@phase.Link">
+
+                        Peržiūrėti šio etapo eksperimentinius grafikus →
+
+                    </a>
+                }
+
+            </article>
+        }
+
+    </section>
+
+
+    <!-- ========================================================
+         5. NAUDOTI METODAI
+         ======================================================== -->
+
+    <section class="project-section" id="metodai">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">04</span>
+            <h2>Naudoti neuroninių tinklų metodai</h2>
+        </div>
+
+        <p class="project-lead">
+            Tyrimo metu nenaudojau vieno universalaus modelio.
+            Pasirinkau kelis skirtingus metodus, nes kiekvienas
+            jų geriau tinka konkrečiam vaizdų analizės uždaviniui.
+        </p>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="project-card-tag">KLASIFIKAVIMAS</span>
+                <h3>DenseNet161</h3>
+                <p>
+                    Konvoliucinis neuroninis tinklas,
+                    kurį naudojau rentgenogramų
+                    Normal / Abnormal klasifikavimui.
+                    Galutinei sistemai pasirinkau
+                    iš anksto apmokytą variantą.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">PAAIŠKINAMUMAS</span>
+                <h3>Grad-CAM</h3>
+                <p>
+                    Šiuo metodu vizualizuoju,
+                    kurios vaizdo sritys turėjo
+                    įtakos klasifikavimo modelio
+                    aktyvacijai.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">APTIKIMAS</span>
+                <h3>YOLOv8</h3>
+                <p>
+                    Objektų aptikimo architektūra,
+                    kurią išbandžiau lūžių
+                    lokalizavimo eksperimentuose.
+                    Modelį tobulinau keliais etapais.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">APTIKIMAS</span>
+                <h3>Faster R-CNN</h3>
+                <p>
+                    Galutinei sistemai pasirinktas
+                    lūžio srities aptikimo modelis.
+                    Jis pateikia galimos lūžio
+                    vietos stačiakampį.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">SEGMENTAVIMAS</span>
+                <h3>YOLOv8s-seg</h3>
+                <p>
+                    Modelis, kurį naudojau
+                    proksimalinės, diafizės ir
+                    distalinės žastikaulio
+                    zonų segmentavimui.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">REZULTATŲ SUJUNGIMAS</span>
+                <h3>Fusion V2</h3>
+                <p>
+                    Mano sukurtas taisyklėmis
+                    paremtas metodas, kuris
+                    sujungia lūžio stačiakampį
+                    su anatominėmis kaukėmis
+                    ir nustato preliminarią zoną.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         6. SISTEMOS ARCHITEKTŪRA
+         ======================================================== -->
+
+    <section class="project-section" id="architektura">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">05</span>
+            <h2>Sistemos veikimo principas ir architektūra</h2>
+        </div>
+
+        <p class="project-lead">
+            Sukūriau sistemą, kurioje vartotojas gali
+            įkelti žastikaulio rentgenogramą ir
+            inicijuoti automatinę analizę.
+            Analizės metu naudojami keli nuosekliai
+            sujungti neuroninių tinklų modeliai.
+        </p>
+
+        <div class="project-pipeline">
+
+            <span class="project-pipeline-step">Rentgenograma</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">DenseNet161</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">Grad-CAM</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">Faster R-CNN</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">Anatomy V2</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">Fusion V2</span>
+            <span class="project-arrow">→</span>
+
+            <span class="project-pipeline-step">Rezultatas</span>
+
+        </div>
+
+        <div class="project-highlight">
+
+            <strong>Kaip vyksta analizė?</strong>
+
+            <p class="mt-2 mb-0">
+                Pirmiausia DenseNet161 įvertina rentgenogramą.
+                Jei modelis nenustato patologinių požymių
+                pagal pasirinktą sprendimo slenkstį,
+                analizė gali būti baigiama ankstyvame etape.
+                Jei rezultatas teigiamas,
+                papildomai naudojamas Faster R-CNN
+                lūžio sričiai aptikti ir Anatomy V2
+                anatominių zonų kaukėms gauti.
+                Galiausiai Fusion algoritmas
+                įvertina jų persidengimą ir
+                pateikia preliminarią lūžio zoną.
+            </p>
+
+        </div>
+
+        <h3 class="project-subheading">
+            Kodėl reikėjo kelių modelių?
+        </h3>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="project-card-tag">1 ETAPAS</span>
+                <h3>Ar yra patologinių požymių?</h3>
+                <p>
+                    DenseNet161 pateikia bendrą
+                    klasifikavimo įvertį.
+                    Jis nenustato tikslių
+                    lūžio koordinačių.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">2 ETAPAS</span>
+                <h3>Kur gali būti lūžis?</h3>
+                <p>
+                    Faster R-CNN aptinka
+                    galimą lūžio sritį
+                    ir pateikia jos
+                    koordinates vaizde.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">3 ETAPAS</span>
+                <h3>Kuriai zonai ji priklauso?</h3>
+                <p>
+                    Anatomy V2 ir Fusion V2
+                    padeda priskirti aptiktą
+                    vietą proksimalinei,
+                    diafizės arba distalinei
+                    žastikaulio daliai.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         7. GALUTINIS TESTAVIMAS
+         ======================================================== -->
+
+    <section class="project-section" id="testavimas">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">06</span>
+            <h2>Galutinis integruotos sistemos testavimas</h2>
+        </div>
+
+        <p class="project-lead">
+            Sukūręs ir sujungęs modelius,
+            atlikau galutinį integruotos sistemos vertinimą.
+            Šiame etape siekiau patikrinti,
+            kaip visa analizės grandinė veikia
+            naudojant tas pačias rentgenogramas,
+            o ne atskirai vertinamus modelius.
+        </p>
+
+        <div class="project-metrics">
+
+            <div class="project-metric">
+                <strong>212</strong>
+                <span>Iš viso vertintų rentgenogramų</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>106</strong>
+                <span>Patvirtinti lūžio atvejai</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>106</strong>
+                <span>Rankiniu būdu patikrinti nelūžio atvejai</span>
+            </div>
+
+            <div class="project-metric">
+                <strong>83,49 %</strong>
+                <span>Lūžio / nelūžio klasifikavimo tikslumas</span>
+            </div>
+
+        </div>
+
+        <h3 class="project-subheading">
+            Kaip keitėsi rezultatai analizės grandinėje?
+        </h3>
+
+        <p class="project-muted">
+            Toliau pateikiu tikrų lūžio atvejų skaičių
+            kiekviename analizės etape.
+            Tai leidžia pamatyti, kuriose grandinės vietose
+            prarandama daugiausia teisingų atvejų.
+        </p>
+
+        <div class="project-funnel">
+
+            <div class="project-funnel-row">
+                <span class="project-funnel-label">Tikri lūžiai</span>
+                <div class="project-funnel-track">
+                    <span class="project-funnel-fill" style="width:100%"></span>
+                </div>
+                <span class="project-funnel-value">106</span>
+            </div>
+
+            <div class="project-funnel-row">
+                <span class="project-funnel-label">DenseNet teigiami</span>
+                <div class="project-funnel-track">
+                    <span class="project-funnel-fill" style="width:77.36%"></span>
+                </div>
+                <span class="project-funnel-value">82</span>
+            </div>
+
+            <div class="project-funnel-row">
+                <span class="project-funnel-label">Aptikta bbox</span>
+                <div class="project-funnel-track">
+                    <span class="project-funnel-fill" style="width:60.38%"></span>
+                </div>
+                <span class="project-funnel-value">64</span>
+            </div>
+
+            <div class="project-funnel-row">
+                <span class="project-funnel-label">Nustatyta zona</span>
+                <div class="project-funnel-track">
+                    <span class="project-funnel-fill" style="width:59.43%"></span>
+                </div>
+                <span class="project-funnel-value">63</span>
+            </div>
+
+            <div class="project-funnel-row">
+                <span class="project-funnel-label">Teisinga zona</span>
+                <div class="project-funnel-track">
+                    <span class="project-funnel-fill" style="width:47.17%"></span>
+                </div>
+                <span class="project-funnel-value">50</span>
+            </div>
+
+        </div>
+
+        <div class="project-highlight">
+
+            <strong>Ką rodo ši rezultatų eiga?</strong>
+
+            <p class="mt-2 mb-0">
+                Iš 106 tikrų lūžio atvejų pradinis
+                klasifikavimo modelis teigiamai įvertino 82.
+                Toliau Faster R-CNN lūžio stačiakampį
+                aptiko 64 atvejais.
+                Galutinę anatominę zoną pavyko nustatyti
+                63 atvejais, tačiau teisinga ji buvo
+                tik 50 atvejų.
+                Tai reiškia, kad visą grandinę
+                sėkmingai įveikė 47,17 % tikrų lūžių.
+            </p>
+
+        </div>
+
+        <h3 class="project-subheading">
+            Pagrindiniai galutinio vertinimo rodikliai
+        </h3>
+
+        <div class="table-responsive">
+
+            <table class="project-table">
+
+                <thead>
+                    <tr>
+                        <th>Rodiklis</th>
+                        <th>Reikšmė</th>
+                        <th>Interpretacija</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>Accuracy</strong></td>
+                        <td>83,49 %</td>
+                        <td>Teisingų lūžio / nelūžio sprendimų dalis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Sensitivity</strong></td>
+                        <td>77,36 %</td>
+                        <td>Aptiktų tikrų lūžio atvejų dalis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Specificity</strong></td>
+                        <td>89,62 %</td>
+                        <td>Teisingai atpažintų nelūžio atvejų dalis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Precision</strong></td>
+                        <td>88,17 %</td>
+                        <td>Teisingų teigiamų prognozių dalis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>F1</strong></td>
+                        <td>82,41 %</td>
+                        <td>Precision ir Recall pusiausvyros įvertis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ROC-AUC</strong></td>
+                        <td>0,9041</td>
+                        <td>Gebėjimas atskirti lūžio ir nelūžio atvejus.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Final exact accuracy</strong></td>
+                        <td>68,40 %</td>
+                        <td>Visiškai teisingų galutinių atsakymų dalis.</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>4-class Balanced Accuracy</strong></td>
+                        <td>60,98 %</td>
+                        <td>Vidutinis keturių galutinių klasių atpažinimas.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="project-warning">
+
+            <strong>Metodologinė pastaba.</strong>
+
+            Šį 212 rentgenogramų rinkinį naudojau
+            integruotos sistemos demonstraciniam vertinimui.
+            Jo nelaikau nepriklausomu klinikiniu išoriniu testu.
+            Atskirų modelių kokybės vertinimą
+            pateikiu pagal jų TEST rinkinius.
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         8. TECHNOLOGIJOS
+         ======================================================== -->
+
+    <section class="project-section" id="technologijos">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">07</span>
+            <h2>Naudotos technologijos ir programinė įranga</h2>
+        </div>
+
+        <p class="project-lead">
+            Magistrinio darbo metu teko spręsti ne tik
+            neuroninių tinklų mokymo, bet ir programų
+            sistemų kūrimo uždavinius.
+            Eksperimentinei daliai naudojau Python
+            ekosistemą, o galutinei demonstracinei
+            sistemai sukūriau atskirą
+            internetinę aplikaciją.
+        </p>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="project-card-tag">DIRBTINIS INTELEKTAS</span>
+                <h3>Python ir PyTorch</h3>
+                <p>
+                    Naudojau modelių mokymui,
+                    prognozėms, rezultatų vertinimui
+                    ir eksperimentų vykdymui.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">MODELIAI</span>
+                <h3>Ultralytics YOLO</h3>
+                <p>
+                    Naudojau YOLOv8 objektų aptikimo
+                    ir segmentavimo modelių
+                    eksperimentams.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">EKSPERIMENTAI</span>
+                <h3>Google Colab ir VS Code</h3>
+                <p>
+                    Šias aplinkas naudojau
+                    eksperimentams vykdyti,
+                    programiniam kodui kurti
+                    ir rezultatams analizuoti.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">INTERNETINĖ SISTEMA</span>
+                <h3>ASP.NET Core MVC</h3>
+                <p>
+                    Sukūriau naudotojo sąsają,
+                    kurioje galima registruoti
+                    tyrimų atvejus, įkelti vaizdus
+                    ir peržiūrėti DI analizės rezultatus.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">MODELIO API</span>
+                <h3>FastAPI</h3>
+                <p>
+                    Naudojau Python modelių
+                    inferencijai ir ryšiui
+                    tarp internetinės sistemos
+                    bei neuroninių tinklų užtikrinti.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-card-tag">DUOMENŲ SAUGOJIMAS</span>
+                <h3>SQL Server</h3>
+                <p>
+                    Naudojau tyrimų atvejų,
+                    analizės įrašų, rezultatų
+                    ir sistemos veiksmų
+                    duomenims saugoti.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         9. IŠVADOS
+         ======================================================== -->
+
+    <section class="project-section" id="isvados">
+
+        <div class="project-section-heading">
+            <span class="project-section-number">08</span>
+            <h2>Pagrindinės darbo išvados</h2>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+
+                <span class="project-card-tag">KLASIFIKAVIMAS</span>
+                <h3>Transfer learning pranašumas</h3>
+
+                <p>
+                    Nustatiau, kad iš anksto
+                    apmokytas DenseNet161
+                    geriau atliko klasifikavimo
+                    uždavinį nei nuo nulio
+                    mokytas modelis.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">LOKALIZAVIMAS</span>
+                <h3>Faster R-CNN pasirinkimas</h3>
+
+                <p>
+                    Palyginęs detektorius,
+                    Faster R-CNN pasirinkau
+                    dėl didesnio jautrumo
+                    ir geresnės lokalizavimo
+                    sėkmės šiame testavimo rinkinyje.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">ANATOMIJA</span>
+                <h3>Segmentavimo gerinimas</h3>
+
+                <p>
+                    Papildomos rankinės anotacijos
+                    pagerino anatominių zonų
+                    segmentavimo rezultatus,
+                    todėl pasirinkau Anatomy V2.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">FUSION</span>
+                <h3>Modelių sujungimas</h3>
+
+                <p>
+                    Sukūriau metodą, leidžiantį
+                    susieti aptiktą lūžio sritį
+                    su preliminaria anatomine
+                    žastikaulio zona.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">SISTEMA</span>
+                <h3>Integruota analizė</h3>
+
+                <p>
+                    Įgyvendinau kelių modelių
+                    analizės grandinę ir
+                    integravau ją į
+                    internetinę sistemą.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <span class="project-card-tag">VERTINIMAS</span>
+                <h3>Grandinės ribojimai</h3>
+
+                <p>
+                    Galutinis testavimas parodė,
+                    kad nuoseklioje sistemoje
+                    kaupiasi ankstesnių etapų
+                    klaidos, ypač kai
+                    nepavyksta aptikti lūžio srities.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="project-conclusion">
+
+            <strong>Galutinis darbo rezultatas</strong>
+
+            <p>
+                Magistrinio darbo metu sukūriau ir įvertinau
+                kelių neuroninių tinklų metodais paremtą
+                žastikaulio rentgenogramų analizės sistemą.
+                Ji leidžia atlikti pradinį klasifikavimą,
+                vizualizuoti modelio aktyvacijos sritis,
+                aptikti galimą lūžio vietą ir nustatyti
+                preliminarią anatominę žastikaulio zoną.
+
+                Atskirų modelių eksperimentai padėjo pasirinkti
+                tinkamiausius komponentus, o galutinis
+                integruotos sistemos vertinimas leido nustatyti
+                pagrindinius jos privalumus ir trūkumus.
+            </p>
+
+        </div>
+
+        <details class="project-details">
+
+            <summary>
+                Kokie pagrindiniai sistemos apribojimai?
+            </summary>
+
+            <div class="project-details-content">
+
+                <p>
+                    Vienas pagrindinių apribojimų yra
+                    lūžio srities aptikimas.
+                    Jeigu Faster R-CNN nepateikia
+                    tinkamo lūžio stačiakampio,
+                    Fusion etapas nebegali
+                    teisingai nustatyti anatominės zonos.
+                </p>
+
+                <p>
+                    Taip pat svarbu tai, kad DenseNet161
+                    buvo mokytas naudojant MURA
+                    Normal / Abnormal žymėjimą.
+                    Jis nėra visiškai tapatus
+                    kliniškai patvirtintam
+                    lūžio / nelūžio klasifikavimui.
+                </p>
+
+                <p>
+                    Be to, galutinį 212 vaizdų vertinimą
+                    atlikau demonstraciniame rinkinyje,
+                    todėl rezultatai negali būti laikomi
+                    nepriklausomu klinikiniu validavimu.
+                </p>
+
+            </div>
+
+        </details>
+
+        <details class="project-details">
+
+            <summary>
+                Kaip sistemą būtų galima tobulinti ateityje?
+            </summary>
+
+            <div class="project-details-content">
+
+                <p>
+                    Ateityje norėčiau papildyti
+                    lūžių lokalizavimo duomenis
+                    didesniu kiekiu kokybiškų
+                    rankinių anotacijų.
+                </p>
+
+                <p>
+                    Taip pat būtų naudinga
+                    tobulinti distalinės žastikaulio
+                    dalies lūžių aptikimą,
+                    nes šie atvejai išlieka
+                    sudėtingesni visai
+                    analizės grandinei.
+                </p>
+
+                <p>
+                    Dar viena svarbi kryptis –
+                    atlikti nepriklausomą klinikinį
+                    sistemos vertinimą,
+                    naudojant naujus, modelių kūrimo
+                    metu nenaudotus duomenis.
+                </p>
+
+                <p>
+                    Internetinę sistemą taip pat būtų
+                    galima papildyti gydytojų
+                    grįžtamojo ryšio analize
+                    ir papildomomis tyrimų
+                    palyginimo galimybėmis.
+                </p>
+
+            </div>
+
+        </details>
+
+        <div class="project-warning">
+
+            <strong>Svarbu.</strong>
+
+            Sukurta sistema yra magistrinio darbo
+            eksperimentinis prototipas.
+            Jos pateikiami rezultatai yra
+            pagalbinė informacija ir negali
+            pakeisti gydytojo klinikinio vertinimo
+            ar savarankiškai pagrįsti diagnozės.
+
+        </div>
+        
+
+    </section>
+    @await Html.PartialAsync("_ResearchVisuals")
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ====================================================
+            // TYRIMO ETAPŲ PERJUNGIMAS
+            // ====================================================
+
+            const phaseButtons = Array.from(
+                document.querySelectorAll("[data-project-phase]")
+            );
+
+            const phasePanels = Array.from(
+                document.querySelectorAll("[data-project-phase-panel]")
+            );
+
+            function selectPhase(id) {
+
+                const exists = phasePanels.some(
+                    panel => panel.dataset.projectPhasePanel === id
+                );
+
+                if (!exists) return;
+
+                phasePanels.forEach(panel => {
+
+                    const isActive =
+                        panel.dataset.projectPhasePanel === id;
+
+                    panel.hidden = !isActive;
+
+                });
+
+                phaseButtons.forEach(button => {
+
+                    const isActive =
+                        button.dataset.projectPhase === id;
+
+                    button.classList.toggle("active", isActive);
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        isActive ? "true" : "false"
+                    );
+
+                });
+
+            }
+
+            phaseButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    selectPhase(button.dataset.projectPhase);
+
+                });
+
+            });
+
+            // Pagal nutylėjimą rodomas pirmasis etapas.
+
+            selectPhase("data");
+
+        });
+
+    </script>
+
+}

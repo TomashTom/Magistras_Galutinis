@@ -1,0 +1,85 @@
+.rc-language-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    margin: 0 8px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.07);
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.rc-language-button {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #b9cdd7;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.rc-language-button:hover {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+
+.rc-language-button.active {
+    background: #dcefe9;
+    color: #155e58;
+}
+
+.rc-language-divider {
+    width: 1px;
+    height: 15px;
+    background: rgba(255,255,255,.2);
+}
+
+.rc-language-button:focus-visible {
+    outline: 2px solid #8ad5c8;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rc-language-button {
+        transition: none;
+    }
+}
+
+/* Language selector positioning */
+
+.rc-language-slot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+@media (max-width: 1199.98px) {
+
+    .rc-language-slot {
+        margin-left: auto;
+        padding: 5px 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .rc-language-slot {
+        margin-left: 0;
+    }
+
+    .rc-language-selector {
+        margin: 0;
+    }
+
+    .rc-language-button {
+        padding: 6px 8px;
+    }
+}

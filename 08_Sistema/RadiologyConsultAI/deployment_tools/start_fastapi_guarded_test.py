@@ -1,0 +1,264 @@
+import os
+import sys
+import json
+import socket
+import hashlib
+
+from pathlib import Path
+from datetime import datetime
+
+from runtime_independence_guard import (
+    RuntimeIndependenceGuard,
+    APP,
+    SERVICE,
+    TOOLS
+)
+
+
+def read_json(path):
+
+    return json.loads(
+        path.read_text(encoding="utf-8-sig")
+    )
+
+
+def sha256(path):
+
+    digest = hashlib.sha256()
+
+    with path.open("rb") as stream:
+
+        for block in iter(
+            lambda: stream.read(1024 * 1024),
+            b""
+        ):
+            digest.update(block)
+
+    return digest.hexdigest()
+
+
+def require(condition, message):
+
+    if not condition:
+        raise RuntimeError(message)
+
+
+def main():
+
+    print("=" * 65, flush=True)
+    print("GUARDED FASTAPI - FULL FUSION V6", flush=True)
+    print("=" * 65, flush=True)
+
+    require(
+        sys.flags.optimize == 0,
+        "Python optimization mode is not allowed."
+    )
+
+    control = read_json(
+        TOOLS / "independence_guard_control_verification.json"
+    )
+
+    require(
+        control["status"] == "PASS",
+        "Guard control verification failed."
+    )
+
+    require(
+        control["tests_passed"] == 12,
+        "Incomplete guard control tests."
+    )
+
+    guard_hash = sha256(
+        TOOLS / "runtime_independence_guard.py"
+    )
+
+    require(
+        guard_hash.lower() ==
+        control["guard_sha256"].lower(),
+        "Guard source integrity mismatch."
+    )
+
+    state = read_json(
+        APP / "system_runtime/system_processes.json"
+    )
+
+    require(
+        state["status"] == "STOPPED",
+        "Production system must be stopped."
+    )
+
+    audit_path = (
+        TOOLS / "fastapi_guarded_access_report.json"
+    )
+
+    session_path = (
+        TOOLS / "fastapi_guarded_session.json"
+    )
+
+    require(
+        not audit_path.exists(),
+        "Previous guarded audit exists."
+    )
+
+    require(
+        not session_path.exists(),
+        "Previous guarded session exists."
+    )
+
+    print("Guard control tests: 12/12 PASS", flush=True)
+    print("Guard source integrity: PASS", flush=True)
+    print("Production system: STOPPED", flush=True)
+
+    sys.path.insert(0, str(SERVICE))
+    os.chdir(SERVICE)
+
+    guard = RuntimeIndependenceGuard(
+        audit_path
+    ).install()
+
+    environment = guard.verify_environment()
+
+    require(
+        guard.installed,
+        "Independence guard was not installed."
+    )
+
+    print("Runtime independence guard: ACTIVE", flush=True)
+    print("Local Python environment: PASS", flush=True)
+
+    with socket.socket(
+        socket.AF_INET,
+        socket.SOCK_STREAM
+    ) as listener:
+
+        listener.setsockopt(
+            socket.SOL_SOCKET,
+            socket.SO_EXCLUSIVEADDRUSE,
+            1
+        )
+
+        listener.bind(("127.0.0.1", 8000))
+
+        print("Port 8000: RESERVED", flush=True)
+
+        session = {
+            "status": "STARTING",
+            "started_at": datetime.now().isoformat(),
+            "process_id": os.getpid(),
+            "parent_process_id": os.getppid(),
+            "application_root": str(APP),
+            "guard_sha256": guard_hash,
+            "launcher_sha256": sha256(
+                Path(__file__).resolve()
+            ),
+            "guard_installed": True,
+            "environment": environment,
+            "audit_report": str(audit_path),
+            "host": "127.0.0.1",
+            "port": 8000
+        }
+
+        session_path.write_text(
+            json.dumps(
+                session,
+                indent=2,
+                ensure_ascii=False
+            ),
+            encoding="utf-8"
+        )
+
+        import uvicorn
+
+        config = uvicorn.Config(
+            app="main:app",
+            host="127.0.0.1",
+            port=8000,
+            reload=False,
+            workers=1,
+            log_level="info"
+        )
+
+        server = uvicorn.Server(config)
+
+        print(
+            "Starting Full Fusion V6 with active guard...",
+            flush=True
+        )
+
+        try:
+
+            server.run(sockets=[listener])
+
+            require(
+                server.started,
+                "FastAPI did not complete startup."
+            )
+
+            session["status"] = "EXITED"
+
+        except KeyboardInterrupt as exc:
+
+            if (
+                server.started
+                and server.should_exit
+                and not server.force_exit
+                and server.lifespan.shutdown_event.is_set()
+                and not server.lifespan.shutdown_failed
+                and not server.lifespan.error_occurred
+            ):
+
+                session["status"] = "EXITED"
+                session["shutdown_reason"] = "KEYBOARD_INTERRUPT"
+                session["lifespan_shutdown_completed"] = True
+
+            else:
+
+                session["status"] = "FAILED"
+                session["error"] = repr(exc)
+
+                raise
+
+        except BaseException as exc:
+
+            session["status"] = "FAILED"
+            session["error"] = repr(exc)
+
+            raise
+
+        finally:
+
+            session["completed_at"] = (
+                datetime.now().isoformat()
+            )
+
+            session_path.write_text(
+                json.dumps(
+                    session,
+                    indent=2,
+                    ensure_ascii=False
+                ),
+                encoding="utf-8"
+            )
+
+            audit = guard.write_report()
+
+            print(
+                "Blocked project access attempts:",
+                audit["blocked_access_count"],
+                flush=True
+            )
+
+            print(
+                "Local Fusion files accessed:",
+                audit["local_fusion_unique_paths"],
+                flush=True
+            )
+
+            print(
+                "Guard audit report: SAVED",
+                flush=True
+            )
+
+
+if __name__ == "__main__":
+    main()

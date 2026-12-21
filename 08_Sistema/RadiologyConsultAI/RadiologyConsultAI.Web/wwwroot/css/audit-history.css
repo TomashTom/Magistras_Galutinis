@@ -1,0 +1,278 @@
+.ah-card {
+    border: 1px solid #d6e2e7;
+    border-radius: 16px;
+    padding: 22px !important;
+    background: #fff;
+    scroll-margin-top: 85px;
+}
+
+.ah-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.ah-eyebrow {
+    color: #087f82;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ah-heading h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #163548;
+    margin: 5px 0;
+}
+
+.ah-heading p {
+    color: #71838e;
+    font-size: 13px;
+    margin: 0;
+}
+
+.ah-counter {
+    background: #e9f5f4;
+    border: 1px solid #cce5e2;
+    border-radius: 12px;
+    padding: 10px 24px;
+    text-align: center;
+}
+
+.ah-counter strong {
+    display: block;
+    font-size: 26px;
+    color: #087f82;
+}
+
+.ah-counter span {
+    font-size: 11px;
+    color: #56767d;
+}
+
+.ah-panel > summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #345564;
+    padding: 10px 0;
+}
+
+.ah-toolbar {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 210px 130px auto;
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.ah-toolbar input,
+.ah-toolbar select {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #d3dfe4;
+    border-radius: 9px;
+    padding: 9px 12px;
+    background: #fff;
+    color: #294858;
+    font-size: 13px;
+}
+
+.ah-primary {
+    border: 0;
+    border-radius: 9px;
+    background: #087f82;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 22px;
+}
+
+.ah-primary:hover {
+    background: #08676a;
+}
+
+.ah-table-wrap {
+    max-height: 520px;
+    overflow: auto;
+    border: 1px solid #dce5e9;
+    border-radius: 12px;
+}
+
+.ah-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.ah-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #e1edf0;
+    color: #345564;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .3px;
+    padding: 13px;
+    text-align: left;
+}
+
+.ah-table td {
+    padding: 12px 13px;
+    border-bottom: 1px solid #edf1f3;
+    vertical-align: top;
+    color: #294858;
+}
+
+.ah-table tbody tr:hover {
+    background: #f6fafb;
+}
+
+.ah-table small {
+    display: block;
+    color: #84939c;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.ah-date {
+    white-space: nowrap;
+}
+
+.ah-case {
+    color: #087f82;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ah-event {
+    font-weight: 650;
+}
+
+.ah-badge {
+    display: inline-block;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ah-ai {
+    background: #eee9fb;
+    color: #6951a3;
+}
+
+.ah-doctor {
+    background: #e5efff;
+    color: #245caa;
+}
+
+.ah-system {
+    background: #e9eef2;
+    color: #526977;
+}
+
+.ah-details summary {
+    cursor: pointer;
+    color: #087f82;
+    background: #edf7f6;
+    border: 1px solid #cce5e2;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ah-detail-body {
+    width: 300px;
+    max-width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #f3f7f9;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ah-detail-body p {
+    margin: 0 0 8px;
+}
+
+.ah-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 18px;
+    color: #71838e;
+    font-size: 12px;
+}
+
+.ah-pagination {
+    display: flex;
+    gap: 5px;
+}
+
+.ah-pagination a {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    border: 1px solid #d8e4e8;
+    border-radius: 8px;
+    color: #345564;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.ah-pagination a:hover {
+    background: #edf7f6;
+}
+
+.ah-pagination .ah-active {
+    background: #087f82;
+    color: #fff;
+    border-color: #087f82;
+}
+
+.ah-empty {
+    padding: 35px;
+    text-align: center;
+    background: #f7fafb;
+    border-radius: 12px;
+}
+
+.ah-empty strong,
+.ah-empty span {
+    display: block;
+    margin: 5px;
+}
+
+@media (max-width: 1000px) {
+    .ah-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ah-footer {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .ah-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .ah-card {
+        padding: 14px !important;
+    }
+}

@@ -1,0 +1,1227 @@
+@model RadiologyConsultAI.Web.ViewModels.Audit.AuditDashboardViewModel
+
+@{
+    ViewData["Title"] = "Auditas ir statistika";
+
+    var matchPercent =
+        Model.TotalWithDoctorConclusion > 0
+            ? (double)Model.AIMatches / Model.TotalWithDoctorConclusion * 100.0
+            : 0.0;
+
+    var mismatchPercent =
+        Model.TotalWithDoctorConclusion > 0
+            ? (double)Model.AIMismatches / Model.TotalWithDoctorConclusion * 100.0
+            : 0.0;
+
+    var maxConfusion =
+        new[]
+        {
+            Model.TruePositive,
+            Model.TrueNegative,
+            Model.FalsePositive,
+            Model.FalseNegative
+        }.Max();
+
+    if (maxConfusion == 0)
+    {
+        maxConfusion = 1;
+    }
+}
+
+<style>
+    .audit-page {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .audit-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 18px;
+    }
+
+    .audit-title {
+        margin: 0;
+        font-size: 1.7rem;
+        font-weight: 780;
+        letter-spacing: -.025em;
+    }
+
+    .audit-subtitle {
+        margin-top: 4px;
+        color: #64748b;
+        font-size: .8rem;
+    }
+
+    .filter-card,
+    .dashboard-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+    }
+
+    .filter-card {
+        padding: 14px;
+        margin-bottom: 16px;
+    }
+
+    .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        align-items: end;
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .kpi {
+        position: relative;
+        overflow: hidden;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+    }
+
+    .kpi::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: #3b82f6;
+    }
+
+    .kpi.success::before {
+        background: #16a34a;
+    }
+
+    .kpi.warning::before {
+        background: #d97706;
+    }
+
+    .kpi-label {
+        color: #64748b;
+        font-size: .68rem;
+        font-weight: 650;
+    }
+
+    .kpi-value {
+        margin-top: 4px;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -.03em;
+    }
+
+    .kpi-note {
+        margin-top: 3px;
+        color: #94a3b8;
+        font-size: .65rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .dashboard-card h3 {
+        margin: 0 0 12px;
+        font-size: .9rem;
+        font-weight: 720;
+    }
+
+    .card-subtitle {
+        margin-top: -8px;
+        margin-bottom: 12px;
+        color: #64748b;
+        font-size: .64rem;
+    }
+
+    /* MATCH CHART */
+
+    .match-chart {
+        display: grid;
+        gap: 10px;
+    }
+
+    .match-row {
+        display: grid;
+        grid-template-columns: 100px 1fr 70px;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .match-label {
+        font-size: .72rem;
+        font-weight: 650;
+    }
+
+    .match-track {
+        height: 13px;
+        background: #eef2f7;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .match-fill {
+        height: 100%;
+        border-radius: 999px;
+    }
+
+    .match-fill.good {
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+    }
+
+    .match-fill.bad {
+        background: linear-gradient(90deg, #f59e0b, #d97706);
+    }
+
+    .match-value {
+        text-align: right;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+
+    /* CONFUSION */
+
+    .confusion-layout {
+        display: grid;
+        grid-template-columns: 110px 1fr 1fr;
+        gap: 6px;
+    }
+
+    .confusion-cell {
+        min-height: 72px;
+        padding: 10px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .confusion-head {
+        min-height: auto;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: .66rem;
+        font-weight: 700;
+    }
+
+    .confusion-cell.good {
+        background: #ecfdf3;
+        border-color: #bbf7d0;
+    }
+
+    .confusion-cell.bad {
+        background: #fff7ed;
+        border-color: #fed7aa;
+    }
+
+    .confusion-name {
+        color: #64748b;
+        font-size: .61rem;
+    }
+
+    .confusion-number {
+        margin-top: 3px;
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    /* METRICS */
+
+    .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .metric-card {
+        padding: 10px;
+        text-align: center;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+    }
+
+    .metric-label {
+        color: #64748b;
+        font-size: .61rem;
+    }
+
+    .metric-value {
+        margin-top: 2px;
+        font-size: .94rem;
+        font-weight: 750;
+    }
+
+    /* ZONES */
+
+    .zone-list {
+        display: grid;
+        gap: 11px;
+    }
+
+    .zone-row {
+        display: grid;
+        grid-template-columns: 110px 1fr 75px;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .zone-label {
+        font-size: .7rem;
+        font-weight: 650;
+    }
+
+    .zone-track {
+        height: 11px;
+        overflow: hidden;
+        background: #eef2f7;
+        border-radius: 999px;
+    }
+
+    .zone-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #60a5fa, #2563eb);
+        border-radius: 999px;
+    }
+
+    .zone-value {
+        text-align: right;
+        font-size: .69rem;
+        font-weight: 700;
+    }
+
+    .zone-meta {
+        grid-column: 2 / 4;
+        margin-top: -6px;
+        color: #94a3b8;
+        font-size: .61rem;
+    }
+
+    /* AUDIT TABLE */
+
+    .audit-table-wrap {
+        overflow-x: auto;
+    }
+
+    .audit-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .72rem;
+    }
+
+    .audit-table th {
+        padding: 10px 11px;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: .61rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+    }
+
+    .audit-table td {
+        padding: 11px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: top;
+    }
+
+    .audit-table tr:hover {
+        background: #f8fbff;
+    }
+
+    .source-pill {
+        display: inline-flex;
+        padding: 4px 7px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: .6rem;
+        font-weight: 700;
+    }
+
+    .event-summary {
+        font-weight: 650;
+    }
+
+    .event-details {
+        margin-top: 3px;
+        color: #64748b;
+        font-size: .62rem;
+        line-height: 1.45;
+    }
+
+    .empty-audit {
+        padding: 35px 20px;
+        text-align: center;
+        color: #64748b;
+        font-size: .72rem;
+    }
+
+    @@media (max-width: 1100px) {
+        .filter-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .metric-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 700px) {
+        .audit-hero {
+            flex-direction: column;
+        }
+
+        .filter-grid,
+        .kpi-grid,
+        .metric-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<div class="audit-page">
+
+    <!-- HEADER -->
+
+    <div class="audit-hero">
+
+        <div>
+
+            <h1 class="audit-title">
+                Auditas ir statistika
+            </h1>
+
+            <div class="audit-subtitle">
+                DI sprendimų, gydytojų vertinimų ir sistemos veiksmų analizė.
+            </div>
+
+        </div>
+
+        <a asp-controller="Cases" asp-action="Index" class="btn btn-outline-secondary">
+            @L["VisibleUI.7f47768999cff99e"]
+        </a>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filter-card">
+
+        <form method="get" asp-action="Index">
+
+            <div class="filter-grid">
+
+                <div>
+                    <label for="patientCode" class="form-label">
+                        @L["Patients.Code"]
+                    </label>
+
+                    <input
+                        type="text"
+                        id="patientCode"
+                        name="patientCode"
+                        value="@(ViewContext.HttpContext.Request.Query["patientCode"].ToString())"
+                        class="form-control"
+                        placeholder="Pvz., PAT-000001" />
+                </div>
+
+                <div>
+                    <label for="caseId" class="form-label">@L["Global.f6f6f2918fd6"]</label>
+                    <input type="number" min="1" id="caseId" name="caseId"
+                           value="@(ViewContext.HttpContext.Request.Query["caseId"].ToString())"
+                           class="form-control" placeholder="Pvz., 7" />
+                </div>
+
+                <div>
+
+                    <label class="form-label">
+                        Data nuo
+                    </label>
+
+                    <input type="date" name="dateFrom" value="@(Model.DateFrom?.ToString("yyyy-MM-dd"))"
+                           class="form-control" />
+
+                </div>
+
+
+                <div>
+
+                    <label class="form-label">
+                        Data iki
+                    </label>
+
+                    <input type="date" name="dateTo" value="@(Model.DateTo?.ToString("yyyy-MM-dd"))"
+                           class="form-control" />
+
+                </div>
+
+
+                <div>
+
+                    <label class="form-label">
+                        @L["Nav.Doctor"]
+                    </label>
+
+                    <select name="doctorName" class="form-select">
+
+                        <option value="">
+                            Visi gydytojai
+                        </option>
+
+                        @foreach (var doctor in Model.DoctorOptions)
+                        {
+                            <option value="@doctor" selected="@(Model.DoctorName == doctor)">
+                                @doctor
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label class="form-label">
+                        @L["Global.9e551317fc81"]
+                    </label>
+
+                    <select name="zone" class="form-select">
+
+                        <option value="">
+                            Visos zonos
+                        </option>
+
+                        @foreach (var zone in Model.ZoneOptions)
+                        {
+                            var zoneText = zone switch
+                            {
+                                "Proximal" => "Proksimalinė",
+                                "Shaft" => "Diafizė",
+                                "Distal" => "Distalinė",
+                                "Undetermined" => "Nenustatyta",
+                                _ => zone
+                            };
+
+                            <option value="@zone" selected="@(Model.Zone == zone)">
+                                @zoneText
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label class="form-label">
+                        @L["Global.02c3dd7d57c0"]
+                    </label>
+
+                    <select name="matchStatus" class="form-select">
+
+                        <option value="">
+                            Visi
+                        </option>
+
+                        <option value="match" selected="@(Model.MatchStatus == "match")">
+                            Sutampa
+                        </option>
+
+                        <option value="mismatch" selected="@(Model.MatchStatus == "mismatch")">
+                            Nesutampa
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label class="form-label">
+                        @L["Global.68026b4d7ad4"]
+                    </label>
+
+                    <select name="fractureDetected" class="form-select">
+
+                        <option value="">
+                            Visos
+                        </option>
+
+                        <option value="true" selected="@(Model.FractureDetected == true)">
+                            Lūžis
+                        </option>
+
+                        <option value="false" selected="@(Model.FractureDetected == false)">
+                            Lūžio nėra
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="d-flex gap-2 mt-3">
+
+                <button type="submit" class="btn btn-primary">
+                    Taikyti filtrus
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    @L["Patients.Clear"]
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- KPI -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+
+            <div class="kpi-label">
+                @L["Global.075d645a6ec8"]
+            </div>
+
+            <div class="kpi-value">
+                @Model.TotalCases
+            </div>
+
+            <div class="kpi-note">
+                @L["Global.49d949c7ebe8"]
+            </div>
+
+        </div>
+
+
+        <div class="kpi">
+
+            <div class="kpi-label">
+                @L["Global.94db751132d1"]
+            </div>
+
+            <div class="kpi-value">
+                @Model.TotalWithDoctorConclusion
+            </div>
+
+            <div class="kpi-note">
+                @L["Global.6da6f1756d77"]
+            </div>
+
+        </div>
+
+
+        <div class="kpi success">
+
+            <div class="kpi-label">
+                @L["Global.c6f7d156fb5f"]
+            </div>
+
+            <div class="kpi-value">
+                @(Model.TotalWithDoctorConclusion > 0 ? Model.AIMatchPercentage.ToString("0.0") + "%" : "Neskaičiuojama")
+            </div>
+
+            <div class="kpi-note">
+                @Model.AIMatches sutapo · @Model.AIMismatches nesutapo
+            </div>
+
+        </div>
+
+
+        <div class="kpi warning">
+
+            <div class="kpi-label">
+                @L["Workflow.Submitted"]
+            </div>
+
+            <div class="kpi-value">
+                @Model.TotalSubmittedToESveikata
+            </div>
+
+            <div class="kpi-note">
+                Patvirtinta gydytojo: @Model.TotalApproved
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- METRICS -->
+
+    <div class="dashboard-card mb-3">
+
+        <h3>
+            @L["Global.6e30ac8fc491"]
+        </h3>
+
+        <div class="card-subtitle">
+            Gydytojo struktūrizuota galutinė išvada naudojama kaip palyginimo referencija.
+        </div>
+
+
+        <div class="metric-grid">
+
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    Accuracy
+                </div>
+
+                <div class="metric-value">
+                    @(Model.BinaryEvaluationTotal > 0 ? Model.Accuracy.ToString("0.0") + "%" : "Neskaičiuojama")
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    Sensitivity
+                </div>
+
+                <div class="metric-value">
+                    @(Model.TruePositive + Model.FalseNegative > 0 ? Model.Sensitivity.ToString("0.0") + "%" : "Neskaičiuojama")
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    Specificity
+                </div>
+
+                <div class="metric-value">
+                    @(Model.TrueNegative + Model.FalsePositive > 0 ? Model.Specificity.ToString("0.0") + "%" : "Neskaičiuojama")
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    Precision
+                </div>
+
+                <div class="metric-value">
+                    @(Model.TruePositive + Model.FalsePositive > 0 ? Model.Precision.ToString("0.0") + "%" : "Neskaičiuojama")
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-label">
+                    F1
+                </div>
+
+                <div class="metric-value">
+                    @(2 * Model.TruePositive + Model.FalsePositive + Model.FalseNegative > 0 ? Model.F1Score.ToString("0.0") + "%" : "Neskaičiuojama")
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHARTS -->
+
+    <div class="dashboard-grid">
+
+        <!-- MATCH -->
+
+        <div class="dashboard-card">
+
+            <h3>
+                @L["Global.46ea81afcc6a"]
+            </h3>
+
+            <div class="card-subtitle">
+                @L["Global.0249255e3435"]
+            </div>
+
+
+            <div class="match-chart">
+
+                <div class="match-row">
+
+                    <div class="match-label">
+                        @L["Global.41b6071d6a90"]
+                    </div>
+
+                    <div class="match-track">
+
+                        <div class="match-fill good"
+                             style="width:@matchPercent.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)%">
+                        </div>
+
+                    </div>
+
+                    <div class="match-value">
+                        @Model.AIMatches
+                        (@matchPercent.ToString("0.0")%)
+                    </div>
+
+                </div>
+
+
+                <div class="match-row">
+
+                    <div class="match-label">
+                        @L["Global.1038abbea635"]
+                    </div>
+
+                    <div class="match-track">
+
+                        <div class="match-fill bad"
+                             style="width:@mismatchPercent.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)%">
+                        </div>
+
+                    </div>
+
+                    <div class="match-value">
+                        @Model.AIMismatches
+                        (@mismatchPercent.ToString("0.0")%)
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFUSION MATRIX -->
+
+        <div class="dashboard-card">
+
+            <h3>
+                Confusion matrix
+            </h3>
+
+            <div class="card-subtitle">
+                @L["Global.1f8178d33c7f"]
+            </div>
+
+
+            <div class="confusion-layout">
+
+                <div></div>
+
+                <div class="confusion-cell confusion-head">
+                    @L["Global.e5ff365e7f6f"]
+                </div>
+
+                <div class="confusion-cell confusion-head">
+                    @L["Global.92e795f0738c"]
+                </div>
+
+
+                <div class="confusion-cell confusion-head">
+                    @L["Global.e0d5cc6058aa"]
+                </div>
+
+                <div class="confusion-cell good">
+
+                    <div class="confusion-name">
+                        True Positive
+                    </div>
+
+                    <div class="confusion-number">
+                        @Model.TruePositive
+                    </div>
+
+                </div>
+
+                <div class="confusion-cell bad">
+
+                    <div class="confusion-name">
+                        False Positive
+                    </div>
+
+                    <div class="confusion-number">
+                        @Model.FalsePositive
+                    </div>
+
+                </div>
+
+
+                <div class="confusion-cell confusion-head">
+                    @L["Global.f5e85dd22faf"]
+                </div>
+
+                <div class="confusion-cell bad">
+
+                    <div class="confusion-name">
+                        False Negative
+                    </div>
+
+                    <div class="confusion-number">
+                        @Model.FalseNegative
+                    </div>
+
+                </div>
+
+                <div class="confusion-cell good">
+
+                    <div class="confusion-name">
+                        True Negative
+                    </div>
+
+                    <div class="confusion-number">
+                        @Model.TrueNegative
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ZONES -->
+
+    <div class="dashboard-card mb-3">
+
+        <h3>
+            Anatominių zonų sutapimas
+        </h3>
+
+        <div class="card-subtitle">
+            DI preliminari zona palyginta su gydytojo struktūrizuotu vertinimu.
+        </div>
+
+
+        <div class="zone-list">
+
+            @foreach (var zone in Model.ZoneStatistics)
+            {
+                var zoneLabel = zone.Zone switch
+                {
+                    "Proximal" => "Proksimalinė",
+                    "Shaft" => "Diafizė",
+                    "Distal" => "Distalinė",
+                    "Undetermined" => "Nenustatyta",
+                    _ => zone.Zone
+                };
+
+                <div class="zone-row">
+
+                    <div class="zone-label">
+                        @zoneLabel
+                    </div>
+
+                    <div class="zone-track">
+
+                        <div class="zone-fill"
+                             style="width:@zone.Accuracy.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)%">
+                        </div>
+
+                    </div>
+
+                    <div class="zone-value">
+                        @(zone.Total > 0 ? zone.Accuracy.ToString("0.0") + "%" : "Neskaičiuojama")
+                    </div>
+
+
+                    <div class="zone-meta">
+                        @zone.Matches sutapo ·
+                        @zone.Mismatches nesutapo ·
+                        n = @zone.Total
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- AUDIT HISTORY -->
+
+    <div class="dashboard-card ah-card" id="audit-history">
+
+    @{
+        var ahPage = (int)(ViewData["AuditPage"] ?? 1);
+        var ahSize = (int)(ViewData["AuditPageSize"] ?? 10);
+        var ahTotal = (int)(ViewData["AuditTotal"] ?? 0);
+        var ahPages = (int)(ViewData["AuditTotalPages"] ?? 1);
+        var ahSearch = ViewData["AuditSearch"]?.ToString() ?? "";
+        var ahSource = ViewData["AuditSource"]?.ToString() ?? "";
+
+        string AuditPageUrl(int page)
+        {
+            var values = new Microsoft.AspNetCore.Routing.RouteValueDictionary();
+
+            foreach (var pair in ViewContext.HttpContext.Request.Query)
+            {
+                values[pair.Key] = pair.Value.ToString();
+            }
+
+            values["auditPage"] = page;
+            values["auditPageSize"] = ahSize;
+
+            return (Url.Action("Index", "Audit", values) ?? "/Audit")
+                + "#audit-history";
+        }
+    }
+
+    <div class="ah-heading">
+        <div>
+            <span class="ah-eyebrow">SISTEMOS STEBĖSENA</span>
+            <h3>@L["Global.79ee17cab33f"]</h3>
+            <p>@L["Global.12a90c5e73f1"]</p>
+        </div>
+
+        <div class="ah-counter">
+            <strong>@ahTotal</strong>
+            <span>@L["Global.c4c5ac257813"]</span>
+        </div>
+    </div>
+
+    <details class="ah-panel" open>
+        <summary>@L["Global.4f79344ddbe0"]</summary>
+
+        <form method="get" action="/Audit#audit-history" class="ah-toolbar">
+
+            @foreach (var pair in ViewContext.HttpContext.Request.Query)
+            {
+                if (!new[] { "auditPage", "auditPageSize", "auditSearch", "auditSource" }
+                    .Contains(pair.Key, StringComparer.OrdinalIgnoreCase))
+                {
+                    foreach (var value in pair.Value)
+                    {
+                        <input type="hidden" name="@pair.Key" value="@value" />
+                    }
+                }
+            }
+
+            <input type="hidden" name="auditPage" value="1" />
+
+            <input type="search"
+                   name="auditSearch"
+                   value="@ahSearch"
+                   placeholder="@(L["Global.3f95592e00a1"])"
+                   aria-label="Audito įvykių paieška" />
+
+            <select name="auditSource" aria-label="Įvykio šaltinis">
+                <option value="" selected="@(ahSource == "")">Visi šaltiniai</option>
+                <option value="AI" selected="@(ahSource == "AI")">Dirbtinis intelektas</option>
+                <option value="Doctor" selected="@(ahSource == "Doctor")">Gydytojas</option>
+                <option value="System" selected="@(ahSource == "System")">Sistema</option>
+            </select>
+
+            <select name="auditPageSize" aria-label="Įrašų skaičius">
+                @foreach (var size in new[] { 10, 25, 50 })
+                {
+                    <option value="@size" selected="@(ahSize == size)">
+                        @size įrašų
+                    </option>
+                }
+            </select>
+
+            <button type="submit" class="ah-primary">@L["Patients.Apply"]</button>
+
+        </form>
+
+        @if (!Model.AuditEvents.Any())
+        {
+            <div class="ah-empty">
+                <strong>@L["Global.143601243e27"]</strong>
+                <span>Pakeiskite paieškos arba filtravimo kriterijus.</span>
+            </div>
+        }
+        else
+        {
+            <div class="ah-table-wrap">
+                <table class="ah-table">
+                    <thead>
+                        <tr>
+                            <th>@L["Global.0ae60112cb09"]</th>
+                            <th>@L["Patients.Case"]</th>
+                            <th>@L["Global.87a1c19c2204"]</th>
+                            <th>@L["Global.fc1e288940a5"]</th>
+                            <th>@L["Global.a139ffb95a10"]</th>
+                            <th>@L["Global.5f1cdc056066"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AuditEvents)
+                        {
+                            var sourceName = item.Source switch
+                            {
+                                "AI" => "DI",
+                                "Doctor" => "Gydytojas",
+                                "System" => "Sistema",
+                                _ => item.Source
+                            };
+
+                            var sourceClass = item.Source switch
+                            {
+                                "AI" => "ah-ai",
+                                "Doctor" => "ah-doctor",
+                                _ => "ah-system"
+                            };
+
+                            <tr>
+                                <td class="ah-date">
+                                    <strong>@item.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</strong>
+                                    <small>@item.CreatedAt.ToLocalTime().ToString("HH:mm:ss")</small>
+                                </td>
+
+                                <td>
+                                    <a class="ah-case"
+                                       asp-controller="Cases"
+                                       asp-action="Details"
+                                       asp-route-id="@item.MedicalCaseId">
+                                        @item.PatientCode
+                                    </a>
+                                    <small>Atvejis #@item.MedicalCaseId</small>
+                                </td>
+
+                                <td>
+                                    <span class="ah-badge @sourceClass">@sourceName</span>
+                                </td>
+
+                                <td>
+                                    <strong class="ah-event">@item.Summary</strong>
+                                    <small>@item.EventType</small>
+                                </td>
+
+                                <td>@(item.ActorName ?? "—")</td>
+
+                                <td>
+                                    <details class="ah-details">
+                                        <summary>@L["Global.083e3cce4b2f"]</summary>
+
+                                        <div class="ah-detail-body">
+
+                                            @if (!string.IsNullOrWhiteSpace(item.Details))
+                                            {
+                                                <p>@item.Details</p>
+                                            }
+
+                                            @if (item.FractureDetected.HasValue)
+                                            {
+                                                <div>
+                                                    Lūžio požymiai:
+                                                    <strong>@(item.FractureDetected.Value ? "Aptikti" : "Neaptikti")</strong>
+                                                </div>
+                                            }
+
+                                            @if (!string.IsNullOrWhiteSpace(item.DetectedZone))
+                                            {
+                                                <div>Anatominė zona: <strong>@item.DetectedZone</strong></div>
+                                            }
+
+                                            @if (item.Confidence.HasValue)
+                                            {
+                                                <div>Įraše saugomas įvertis: <strong>@item.Confidence.Value.ToString("P1")</strong></div>
+                                            }
+
+                                        </div>
+                                    </details>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <div class="ah-footer">
+            <span>
+                Rodoma @(ahTotal == 0 ? 0 : (ahPage - 1) * ahSize + 1)–@Math.Min(ahPage * ahSize, ahTotal)
+                iš @ahTotal įvykių
+            </span>
+
+            <nav class="ah-pagination" aria-label="Audito istorijos puslapiai">
+
+                @if (ahPage > 1)
+                {
+                    <a href="@AuditPageUrl(1)">«</a>
+                    <a href="@AuditPageUrl(ahPage - 1)">‹</a>
+                }
+
+                @for (var page = Math.Max(1, ahPage - 2);
+                      page <= Math.Min(ahPages, ahPage + 2);
+                      page++)
+                {
+                    <a href="@AuditPageUrl(page)"
+                       class="@(page == ahPage ? "ah-active" : "")"
+                       aria-current="@(page == ahPage ? "page" : null)">
+                        @(page)
+                    </a>
+                }
+
+                @if (ahPage < ahPages)
+                {
+                    <a href="@AuditPageUrl(ahPage + 1)">›</a>
+                    <a href="@AuditPageUrl(ahPages)">»</a>
+                }
+
+            </nav>
+
+            <span>Puslapis @ahPage iš @ahPages</span>
+        </div>
+
+    </details>
+</div>
+
+</div>
+
+<link rel="stylesheet" href="~/css/audit-history.css" asp-append-version="true" />
+

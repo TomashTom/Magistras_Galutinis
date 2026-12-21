@@ -1,0 +1,316 @@
+/* =========================================
+   RADIOLOGY CONSULT AI - FINAL NAVIGATION
+   ========================================= */
+
+body header nav.main-navbar {
+    background: #17354b !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-bottom: 3px solid #0d9488 !important;
+    padding: 10px 20px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .12) !important;
+}
+
+body header nav.main-navbar > .app-shell,
+body:has(#rcWorkstation) header nav.main-navbar > .app-shell,
+body header nav.main-navbar > .container-fluid {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+header .main-navbar .navbar-collapse,
+header .main-navbar .main-nav {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+header .main-navbar .app-brand,
+header .main-navbar .brand-name,
+header .main-navbar .brand-text {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+header .main-navbar .brand-accent {
+    color: #5eead4 !important;
+}
+
+header .main-navbar .brand-subtitle {
+    color: #cbdce8 !important;
+    opacity: 1 !important;
+    font-size: 10px !important;
+    letter-spacing: .65px !important;
+}
+
+header .main-navbar .brand-icon {
+    background: #254c64 !important;
+    border: 1px solid #477187 !important;
+    color: #ffffff !important;
+    border-radius: 11px !important;
+}
+
+/* NAVIGATION BUTTONS */
+
+header .main-navbar .main-nav {
+    gap: 8px !important;
+}
+
+header .main-navbar .nav-link,
+header .main-navbar .main-nav-link,
+header .main-navbar .dropdown-toggle {
+    color: #e8f1f7 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    padding: 11px 16px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    opacity: 1 !important;
+    transition: background .15s, border-color .15s;
+}
+
+header .main-navbar .nav-link:hover,
+header .main-navbar .dropdown-toggle:hover {
+    background: #254b62 !important;
+    color: #ffffff !important;
+}
+
+header .main-navbar .nav-link.active,
+header .main-navbar .dropdown-toggle.active,
+header .main-navbar .dropdown-toggle.show {
+    background: #087f80 !important;
+    border-color: #2ab7b0 !important;
+    color: #ffffff !important;
+}
+
+header .main-navbar .main-nav-icon,
+header .main-navbar .nav-link svg {
+    color: #b7d9e7 !important;
+}
+
+/* DROPDOWN MENU */
+
+header .main-navbar .dropdown-menu {
+    background: #ffffff !important;
+    color: #172f40 !important;
+    border: 1px solid #d5e0e7 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    min-width: 260px !important;
+    width: 290px !important;
+    max-width: calc(100vw - 32px) !important;
+    box-shadow: 0 14px 40px rgba(15, 35, 50, .20) !important;
+    margin-top: 9px !important;
+    z-index: 1090 !important;
+}
+
+header .main-navbar .dropdown-menu a,
+header .main-navbar .dropdown-menu button,
+header .main-navbar .dropdown-item {
+    color: #19384b !important;
+    background: transparent !important;
+    border-radius: 7px !important;
+    padding: 10px 12px !important;
+    margin: 2px 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+}
+
+header .main-navbar .dropdown-menu a:hover,
+header .main-navbar .dropdown-item:hover {
+    background: #e5f5f2 !important;
+    color: #087f80 !important;
+}
+
+header .main-navbar .dropdown-menu strong {
+    color: #19384b !important;
+    font-size: 13px !important;
+}
+
+header .main-navbar .dropdown-menu small,
+header .main-navbar .dropdown-menu p {
+    color: #526b7c !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 3px !important;
+}
+
+header .main-navbar .dropdown-header {
+    color: #087f80 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: 1px !important;
+    padding: 9px 12px !important;
+}
+
+header .main-navbar .dropdown-divider {
+    border-color: #e2e8ee !important;
+    margin: 5px 8px !important;
+}
+
+header .main-navbar .dropdown-menu a > span:first-child {
+    flex-shrink: 0;
+}
+
+header .main-navbar .dropdown-menu a:focus-visible,
+header .main-navbar .nav-link:focus-visible {
+    outline: 2px solid #14b8a6 !important;
+    outline-offset: 2px !important;
+}
+
+
+
+/* RC_DROPDOWN_V2_START */
+
+/* ========================================
+   PREMIUM MEDICAL NAVIGATION MENUS
+   ======================================== */
+
+body header nav.main-navbar .dropdown-menu {
+    width: 340px !important;
+    min-width: 290px !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 10px !important;
+    background: #f3f6f8 !important;
+    border: 1px solid #cddbe2 !important;
+    border-top: 4px solid #0d9488 !important;
+    border-radius: 14px !important;
+    box-shadow:
+        0 20px 45px rgba(15, 35, 50, .18),
+        0 4px 10px rgba(15, 35, 50, .08) !important;
+}
+
+/* MENU TITLES */
+
+body header nav.main-navbar .dropdown-header,
+body header nav.main-navbar .dropdown-menu [class*="heading"],
+body header nav.main-navbar .dropdown-menu [class*="eyebrow"],
+body header nav.main-navbar .dropdown-menu [class*="kicker"],
+body header nav.main-navbar .dropdown-menu [class*="menu-title"] {
+    color: #0f766e !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.2px !important;
+    padding: 10px 12px 12px !important;
+    text-transform: uppercase;
+}
+
+/* MENU ITEMS */
+
+body header nav.main-navbar .dropdown-menu a,
+body header nav.main-navbar .dropdown-menu .dropdown-item {
+    background: #ffffff !important;
+    color: #183547 !important;
+    border: 1px solid #dfe7ec !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+    margin: 5px 0 !important;
+    text-decoration: none !important;
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .18s ease !important;
+}
+
+/* HOVER EFFECT */
+
+body header nav.main-navbar .dropdown-menu a:hover,
+body header nav.main-navbar .dropdown-menu .dropdown-item:hover {
+    background: #e4f5f1 !important;
+    border-color: #69bdb1 !important;
+    box-shadow: 0 3px 9px rgba(13, 148, 136, .10) !important;
+    transform: translateX(2px);
+}
+
+/* ACTIVE MENU ITEM */
+
+body header nav.main-navbar .dropdown-menu a.active,
+body header nav.main-navbar .dropdown-menu .dropdown-item.active {
+    background: #d9f3ed !important;
+    border-color: #0d9488 !important;
+    color: #065f56 !important;
+}
+
+/* ITEM ICONS */
+
+body header nav.main-navbar .dropdown-menu a [class*="icon"],
+body header nav.main-navbar .dropdown-menu a > span:first-child:not(:only-child) {
+    background: #d9efed !important;
+    color: #087c78 !important;
+    border: 1px solid #b6ded8 !important;
+    border-radius: 10px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    flex-shrink: 0 !important;
+}
+
+body header nav.main-navbar .dropdown-menu a:hover [class*="icon"],
+body header nav.main-navbar .dropdown-menu a:hover > span:first-child:not(:only-child) {
+    background: #087f80 !important;
+    color: #ffffff !important;
+    border-color: #087f80 !important;
+}
+
+/* TEXT */
+
+body header nav.main-navbar .dropdown-menu strong,
+body header nav.main-navbar .dropdown-menu b,
+body header nav.main-navbar .dropdown-menu a [class*="title"] {
+    color: #183547 !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+}
+
+body header nav.main-navbar .dropdown-menu small,
+body header nav.main-navbar .dropdown-menu a p,
+body header nav.main-navbar .dropdown-menu a [class*="desc"],
+body header nav.main-navbar .dropdown-menu a [class*="subtitle"] {
+    color: #536779 !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+    font-weight: 400 !important;
+    margin-top: 3px !important;
+    margin-bottom: 0 !important;
+}
+
+/* MENU FOOTER */
+
+body header nav.main-navbar .dropdown-menu > p,
+body header nav.main-navbar .dropdown-menu [class*="footer"],
+body header nav.main-navbar .dropdown-menu [class*="note"] {
+    background: #e6edf2 !important;
+    color: #40586a !important;
+    border: 1px solid #d3e0e7 !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    margin: 8px 0 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+}
+
+body header nav.main-navbar .dropdown-divider {
+    border-color: #cbd9e1 !important;
+    margin: 9px 5px !important;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+body header nav.main-navbar .dropdown-menu a:focus-visible {
+    outline: 2px solid #0d9488 !important;
+    outline-offset: 2px !important;
+}
+
+/* RC_DROPDOWN_V2_END */
+

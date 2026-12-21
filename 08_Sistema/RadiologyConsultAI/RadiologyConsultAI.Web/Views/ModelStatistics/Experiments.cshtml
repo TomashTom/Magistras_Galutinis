@@ -1,0 +1,143 @@
+@{
+    ViewData["Title"] = L["Global.75c96d668654"].Value;
+}
+
+<link rel="stylesheet"
+      href="~/css/research-dashboard.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/research-datasets.css"
+      asp-append-version="true" />
+<link rel="stylesheet" href="~/css/research-info.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/research-methods.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/research-overview.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/research-architectures.css" asp-append-version="true" />
+<div id="researchDashboard"
+     class="rd"
+     data-base="@Url.Content("~/research/v6/")">
+
+    <header class="rd-hero">
+
+        <div class="rd-hero-top">
+            <span class="rd-eyebrow">RADIOLOGYCONSULTAI / RESEARCH LAB</span>
+            <span class="rd-version">FULL FUSION V6.0</span>
+        </div>
+
+        <h1>@L["Global.75c96d668654"]</h1>
+
+        <p>
+            @L["Global.5f208fe53316"]
+        </p>
+
+        <div class="rd-hero-stats">
+            <div>
+                <strong id="rdHeroPrimary">16</strong>
+                <span>Neuroninių tinklų</span>
+            </div>
+            <div>
+                <strong id="rdHeroN">—</strong>
+                <span>@L["Research.Scientific.4b6680656b5b3a17"]</span>
+            </div>
+            <div>
+                <strong id="rdHeroAccuracy">—</strong>
+                <span>@L["Research.Scientific.aa253e5c0224473b"]</span>
+            </div>
+            <div>
+                <strong id="rdHeroAuc">—</strong>
+                <span>ROC-AUC</span>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="rd-workspace">
+
+        <aside class="rd-sidebar">
+
+            <div class="rd-nav-title">TYRIMO STRUKTŪRA</div>
+
+            <nav id="rdNavigation" aria-label="Tyrimo skyriai">
+                <button data-section="overview" class="active">01 <span>@L["Global.f77c75ca14b0"]</span></button>
+                <button data-section="datasets">02 <span>@L["Global.8dd2eaac48f6"]</span></button>
+                <button data-section="methods">03 <span>@L["Global.70772c98c182"]</span></button>
+                <button data-section="classifiers">04 <span>@L["Global.aabb6c44a65c"]</span></button>
+                <button data-section="detectors">05 <span>@L["VisibleUI.05b45bfe4bc8b3fb"]</span></button>
+                <button data-section="anatomy">06 <span>@L["Global.669170d50df0"]</span></button>
+                <button data-section="gradcam">07 <span>Grad-CAM</span></button>
+                <button data-section="fusion">08 <span>Full Fusion V6</span></button>
+                <button data-section="testing">09 <span>Galutinis testavimas</span></button>
+                <button data-section="comparison">10 <span>@L["Global.8abd12f45a34"]</span></button>
+                <button data-section="errors">11 <span>@L["Global.b9e03a46dcb9"]</span></button>
+                <button data-section="limitations">12 <span>@L["Global.67a5f0e09327"]</span></button>
+            </nav>
+
+            <div class="rd-sidebar-footer">
+                <span class="rd-status-dot"></span>
+                Fiksuota V6.0 konfigūracija
+                <small>Klasifikavimo slenkstis: 0,56</small>
+            </div>
+
+        </aside>
+
+        <main class="rd-main">
+
+            <div class="rd-toolbar">
+                <div>
+                    <div class="rd-kicker">EKSPERIMENTINIS VERTINIMAS</div>
+                    <h2 id="rdSectionTitle">@L["Global.7b255d57645e"]</h2>
+                </div>
+
+                <div class="rd-select-group">
+                    <label for="rdDataset">Diagnostikos TEST rinkinys</label>
+                    <select id="rdDataset">
+                        <option>TEST212</option>
+                        <option>TEST289</option>
+                        <option>TEST501</option>
+                        <option>TEST515</option>
+                        <option>TEST514</option>
+                        <option>TEST1016</option>
+                        <option>TEST1015</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="rdDatasetNote" class="rd-notice"></div>
+
+            <div id="rdContent" aria-live="polite">
+                @L["Global.c69826816b9e"]
+            </div>
+
+        </main>
+
+    </div>
+
+    <footer class="rd-footer">
+        <span>RadiologyConsultAI · Magistrinis tyrimas</span>
+        <span id="rdAssetStatus"></span>
+    </footer>
+
+    <dialog id="rdImageDialog" class="rd-dialog">
+        <div class="rd-dialog-header">
+            <span id="rdImageTitle"></span>
+            <button id="rdCloseImage" type="button">Uždaryti ×</button>
+        </div>
+        <img id="rdLargeImage" alt="Padidintas mokslinis grafikas" />
+    </dialog>
+
+</div>
+
+<script src="~/js/research-datasets.js"
+        asp-append-version="true"></script>
+<script src="~/js/research-architectures.js" asp-append-version="true"></script>
+<script src="~/js/research-methods.js" asp-append-version="true"></script>
+<script src="~/js/research-info.js" asp-append-version="true"></script>
+<script src="~/js/research-dashboard.js"
+        asp-append-version="true"
+        defer></script>
+
+
+
+
+
+

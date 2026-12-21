@@ -1,0 +1,43 @@
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+
+    var returnUrl =
+        Context.Request.PathBase.ToString() +
+        Context.Request.Path.ToString() +
+        Context.Request.QueryString.ToString();
+}
+
+<form asp-controller="Language"
+      asp-action="SetLanguage"
+      method="post"
+      class="rc-language-selector"
+      aria-label="@L["Language.Label"]">
+
+    <input type="hidden"
+           name="returnUrl"
+           value="@returnUrl" />
+
+    <button type="submit"
+            name="culture"
+            value="lt-LT"
+            class="rc-language-button @(currentCulture == "lt-LT" ? "active" : "")"
+            aria-pressed="@(currentCulture == "lt-LT" ? "true" : "false")"
+            title="@(L["Language.Lithuanian"])"
+            lang="lt">
+        LT
+    </button>
+
+    <span class="rc-language-divider"
+          aria-hidden="true"></span>
+
+    <button type="submit"
+            name="culture"
+            value="en-US"
+            class="rc-language-button @(currentCulture == "en-US" ? "active" : "")"
+            aria-pressed="@(currentCulture == "en-US" ? "true" : "false")"
+            title="English"
+            lang="en">
+        EN
+    </button>
+
+</form>

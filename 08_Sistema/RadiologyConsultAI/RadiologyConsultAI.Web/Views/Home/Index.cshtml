@@ -1,0 +1,1507 @@
+@{
+    ViewData["Title"] = "RadiologyConsultAI";
+}
+
+<style>
+    .rc-landing {
+        --ink: #173448;
+        --muted: #526879;
+        --teal: #087f80;
+        --border: #d3e1e7;
+        width: 100%;
+        padding: 20px 12px 30px;
+        color: var(--ink);
+    }
+
+    .rc-landing * {
+        box-sizing: border-box;
+    }
+
+    .rl-hero {
+        padding: 42px;
+        border: 1px solid #c5dcd9;
+        border-radius: 20px;
+        background: linear-gradient(115deg,
+            #ffffff 0%, #e0f2ee 100%);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .rl-eyebrow {
+        color: #08736e;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .rl-hero h1 {
+        color: #173448 !important;
+        font-size: clamp(30px, 3vw, 48px);
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 0 0 16px;
+        letter-spacing: -1px;
+    }
+
+    .rl-hero p {
+        color: #405b6a !important;
+        max-width: 720px;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .rl-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .rl-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        min-height: 46px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none !important;
+    }
+
+    .rl-primary {
+        background: #087f80 !important;
+        border: 1px solid #087f80;
+        color: white !important;
+    }
+
+    .rl-primary:hover {
+        background: #056668 !important;
+    }
+
+    .rl-secondary {
+        background: white !important;
+        border: 1px solid #aac8ca;
+        color: #17515b !important;
+    }
+
+    .rl-emblem {
+        width: 190px;
+        height: 190px;
+        flex: 0 0 190px;
+        border-radius: 36px;
+        background: #173e50;
+        color: #83e0d1;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 30px #173e5020;
+    }
+
+    .rl-emblem svg {
+        width: 112px;
+        height: 112px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .rl-workflow {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 30px;
+        margin-top: 20px;
+    }
+
+    .rl-heading {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .rl-heading h2 {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ink) !important;
+        margin-bottom: 8px;
+    }
+
+    .rl-heading p {
+        color: var(--muted) !important;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .rl-flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .rl-node {
+        border: 1px solid #b9d8d6;
+        border-radius: 12px;
+        padding: 16px 22px;
+        text-align: center;
+        background: #e8f5f2;
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .rl-node strong,
+    .rl-analysis strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 750;
+        color: #173448 !important;
+        margin-bottom: 5px;
+    }
+
+    .rl-node small,
+    .rl-analysis small {
+        display: block;
+        color: #526879 !important;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .rl-arrow {
+        color: #087f80;
+        font-size: 27px;
+        line-height: 34px;
+        font-weight: 600;
+    }
+
+    .rl-ai-group {
+        width: 100%;
+        max-width: 1160px;
+        background: #edf3f7;
+        border: 1px solid #c7d9e3;
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    .rl-group-title {
+        text-align: center;
+        color: #173448 !important;
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .rl-analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .rl-analysis {
+        background: white;
+        border: 1px solid #d0dee6;
+        border-top: 4px solid var(--step-color);
+        border-radius: 11px;
+        padding: 18px 12px;
+        text-align: center;
+    }
+
+    .rl-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 13px;
+        border-radius: 12px;
+        background: var(--step-bg);
+        color: var(--step-color);
+        display: grid;
+        place-items: center;
+    }
+
+    .rl-icon svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .rl-fusion {
+        background: #087f80 !important;
+        border-color: #087f80;
+        max-width: 520px;
+    }
+
+    .rl-fusion strong {
+        color: white !important;
+    }
+
+    .rl-fusion small {
+        color: #e0f5f3 !important;
+    }
+
+    .rl-doctor {
+        background: #173e50 !important;
+        border-color: #173e50;
+    }
+
+    .rl-doctor strong {
+        color: white !important;
+    }
+
+    .rl-doctor small {
+        color: #d5e7ee !important;
+    }
+
+    .rl-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #526879;
+        font-size: 12px;
+        padding: 18px 4px;
+    }
+
+    .rl-footer a {
+        color: #08736e !important;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    @@media (max-width: 1000px) {
+        .rl-analysis-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .rl-emblem {
+            display: none;
+        }
+
+        .rl-hero {
+            padding: 28px;
+        }
+    }
+
+    @@media (max-width: 550px) {
+        .rl-analysis-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .rl-workflow {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="rc-landing">
+
+    <section class="rl-hero rc-premium-hero">
+
+    <div class="rp-content">
+
+        <div class="rp-badge">
+            <span class="rp-status"></span>
+            @L["Home.Eyebrow"]
+        </div>
+
+        <h1>
+            @L["Home.Title1"]
+            <span>@L["Home.Title2"]</span>
+            @L["Home.Title3"]
+        </h1>
+
+        <p>
+            @L["Home.Description"]
+        </p>
+
+        <div class="rl-actions">
+
+            <a asp-controller="Cases"
+               asp-action="Create"
+               class="rp-button rp-primary">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                @L["Home.NewStudy"]
+            </a>
+
+            <a asp-controller="Cases"
+               asp-action="Index"
+               class="rp-button rp-secondary">
+                @L["Home.ViewStudies"]
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+        <div class="rp-tags">
+            <span>@L["Home.Ensembles"]</span>
+            <span>@L["Home.ExplainableAI"]</span>
+            <span>@L["Home.DecisionSupport"]</span>
+        </div>
+
+    </div>
+
+    <div class="rp-visual">
+
+        <div class="rp-visual-header">
+            <span class="rp-status"></span>
+            @L["Home.HumerusAnalysis"]
+            <span class="rp-visual-version">@L["Home.AI"]</span>
+        </div>
+
+        <svg class="rp-bone"
+             viewBox="0 0 360 330"
+             role="img"
+             aria-label="@L["Home.IllustrationLabel"]">
+
+            <defs>
+                <pattern id="rpGrid"
+                         width="24" height="24"
+                         patternUnits="userSpaceOnUse">
+                    <path d="M24 0H0V24"
+                          fill="none"
+                          stroke="#78b8b7"
+                          stroke-opacity=".09"/>
+                </pattern>
+
+                <linearGradient id="rpBoneGradient"
+                                x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#809caa"/>
+                    <stop offset=".5" stop-color="#e1edf0"/>
+                    <stop offset="1" stop-color="#809caa"/>
+                </linearGradient>
+
+                <radialGradient id="rpHeat">
+                    <stop offset="0"
+                          stop-color="#ff6347"
+                          stop-opacity=".85"/>
+                    <stop offset=".5"
+                          stop-color="#ffb547"
+                          stop-opacity=".5"/>
+                    <stop offset="1"
+                          stop-color="#ffb547"
+                          stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <rect width="360" height="330"
+                  rx="12" fill="url(#rpGrid)"/>
+
+            <g transform="rotate(-17 180 165)">
+
+                <!-- Stilizuotas kaulo konturas -->
+                <path d="
+                    M157 22
+                    C133 16 117 37 121 58
+                    C124 76 139 81 145 99
+                    L151 232
+                    C151 249 134 260 135 279
+                    C136 302 158 311 175 296
+                    C192 313 217 303 219 281
+                    C220 263 202 250 202 232
+                    L204 99
+                    C208 81 223 67 220 49
+                    C217 25 192 14 176 28
+                    C170 24 164 22 157 22 Z"
+                    fill="url(#rpBoneGradient)"
+                    fill-opacity=".72"
+                    stroke="#d3e7ed"
+                    stroke-width="1.5"/>
+
+                <!-- Proksimalinė dalis -->
+                <path d="
+                    M157 22
+                    C133 16 117 37 121 58
+                    C124 76 139 81 145 99
+                    L204 99
+                    C208 81 223 67 220 49
+                    C217 25 192 14 176 28
+                    C170 24 164 22 157 22 Z"
+                    fill="#38bdf8"
+                    fill-opacity=".45"
+                    stroke="#67d1ff"/>
+
+                <!-- Diafizė -->
+                <path d="M145 99 L204 99
+                         L202 232 L151 232 Z"
+                    fill="#facc15"
+                    fill-opacity=".30"
+                    stroke="#f4d45d"/>
+
+                <!-- Distalinė dalis -->
+                <path d="
+                    M151 232 L202 232
+                    C202 250 220 263 219 281
+                    C217 303 192 313 175 296
+                    C158 311 136 302 135 279
+                    C134 260 151 249 151 232 Z"
+                    fill="#34d399"
+                    fill-opacity=".40"
+                    stroke="#6ee7b7"/>
+
+                <!-- Galimos lūžio vietos iliustracija -->
+                <ellipse cx="176" cy="170"
+                         rx="52" ry="43"
+                         fill="url(#rpHeat)"/>
+
+                <path d="M150 154 L177 164
+                         L163 175 L202 186"
+                      fill="none"
+                      stroke="#fef3c7"
+                      stroke-width="2.5"/>
+
+                <rect x="138" y="139"
+                      width="77" height="65" rx="5"
+                      fill="none"
+                      stroke="#ff756c"
+                      stroke-width="2"
+                      stroke-dasharray="6 4"/>
+
+            </g>
+
+            <g font-size="10"
+               font-family="Arial, sans-serif">
+
+                <path d="M154 45H65V29"
+                      fill="none"
+                      stroke="#67d1ff"/>
+
+                <text x="12" y="20"
+                      fill="#9bddff">
+                    @L["Home.Proximal"]
+                </text>
+
+                <path d="M202 158H302V142"
+                      fill="none"
+                      stroke="#f4d45d"/>
+
+                <text x="269" y="133"
+                      fill="#ffe38b">
+                    @L["Home.Shaft"]
+                </text>
+
+                <path d="M217 281H298V302"
+                      fill="none"
+                      stroke="#6ee7b7"/>
+
+                <text x="245" y="317"
+                      fill="#9af0ce">
+                    @L["Home.Distal"]
+                </text>
+
+                <path d="M148 180H50V200"
+                      fill="none"
+                      stroke="#ff9187"/>
+
+                <text x="10" y="213"
+                      fill="#ffb0a8">
+                    @L["Home.PossibleFracture"]
+                </text>
+
+            </g>
+
+        </svg>
+
+        <div class="rp-visual-footer">
+            <span>@L["Home.AnalysisPrinciple"]</span>
+            <span>@L["Home.Illustration"]</span>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="rp-features">
+
+    <article class="rp-feature">
+        <div class="rp-feature-icon rp-blue">
+            <svg viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6"/>
+                <path d="m15 15 6 6M7 10h6M10 7v6"/>
+            </svg>
+        </div>
+        <div>
+            <h3>@L["Home.Detection"]</h3>
+            <p>@L["Home.DetectionDesc"]</p>
+        </div>
+    </article>
+
+    <article class="rp-feature">
+        <div class="rp-feature-icon rp-teal">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 9V3h6M15 3h6v6
+                         M21 15v6h-6M9 21H3v-6"/>
+                <circle cx="12" cy="12" r="4"/>
+            </svg>
+        </div>
+        <div>
+            <h3>@L["Home.Localization"]</h3>
+            <p>@L["Home.LocalizationDesc"]</p>
+        </div>
+    </article>
+
+    <article class="rp-feature">
+        <div class="rp-feature-icon rp-purple">
+            <svg viewBox="0 0 24 24">
+                <path d="M2 12s4-7 10-7
+                         10 7 10 7-4 7-10 7
+                         -10-7-10-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </div>
+        <div>
+            <h3>@L["Home.ExplainableAI"]</h3>
+            <p>@L["Home.ExplanationDesc"]</p>
+        </div>
+    </article>
+
+</div>
+
+    <section class="rl-workflow rc-compact-workflow">
+
+    <div class="cw-heading">
+        <div>
+            <span class="cw-eyebrow">@L["Home.WorkflowEyebrow"]</span>
+            <h2>@L["Home.HowItWorks"]</h2>
+        </div>
+
+        <p>@L["Home.FourStages"]</p>
+    </div>
+
+    <div class="cw-flow">
+
+        <!-- 1. Rentgenogramos įkėlimas -->
+
+        <article class="cw-stage cw-input">
+
+            <span class="cw-number">01</span>
+
+            <div class="cw-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <path d="M12 16V7M8 11l4-4 4 4"/>
+                </svg>
+            </div>
+
+            <h3>@L["Home.Upload"]</h3>
+
+            <p>@L["Home.UploadDesc"]</p>
+
+        </article>
+
+        <div class="cw-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 12h17M14 6l6 6-6 6"/>
+            </svg>
+        </div>
+
+        <!-- 2. DI analizė -->
+
+        <article class="cw-stage cw-analysis">
+
+            <div class="cw-analysis-heading">
+                <span class="cw-number">02</span>
+                <h3>@L["Home.AIAnalysis"]</h3>
+            </div>
+
+            <div class="cw-components">
+
+                <div class="cw-component cw-blue">
+
+                    <div class="cw-small-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10" cy="10" r="6"/>
+                            <path d="m15 15 6 6M7 10h6M10 7v6"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <strong>@L["Home.FractureSigns"]</strong>
+                        <small>@L["Home.FractureQuestion"]</small>
+                    </div>
+
+                </div>
+
+                <div class="cw-component cw-teal">
+
+                    <div class="cw-small-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9V3h6M15 3h6v6
+                                     M21 15v6h-6M9 21H3v-6"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <strong>@L["Home.FractureLocation"]</strong>
+                        <small>@L["Home.LocationQuestion"]</small>
+                    </div>
+
+                </div>
+
+                <div class="cw-component cw-purple">
+
+                    <div class="cw-small-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="8" y="2" width="8" height="20" rx="4"/>
+                            <path d="M8 8h8M8 16h8"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <strong>@L["Home.Anatomy"]</strong>
+                        <small>@L["Home.AnatomyQuestion"]</small>
+                    </div>
+
+                </div>
+
+                <div class="cw-component cw-amber">
+
+                    <div class="cw-small-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s4-7 10-7
+                                     10 7 10 7-4 7-10 7
+                                     -10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <strong>@L["Home.ExplainableAI"]</strong>
+                        <small>@L["Home.AttentionQuestion"]</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <div class="cw-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 12h17M14 6l6 6-6 6"/>
+            </svg>
+        </div>
+
+        <!-- 3. Bendras DI vertinimas -->
+
+        <article class="cw-stage cw-fusion">
+
+            <span class="cw-number">03</span>
+
+            <div class="cw-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="8" y="8" width="8" height="8" rx="2"/>
+                    <path d="M12 2v6M12 16v6
+                             M2 12h6M16 12h6"/>
+                    <path d="m4 4 4 4m8 8 4 4
+                             M20 4l-4 4M8 16l-4 4"/>
+                </svg>
+            </div>
+
+            <h3>@L["Home.IntegratedAssessment"]</h3>
+
+            <p>@L["Home.IntegratedDesc"]</p>
+
+        </article>
+
+        <div class="cw-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 12h17M14 6l6 6-6 6"/>
+            </svg>
+        </div>
+
+        <!-- 4. Gydytojo vertinimas -->
+
+        <article class="cw-stage cw-doctor">
+
+            <span class="cw-number">04</span>
+
+            <div class="cw-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3v6a5 5 0 0 0 10 0V3
+                             M4 3h4M14 3h4
+                             M11 14v2a4 4 0 0 0 8 0v-3"/>
+                    <circle cx="19" cy="11" r="2"/>
+                </svg>
+            </div>
+
+            <h3>@L["Home.PhysicianReview"]</h3>
+
+            <p>@L["Home.PhysicianDesc"]</p>
+
+        </article>
+
+    </div>
+
+    <div class="cw-note">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3 3 7v5c0 5 9 9 9 9
+                     s9-4 9-9V7z"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+
+        @L["Home.DecisionNote"]
+    </div>
+
+</section>
+
+    <div class="rl-footer">
+        <span>
+            @L["Home.Disclaimer"]
+        </span>
+
+        <a asp-controller="Project" asp-action="Index">
+            @L["Home.MoreResearch"]
+        </a>
+    </div>
+
+</div>
+
+
+<style>
+/* PREMIUM RADIOLOGY LANDING */
+
+.rc-landing {
+    padding: 18px 12px 30px !important;
+}
+
+.rc-landing .rc-premium-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding: 48px 52px !important;
+    background:
+        radial-gradient(ellipse at 90% 15%,
+            #167d7e55, transparent 52%),
+        linear-gradient(125deg,
+            #122d40 0%,
+            #174657 55%,
+            #105e60 100%) !important;
+    border: 1px solid #23636c !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 35px #17344818;
+}
+
+.rc-premium-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(#ffffff04 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.rp-content {
+    min-width: 0;
+}
+
+.rp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    background: #40d6bc18;
+    border: 1px solid #5eead450;
+    color: #a7f3e5 !important;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.rp-status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #5eead4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #5eead470;
+}
+
+.rc-premium-hero h1 {
+    font-size: clamp(30px, 3.1vw, 52px) !important;
+    line-height: 1.14 !important;
+    letter-spacing: -1.4px;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin: 0 0 22px !important;
+    max-width: 1000px;
+}
+
+.rc-premium-hero h1 span {
+    color: #7ce5d2 !important;
+}
+
+.rc-premium-hero p {
+    color: #d3e6ec !important;
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    max-width: 730px;
+    margin-bottom: 28px !important;
+}
+
+.rp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 750;
+    font-size: 14px;
+    text-decoration: none !important;
+    transition: background .18s, transform .18s;
+}
+
+.rp-button:hover {
+    transform: translateY(-2px);
+}
+
+.rp-button svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.rp-primary {
+    background: #68e0c8 !important;
+    color: #103c3b !important;
+    border: 1px solid #68e0c8;
+}
+
+.rp-primary:hover {
+    background: #a0f0df !important;
+}
+
+.rp-secondary {
+    background: #ffffff09 !important;
+    color: #ffffff !important;
+    border: 1px solid #91b6c4;
+}
+
+.rp-secondary:hover {
+    background: #ffffff18 !important;
+}
+
+.rp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.rp-tags span {
+    padding: 7px 11px;
+    border-radius: 6px;
+    border: 1px solid #ffffff25;
+    background: #ffffff08;
+    color: #d0e9ec !important;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rp-visual {
+    padding: 16px;
+    border-radius: 17px;
+    border: 1px solid #85c9c840;
+    background: #102b38b5;
+    box-shadow: 0 12px 32px #071d3030;
+    max-width: 500px;
+    width: 100%;
+    justify-self: center;
+}
+
+.rp-visual-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #cce8eb !important;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+    padding: 2px 2px 14px;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.rp-visual-version {
+    margin-left: auto;
+    background: #1d666b;
+    color: #b7f5e9 !important;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+
+.rp-bone {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 330px;
+    margin: 8px auto;
+}
+
+.rp-visual-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #ffffff15;
+    padding: 12px 2px 2px;
+    color: #a9c7d0 !important;
+    font-size: 10px;
+}
+
+.rp-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.rp-feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #cfdee5;
+    border-radius: 13px;
+    background: #ffffff !important;
+    box-shadow: 0 4px 14px #17344806;
+    transition: border-color .2s, transform .2s;
+}
+
+.rp-feature:hover {
+    border-color: #7db8b5;
+    transform: translateY(-2px);
+}
+
+.rp-feature-icon {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+}
+
+.rp-feature-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.rp-blue {
+    background: #e0edff;
+    color: #1d65bb;
+}
+
+.rp-teal {
+    background: #d9f4ed;
+    color: #087f75;
+}
+
+.rp-purple {
+    background: #eee5ff;
+    color: #7441ba;
+}
+
+.rp-feature h3 {
+    color: #173448 !important;
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.rp-feature p {
+    color: #526879 !important;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* SISTEMOS VEIKIMO DIAGRAMA */
+
+.rc-landing .rl-workflow {
+    padding: 32px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 22px #17344808;
+}
+
+.rc-landing .rl-heading h2 {
+    font-size: 28px !important;
+    letter-spacing: -.6px;
+}
+
+.rc-landing .rl-node {
+    padding: 18px 24px;
+    border-radius: 11px;
+}
+
+.rc-landing .rl-ai-group {
+    background: #eef4f7 !important;
+    border: 1px solid #ccdce5;
+    padding: 24px;
+}
+
+.rc-landing .rl-analysis {
+    border-top: 4px solid var(--step-color);
+    box-shadow: 0 3px 10px #17344807;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.rc-landing .rl-analysis:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #17344812;
+}
+
+.rc-landing .rl-arrow {
+    color: #087f80;
+    font-size: 30px;
+    line-height: 38px;
+}
+
+.rc-landing .rl-fusion {
+    background: #087f80 !important;
+    box-shadow: 0 5px 15px #087f8020;
+}
+
+.rc-landing .rl-doctor {
+    background: #173e50 !important;
+}
+
+@@media (max-width: 1100px) {
+    .rc-landing .rc-premium-hero {
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+        gap: 24px;
+        padding: 32px !important;
+    }
+
+    .rp-feature {
+        padding: 16px;
+        gap: 12px;
+    }
+}
+
+@@media (max-width: 800px) {
+    .rc-landing .rc-premium-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .rp-features {
+        grid-template-columns: 1fr;
+    }
+
+    .rp-visual {
+        max-width: 420px;
+    }
+}
+
+@@media (max-width: 480px) {
+    .rc-landing .rc-premium-hero {
+        padding: 22px !important;
+    }
+
+    .rc-premium-hero h1 {
+        font-size: 29px !important;
+    }
+
+    .rc-landing .rl-workflow {
+        padding: 18px !important;
+    }
+
+    .rp-button {
+        width: 100%;
+    }
+}
+</style>
+
+
+<style id="rc-compact-workflow-style">
+
+/* KOMPAKTISKA SISTEMOS VEIKIMO DIAGRAMA */
+
+.rc-landing .rc-compact-workflow {
+    margin-top: 16px !important;
+    padding: 22px 26px 18px !important;
+    border-radius: 17px !important;
+    background: #ffffff !important;
+    border: 1px solid #d5e0e5 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+}
+
+.cw-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cw-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: #087f80 !important;
+    margin-bottom: 5px;
+}
+
+.cw-heading h2 {
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #163747 !important;
+    margin: 0 !important;
+    letter-spacing: -.6px;
+}
+
+.cw-heading p {
+    color: #526879 !important;
+    font-size: 13px;
+    margin: 0 0 3px !important;
+}
+
+.cw-flow {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 32px
+        minmax(0, 2.8fr) 32px
+        minmax(0, 1fr) 32px
+        minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cw-stage {
+    position: relative;
+    min-width: 0;
+    border-radius: 12px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.cw-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    opacity: .8;
+}
+
+.cw-stage > .cw-number {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+}
+
+.cw-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.cw-flow svg,
+.cw-note svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.cw-stage h3 {
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 6px !important;
+    color: inherit !important;
+}
+
+.cw-stage p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    opacity: .9;
+}
+
+.cw-input {
+    background: #e5f3f1 !important;
+    border: 1px solid #b6dcd5;
+    color: #14584f !important;
+}
+
+.cw-input .cw-icon {
+    background: #c5e8e1;
+}
+
+.cw-analysis {
+    background: #edf3f7 !important;
+    border: 1px solid #cfdee7;
+    padding: 14px;
+    align-items: stretch;
+}
+
+.cw-analysis-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #193e53 !important;
+}
+
+.cw-analysis-heading h3 {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+
+.cw-analysis-heading .cw-number {
+    padding: 5px 8px;
+    background: #d6e5ed;
+    border-radius: 5px;
+}
+
+.cw-components {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.cw-component {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 9px;
+    background: #ffffff !important;
+    border: 1px solid #d7e1e7;
+    border-left: 3px solid currentColor;
+    text-align: left;
+    min-width: 0;
+    transition: box-shadow .18s, transform .18s;
+}
+
+.cw-component:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #16374712;
+}
+
+.cw-small-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 8px;
+    background: var(--cw-icon-bg);
+}
+
+.cw-small-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.cw-component strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.4;
+    color: #193747 !important;
+}
+
+.cw-component small {
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #526879 !important;
+    margin-top: 3px;
+}
+
+.cw-blue {
+    color: #2165b5;
+    --cw-icon-bg: #e0edff;
+}
+
+.cw-teal {
+    color: #087f80;
+    --cw-icon-bg: #d7f0eb;
+}
+
+.cw-purple {
+    color: #7951b5;
+    --cw-icon-bg: #eee5fa;
+}
+
+.cw-amber {
+    color: #b47713;
+    --cw-icon-bg: #fff0d4;
+}
+
+.cw-fusion {
+    background: #087f80 !important;
+    border: 1px solid #087f80;
+    color: #ffffff !important;
+}
+
+.cw-doctor {
+    background: #173e50 !important;
+    border: 1px solid #173e50;
+    color: #ffffff !important;
+}
+
+.cw-fusion .cw-icon,
+.cw-doctor .cw-icon {
+    background: #ffffff20;
+}
+
+.cw-arrow {
+    display: grid;
+    place-items: center;
+    color: #087f80;
+}
+
+.cw-arrow svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cw-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #526879 !important;
+    font-size: 11px;
+    margin-top: 16px;
+}
+
+.cw-note svg {
+    color: #087f80;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* Mazesni ekranai */
+
+@@media (max-width: 1200px) {
+
+    .cw-flow {
+        grid-template-columns:
+            minmax(0, 1fr) 24px
+            minmax(0, 2.8fr) 24px
+            minmax(0, 1fr) 24px
+            minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .cw-component {
+        padding: 9px 7px;
+        gap: 6px;
+    }
+
+    .cw-small-icon {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+    }
+
+    .cw-stage {
+        padding: 16px 10px;
+    }
+
+}
+
+@@media (max-width: 950px) {
+
+    .cw-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .cw-arrow {
+        height: 25px;
+        transform: rotate(90deg);
+    }
+
+    .cw-stage {
+        padding: 22px;
+    }
+
+    .cw-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@@media (max-width: 480px) {
+
+    .cw-components {
+        grid-template-columns: 1fr;
+    }
+
+    .rc-landing .rc-compact-workflow {
+        padding: 16px !important;
+    }
+
+}
+
+/* Sumazinamas tik vertikalus tarpas tarp bloku */
+
+.rc-landing {
+    padding-top: 12px !important;
+    padding-bottom: 16px !important;
+}
+
+.rc-landing .rp-features {
+    margin-top: 12px !important;
+    gap: 12px !important;
+}
+
+.rc-landing .rp-feature {
+    padding: 14px 18px !important;
+}
+
+.rc-landing .rp-feature-icon {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+}
+
+</style>
+

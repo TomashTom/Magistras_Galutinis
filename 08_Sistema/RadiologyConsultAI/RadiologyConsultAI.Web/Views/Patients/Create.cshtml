@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = L["Patients.NewPatient"].Value;
+    bool forNewCase = ViewBag.ForNewCase is bool value && value;
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">@L["Patients.NewPatient"]</h2>
+
+        <p class="text-muted">
+            @L["Patients.CreateDescription"]
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <h5 class="fw-semibold">@L["Patients.AutomaticCode"]</h5>
+
+            <p class="text-muted">
+                @L["Patients.PrivacyNote"]
+            </p>
+
+            <form method="post"
+                  asp-controller="Patients"
+                  asp-action="CreateConfirmed">
+
+                <input type="hidden" name="forNewCase" value="@(forNewCase ? "true" : "false")" />
+
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @L["Patients.Create"]
+                    </button>
+
+                    <a asp-controller="Patients"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @L["Patients.Cancel"]
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,361 @@
+/* ==================================================
+   RADIOLOGYCONSULTAI
+   Unified Clinical Design System
+   ================================================== */
+
+:root {
+    --rc-background: #e9eff3;
+    --rc-surface: #ffffff;
+    --rc-surface-soft: #f5f8fa;
+    --rc-primary: #087f80;
+    --rc-primary-hover: #066768;
+    --rc-primary-soft: #e1f3ef;
+    --rc-heading: #172f40;
+    --rc-text: #263d4c;
+    --rc-muted: #526575;
+    --rc-border: #d3dfe6;
+    --rc-blue: #2563eb;
+    --rc-green: #15803d;
+    --rc-red: #b91c1c;
+    --rc-amber: #b45309;
+    --rc-radius: 14px;
+    --rc-shadow: 0 3px 12px rgba(23,47,64,.055);
+}
+
+/* PAGE FOUNDATION */
+
+body.rc-modern-page {
+    background: var(--rc-background) !important;
+    color: var(--rc-text) !important;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.rc-modern-page main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 22px 24px 32px !important;
+    box-sizing: border-box;
+}
+
+body.rc-modern-page .app-content,
+body.rc-modern-page .app-content > .app-shell,
+body.rc-modern-page main > .container,
+body.rc-modern-page main > .container-fluid {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+body.rc-modern-page main > div:first-child {
+    max-width: none !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+}
+
+/* TYPOGRAPHY */
+
+body.rc-modern-page main h1 {
+    font-size: clamp(26px, 2vw, 34px) !important;
+    font-weight: 800 !important;
+    color: var(--rc-heading) !important;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+}
+
+body.rc-modern-page main h2 {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--rc-heading);
+    letter-spacing: -.35px;
+}
+
+body.rc-modern-page main h3 {
+    font-weight: 700;
+    color: var(--rc-heading);
+}
+
+body.rc-modern-page main .text-muted,
+body.rc-modern-page main .text-secondary {
+    color: var(--rc-muted) !important;
+}
+
+/* SURFACES */
+
+body.rc-modern-page main .card,
+body.rc-modern-page main .panel,
+body.rc-modern-page main .stat-card,
+body.rc-modern-page main .metric-card,
+body.rc-modern-page main .summary-card,
+body.rc-modern-page main .filter-card,
+body.rc-modern-page main .table-card {
+    background: var(--rc-surface) !important;
+    border: 1px solid var(--rc-border) !important;
+    border-radius: var(--rc-radius) !important;
+    box-shadow: var(--rc-shadow) !important;
+}
+
+body.rc-modern-page main .card-header {
+    background: var(--rc-surface) !important;
+    border-bottom: 1px solid var(--rc-border);
+    padding: 16px 20px;
+}
+
+body.rc-modern-page main .card-body {
+    padding: 20px;
+}
+
+body.rc-modern-page main .card-footer {
+    background: var(--rc-surface-soft);
+    border-top: 1px solid var(--rc-border);
+}
+
+/* BUTTONS */
+
+body.rc-modern-page main .btn {
+    border-radius: 9px !important;
+    font-weight: 650;
+    min-height: 38px;
+    padding: 9px 16px;
+    transition:
+        background-color .15s ease,
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+body.rc-modern-page main .btn-primary {
+    background: var(--rc-primary) !important;
+    border-color: var(--rc-primary) !important;
+    color: white !important;
+}
+
+body.rc-modern-page main .btn-primary:hover {
+    background: var(--rc-primary-hover) !important;
+    border-color: var(--rc-primary-hover) !important;
+    box-shadow: 0 4px 12px #087f8026;
+}
+
+body.rc-modern-page main .btn-outline-primary {
+    background: #e9f5f3 !important;
+    border-color: #b7d9d4 !important;
+    color: #086969 !important;
+}
+
+body.rc-modern-page main .btn-outline-primary:hover {
+    background: var(--rc-primary) !important;
+    color: white !important;
+}
+
+body.rc-modern-page main .btn-outline-secondary,
+body.rc-modern-page main .btn-light {
+    background: white !important;
+    border-color: var(--rc-border) !important;
+    color: var(--rc-heading) !important;
+}
+
+body.rc-modern-page main .btn-danger {
+    background: var(--rc-red) !important;
+    border-color: var(--rc-red) !important;
+    color: white !important;
+}
+
+body.rc-modern-page main .btn-success {
+    background: var(--rc-green) !important;
+    border-color: var(--rc-green) !important;
+    color: white !important;
+}
+
+body.rc-modern-page main .btn:disabled {
+    opacity: .5;
+    box-shadow: none !important;
+}
+
+/* FORMS */
+
+body.rc-modern-page main label {
+    font-weight: 600;
+    color: var(--rc-heading);
+}
+
+body.rc-modern-page main .form-label {
+    margin-bottom: 7px;
+}
+
+body.rc-modern-page main .form-control,
+body.rc-modern-page main .form-select {
+    background-color: #ffffff !important;
+    color: var(--rc-heading) !important;
+    border: 1px solid #c8d6df !important;
+    border-radius: 9px !important;
+    min-height: 44px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+body.rc-modern-page main textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+body.rc-modern-page main .form-control:focus,
+body.rc-modern-page main .form-select:focus {
+    border-color: var(--rc-primary) !important;
+    box-shadow: 0 0 0 3px #087f801c !important;
+}
+
+body.rc-modern-page main input::placeholder,
+body.rc-modern-page main textarea::placeholder {
+    color: #687d8c !important;
+    opacity: 1;
+}
+
+body.rc-modern-page main input[type="file"] {
+    padding: 12px;
+}
+
+body.rc-modern-page main input[type="checkbox"],
+body.rc-modern-page main input[type="radio"] {
+    accent-color: var(--rc-primary);
+}
+
+body.rc-modern-page main .field-validation-error,
+body.rc-modern-page main .validation-summary-errors {
+    color: var(--rc-red) !important;
+}
+
+/* TABLES */
+
+body.rc-modern-page main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    color: var(--rc-text);
+}
+
+body.rc-modern-page main table thead th {
+    background: #dce8ee !important;
+    color: #29485a !important;
+    font-weight: 750 !important;
+    font-size: 12px;
+    letter-spacing: .3px;
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #c7d7e1 !important;
+    vertical-align: middle;
+}
+
+body.rc-modern-page main table tbody td {
+    padding: 15px 16px !important;
+    border-bottom: 1px solid #e4ebef;
+    vertical-align: middle;
+}
+
+body.rc-modern-page main table tbody tr {
+    transition: background-color .15s ease;
+}
+
+body.rc-modern-page main table tbody tr:hover > td {
+    background-color: #edf7f5 !important;
+}
+
+body.rc-modern-page main .table-responsive {
+    border-radius: 10px;
+}
+
+/* STATUS AND ALERTS */
+
+body.rc-modern-page main .badge {
+    font-weight: 650;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+body.rc-modern-page main .alert {
+    border-radius: 10px !important;
+    padding: 14px 18px;
+}
+
+body.rc-modern-page main .alert-success {
+    background: #e7f7ed !important;
+    border-color: #a8d8b8 !important;
+    color: #166534 !important;
+}
+
+body.rc-modern-page main .alert-danger {
+    background: #fcebec !important;
+    border-color: #efb8bc !important;
+    color: #991b1b !important;
+}
+
+body.rc-modern-page main .alert-warning {
+    background: #fff3da !important;
+    border-color: #e8ce93 !important;
+    color: #92400e !important;
+}
+
+body.rc-modern-page main .alert-info {
+    background: #e7f0ff !important;
+    border-color: #b7cfee !important;
+    color: #1e40af !important;
+}
+
+/* TABS */
+
+body.rc-modern-page main .nav-tabs {
+    gap: 6px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+body.rc-modern-page main .nav-tabs .nav-link {
+    color: var(--rc-muted);
+    border-radius: 8px 8px 0 0;
+    font-weight: 650;
+    padding: 11px 18px;
+}
+
+body.rc-modern-page main .nav-tabs .nav-link.active {
+    background: var(--rc-primary-soft) !important;
+    color: var(--rc-primary) !important;
+    border-bottom: 3px solid var(--rc-primary) !important;
+}
+
+/* ACCESSIBILITY */
+
+body.rc-modern-page main a:focus-visible,
+body.rc-modern-page main button:focus-visible {
+    outline: 3px solid #087f80;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1000px) {
+    body.rc-modern-page main {
+        padding: 16px !important;
+    }
+
+    body.rc-modern-page main table thead th,
+    body.rc-modern-page main table tbody td {
+        padding: 12px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body.rc-modern-page main {
+        padding: 10px !important;
+    }
+
+    body.rc-modern-page main .card-body {
+        padding: 14px;
+    }
+
+    body.rc-modern-page main h1 {
+        font-size: 25px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.rc-modern-page main * {
+        transition: none !important;
+    }
+}

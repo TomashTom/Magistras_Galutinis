@@ -1,0 +1,371 @@
+@{
+    ViewData["Title"] = L["Project.PageTitle"].Value;
+}
+
+<link rel="stylesheet"
+      href="~/css/project-v6.css"
+      asp-append-version="true" />
+
+<div class="pv-page" id="projectV6"
+     data-research-base="@Url.Content("~/research/v6/data/")">
+
+    <header class="pv-hero">
+
+        <div class="pv-eyebrow">
+            MAGISTRINIS DARBAS · RadiologyConsultAI
+        </div>
+
+        <h1>@L["Global.5f208fe53316"]</h1>
+
+        <p>
+            @L["Global.f7858f6832d5"]
+        </p>
+
+        <div class="pv-hero-actions">
+            <a href="#metodai" class="pv-button pv-primary">
+                @L["Global.c1449b9971c1"]
+            </a>
+
+            <a asp-controller="ModelStatistics"
+               asp-action="Experiments"
+               class="pv-button pv-secondary">
+                @L["Nav.Experiments"]
+            </a>
+        </div>
+
+        <div class="pv-hero-stats">
+            <div><strong>5</strong><span>@L["Global.db8c5c7c76a3"]</span></div>
+            <div><strong>10</strong><span>@L["Global.f421ebea4337"]</span></div>
+            <div><strong>32</strong><span>@L["Global.5a2e5a7daa9d"]</span></div>
+            <div><strong>V6</strong><span>@L["Global.53ee1d55516b"]</span></div>
+        </div>
+
+    </header>
+
+    <div class="pv-layout">
+
+        <aside class="pv-sidebar">
+
+            <nav aria-label="@(L["Global.af09206b07db"])">
+
+                <div class="pv-nav-title">PROJEKTO TURINYS</div>
+
+                <a href="#apie-darba"><span>01</span> @L["Global.29fc82b6e8e7"]</a>
+                <a href="#duomenys"><span>02</span> @L["Global.8905888d3d08"]</a>
+                <a href="#tyrimo-eiga"><span>03</span> @L["Global.b59c102c3276"]</a>
+                <a href="#metodai"><span>04</span> @L["Global.bfaa1a26ff15"]</a>
+                <a href="#architektura"><span>05</span> Full Fusion V6</a>
+                <a href="#testavimas"><span>06</span> @L["Global.994e5dc29519"]</a>
+                <a href="#technologijos"><span>07</span> @L["Global.bef0a7807b7a"]</a>
+                <a href="#isvados"><span>08</span> @L["Global.29ab4b9aa1a3"]</a>
+
+            </nav>
+
+            <div class="pv-sidebar-note">
+                <strong>Full Fusion V6</strong>
+                <p>@L["Global.752ad78bd0ba"]</p>
+                <p>@L["Global.f64add539934"]</p>
+            </div>
+
+        </aside>
+
+        <main class="pv-content">
+
+            <section class="pv-section" id="apie-darba">
+
+                <div class="pv-section-label">01 / TYRIMO PAGRINDAS</div>
+
+                <h2>@L["Global.81be7a9a5559"]</h2>
+
+                <p class="pv-lead">
+                    @L["Global.a861da98178c"]
+                </p>
+
+                <div class="pv-grid pv-three">
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">PROBLEMA</span>
+                        <h3>@L["Global.733fcdbda50c"]</h3>
+                        <p>
+                            @L["Global.ed0c2e6fe2b3"]
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">TIKSLAS</span>
+                        <h3>@L["Global.3a9d93216607"]</h3>
+                        <p>
+                            @L["Global.239c8ca27b0b"]
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">SPRENDIMAS</span>
+                        <h3>@L["Global.7ae32e3a16ef"]</h3>
+                        <p>
+                            @L["Global.f317f9cf9918"]
+                        </p>
+                    </article>
+
+                </div>
+
+                <h3>@L["Global.aa961d075b77"]</h3>
+
+                <ol class="pv-task-list">
+                    <li>@L["Global.ab457f3d669d"]</li>
+                    <li>@L["Global.3b4958649968"]</li>
+                    <li>@L["Global.9ef9706e2a1b"]</li>
+                    <li>@L["Global.5ca3cc955d1f"]</li>
+                    <li>@L["Global.fb265a514765"]</li>
+                    <li>@L["Global.dcc5ed1f6fa5"]</li>
+                    <li>@L["Global.be65ec77c1f9"]</li>
+                </ol>
+
+            </section>
+
+            <section class="pv-section" id="duomenys">
+
+                <div class="pv-section-label">02 / DUOMENŲ INŽINERIJA</div>
+                <h2>@L["VisibleUI.82250696bae791b6"]</h2>
+
+                <p class="pv-lead">
+                    @L["VisibleUI.748557e06f751c76"]
+                </p>
+
+                <div id="pvSources"></div>
+
+                <h3>@L["VisibleUI.5ad224987a3c9601"]</h3>
+
+                <div class="pv-flow">
+                    <div><b>01</b><strong>@L["Global.b86db61bf3ee"]</strong><small>@L["Global.d1376ef99403"]</small></div>
+                    <div><b>02</b><strong>@L["Global.1c3294be338f"]</strong><small>@L["Global.05456835112c"]</small></div>
+                    <div><b>03</b><strong>@L["Global.50d794464947"]</strong><small>@L["Global.11fe1cf03814"]</small></div>
+                    <div><b>04</b><strong>@L["Global.6490618a8e0b"]</strong><small>@L["Global.c17a45c77726"]</small></div>
+                    <div><b>05</b><strong>@L["VisibleUI.eaba3d50d21653fc"]</strong><small>TRAIN / VALID / TEST</small></div>
+                </div>
+
+                <h3>@L["Global.d596d218f0fb"]</h3>
+
+                <div class="pv-grid pv-three">
+
+                    <article class="pv-card">
+                        <div class="pv-symbol">0 / 1</div>
+                        <h3>@L["Global.5c4ae0906e52"]</h3>
+                        <p>@L["Global.6eb05ab56929"]</p>
+                        <small>@L["Global.0a0f3c005bbe"]</small>
+                    </article>
+
+                    <article class="pv-card">
+                        <div class="pv-symbol">□</div>
+                        <h3>@L["Global.f8c848785692"]</h3>
+                        <p>@L["Global.dcae5d682818"]</p>
+                        <small>@L["Global.0c230307dbaf"]</small>
+                    </article>
+
+                    <article class="pv-card">
+                        <div class="pv-symbol">▧</div>
+                        <h3>@L["Global.b9da5077b959"]</h3>
+                        <p>@L["Global.719abfaad0e6"]</p>
+                        <small>@L["Global.0f867f3e8ca2"]</small>
+                    </article>
+
+                </div>
+
+                <div class="pv-note">
+                    @L["Global.bc2551e9f8ad"]
+                </div>
+
+                <a asp-controller="ModelStatistics"
+                   asp-action="Experiments"
+                   class="pv-text-link">
+                    @L["Global.f6217b57f4e7"]
+                </a>
+
+            </section>
+
+            <section class="pv-section" id="tyrimo-eiga">
+
+                <div class="pv-section-label">03 / TYRIMO EVOLIUCIJA</div>
+                <h2>@L["Global.b635e83fd66b"]</h2>
+
+                <p class="pv-lead">
+                    @L["Global.ecce067b8418"]
+                </p>
+
+                <div id="pvTimeline"></div>
+
+            </section>
+
+            <section class="pv-section" id="metodai">
+
+                <div class="pv-section-label">04 / DI METODIKA</div>
+                <h2>@L["VisibleUI.0bc687bf8a0715e4"]</h2>
+
+                <p class="pv-lead">
+                    @L["VisibleUI.434fada408438672"]
+                </p>
+
+                <div id="pvComponents"></div>
+
+            </section>
+
+            <section class="pv-section" id="architektura">
+
+                <div class="pv-section-label">05 / PASIŪLYTAS METODAS</div>
+                <h2>Full Fusion V6</h2>
+
+                <p class="pv-lead">
+                    Integruotas metodas sujungia klasifikavimo,
+                    detekcijos, anatomijos segmentavimo ir
+                    Grad-CAM rezultatus.
+                </p>
+
+                <div id="pvFusion"></div>
+
+                <h3>@L["VisibleUI.d7558055cd55be6d"]</h3>
+
+                <div id="pvZone"></div>
+
+            </section>
+
+            <section class="pv-section" id="testavimas">
+
+                <div class="pv-section-label">06 / EKSPERIMENTINIS VERTINIMAS</div>
+                <h2>@L["VisibleUI.0a21a41a758e2883"]</h2>
+
+                <div class="pv-grid pv-three">
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">TRAIN</span>
+                        <h3>@L["Global.09de65f347b6"]</h3>
+                        <p>
+                            Modelių parametrų optimizavimas
+                            naudojant mokymo vaizdus ir anotacijas.
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">VALID</span>
+                        <h3>@L["Global.48e979a5ccdc"]</h3>
+                        <p>
+                            Modelių, slenksčių, hiperparametrų
+                            ir derinimo metodų vertinimas.
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <span class="pv-card-label">TEST</span>
+                        <h3>@L["Global.c26a0a21018e"]</h3>
+                        <p>
+                            Fiksuotos metodo konfigūracijos
+                            vertinimas nekeičiant jos pagal
+                            gautus TEST rezultatus.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div id="pvTests"></div>
+
+                <div class="pv-note">
+                    @L["VisibleUI.47cc3f201a33aa40"]
+                </div>
+
+                <a asp-controller="ModelStatistics"
+                   asp-action="Experiments"
+                   class="pv-text-link">
+                    @L["VisibleUI.3656f40eec69c52d"]
+                </a>
+
+            </section>
+
+            <section class="pv-section" id="technologijos">
+
+                <div class="pv-section-label">07 / PROGRAMINĖ SISTEMA</div>
+                <h2>RadiologyConsultAI</h2>
+
+                <p class="pv-lead">
+                    @L["VisibleUI.437cffafc4ed432a"]
+                </p>
+
+                <div id="pvSystem"></div>
+
+                <h3>Naudotojo darbo procesas</h3>
+
+                <div class="pv-flow">
+                    <div><b>01</b><strong>@L["Patients.Case"]</strong><small>Paciento ir atvejo duomenys</small></div>
+                    <div><b>02</b><strong>@L["Global.ee66d7a76526"]</strong><small>@L["Global.4c492ba8809b"]</small></div>
+                    <div><b>03</b><strong>@L["Global.68a0af2a3a5e"]</strong><small>Full Fusion V6</small></div>
+                    <div><b>04</b><strong>Peržiūra</strong><small>@L["Home.PhysicianReview"]</small></div>
+                    <div><b>05</b><strong>@L["Global.3718eff14cc7"]</strong><small>@L["Global.bd072332d548"]</small></div>
+                </div>
+
+            </section>
+
+            <section class="pv-section" id="isvados">
+
+                <div class="pv-section-label">08 / MOKSLINIS INDĖLIS</div>
+                <h2>Pasiekti rezultatai ir tyrimo apribojimai</h2>
+
+                <div class="pv-grid pv-two">
+
+                    <article class="pv-card">
+                        <h3>@L["Global.a5b884bf2dc1"]</h3>
+                        <p>
+                            Individualių modelių, heterogeninių
+                            ansamblių, anatomija papildytų metodų
+                            ir integruotos lokalizacijos vertinimas.
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <h3>@L["Global.53ee1d55516b"]</h3>
+                        <p>
+                            Klasifikavimo, detekcijos, segmentavimo
+                            ir paaiškinamojo DI rezultatų sujungimas
+                            anatominei zonai nustatyti.
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <h3>@L["Global.e8965804f455"]</h3>
+                        <p>
+                            Bendroje V2 ir V6 palyginimo imtyje
+                            pagerėjo galutinis zonos nustatymas,
+                            tačiau sumažėjo dvejetainės
+                            klasifikacijos tikslumas.
+                        </p>
+                    </article>
+
+                    <article class="pv-card">
+                        <h3>Generalizacijos apribojimai</h3>
+                        <p>
+                            Metodo veikimas skiriasi priklausomai
+                            nuo duomenų šaltinio, imties sudėties
+                            ir vaizdų charakteristikų.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="pv-warning">
+                    <strong>Svarbi informacija</strong>
+                    <p>
+                        RadiologyConsultAI yra mokslinio tyrimo
+                        prototipas. Klinikinė validacija neatlikta.
+                        DI rezultatai nepakeičia gydytojo
+                        profesionalaus vertinimo.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="~/js/project-v6.js"
+        asp-append-version="true" defer></script>
+

@@ -1,0 +1,581 @@
+@model RadiologyConsultAI.Web.ViewModels.Cases.CaseDetailsViewModel
+@using System.Text.Json
+@using System.Globalization
+
+@functions {
+    private static string Percent(double? value)
+        => value.HasValue ? value.Value.ToString("P1") : "—";
+
+    private static string ZoneName(string? zone)
+        => zone?.ToLowerInvariant() switch
+        {
+            "proximal" => "Proksimalinė",
+            "shaft" => "Diafizė",
+            "distal" => "Distalinė",
+            _ => "Nenustatyta"
+        };
+
+    private static JsonElement ReadDetails(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return default;
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.Clone();
+        }
+        catch (JsonException)
+        {
+            return default;
+        }
+    }
+
+    private static JsonElement Field(JsonElement element, string name)
+        => element.ValueKind == JsonValueKind.Object
+           && element.TryGetProperty(name, out var value)
+            ? value
+            : default;
+
+    private static double? Number(JsonElement element, string name)
+    {
+        var value = Field(element, name);
+
+        return value.ValueKind == JsonValueKind.Number
+            && value.TryGetDouble(out var number)
+                ? number
+                : null;
+    }
+
+    private static string BarWidth(double value)
+        => (Math.Clamp(value, 0, 1) * 100)
+            .ToString("0.##", CultureInfo.InvariantCulture) + "%";
+
+    private static string ModelName(string name)
+        => name.Replace("_", " ")
+               .Replace("ConvNeXtTiny", "ConvNeXt-Tiny")
+               .Replace("EfficientNetV2S", "EfficientNetV2-S")
+               .Replace("SwinTiny", "Swin-Tiny");
+}
+
+@{
+    var data = ReadDetails(Model.FusionDetailsJson);
+
+    var classifiers = Field(
+        data, "individualClassifierProbabilities");
+
+    var zones = Field(data, "zoneScores");
+
+    var detector = Field(data, "detectorConsensus");
+
+    var cam = Field(data, "gradCamDetectorAgreement");
+
+    var positive = Model.FractureDetected == true;
+
+    var definitive = Model.FractureDetected.HasValue;
+
+    var support = Number(detector, "support50_count");
+
+    var supportFraction = Number(
+        detector, "support50_fraction");
+
+    var meanIoU = Number(detector, "mean_best_iou");
+
+    var top1 = Field(cam, "top1_inside");
+
+    var zoneNames = new[] { "Proximal", "Shaft", "Distal" };
+
+    var zoneColors = new[] {
+        "#4bb9f5", "#f5d25f", "#4bd2a5"
+    };
+}
+
+<style>
+    .fv6-version {
+        display: inline-block;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: rgba(59,130,246,.10);
+        color: #2563eb;
+        font-size: .66rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .fv6-section {
+        border: 1px solid rgba(148,163,184,.25);
+        border-radius: 10px;
+        padding: 11px 12px;
+        margin-top: 10px;
+    }
+
+    .fv6-section summary {
+        cursor: pointer;
+        font-size: .75rem;
+        font-weight: 650;
+    }
+
+    .fv6-content {
+        margin-top: 12px;
+        font-size: .72rem;
+    }
+
+    .fv6-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin: 7px 0;
+        font-size: .72rem;
+    }
+
+    .fv6-row strong {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fv6-track {
+        height: 7px;
+        border-radius: 5px;
+        background: rgba(148,163,184,.20);
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .fv6-fill {
+        height: 100%;
+        border-radius: 5px;
+    }
+
+    .fv6-caption {
+        font-size: .65rem;
+        opacity: .78;
+        line-height: 1.5;
+        margin: 8px 0;
+    }
+
+    .fv6-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 7px;
+        vertical-align: middle;
+    }
+
+    .fv6-legend-row {
+        margin: 7px 0;
+        font-size: .72rem;
+    }
+</style>
+
+<span class="fv6-version">
+    @(Model.ModelVersion ?? "Full Fusion V6.0")
+</span>
+
+<p class="v3-meaning-head">
+    Integruotas DI vertinimas · reikalinga gydytojo peržiūra
+</p>
+
+<div class="ai-hero">
+    <div class="ai-label">Integruota DI išvada</div>
+
+    <div class="ai-main-result @(positive
+        ? "ai-positive"
+        : definitive ? "ai-negative" : "ai-unknown")">
+
+        @(Model.FractureDetected switch
+        {
+            true => "Lūžio požymiai aptikti",
+            false => "Lūžio požymių neaptikta",
+            _ => "Rezultatas nenustatytas"
+        })
+
+    </div>
+</div>
+
+<div class="ai-grid rc-primary-metrics">
+
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            Klasifikavimo įvertis
+        </div>
+        <div class="ai-metric-value">
+            @Percent(Model.FractureProbability)
+        </div>
+        <div class="fv6-caption">
+            MIX_B · slenkstis
+            @Percent(Model.ClassificationThreshold)
+        </div>
+    </div>
+
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            Preliminari anatominė zona
+        </div>
+        <div class="ai-metric-value">
+            @(positive
+                ? ZoneName(Model.DetectedZone)
+                : "Netaikoma")
+        </div>
+        <div class="fv6-caption">
+            Z08_FULL_EQUAL
+        </div>
+    </div>
+
+</div>
+<div id="rcTechnicalMetrics" class="ai-grid">
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            Lokalizacijos įvertis
+        </div>
+        <div class="ai-metric-value">
+            @Percent(Model.DetectionConfidence)
+        </div>
+        <div class="fv6-caption">
+            MIX_FULL_HYBRID
+        </div>
+    </div>
+
+    <div class="ai-metric">
+        <div class="ai-metric-label">
+            Anatominės zonos įvertis
+        </div>
+        <div class="ai-metric-value">
+            @(positive
+                ? Percent(Model.ZoneConfidence)
+                : "—")
+        </div>
+        <div class="fv6-caption">
+            Normalizuotas derinimo įvertis
+        </div>
+    </div>
+
+</div>
+
+<div class="fv6-section" id="rcTechnicalConsensus">
+
+    <div class="model-comparison-title">
+        Modelių suderinamumas
+    </div>
+
+    <div class="fv6-row">
+        <span>Klasifikatorių nesutarimas</span>
+        <strong>@Percent(Model.ModelDisagreementScore)</strong>
+    </div>
+
+    @if (Model.ModelDisagreementScore.HasValue)
+    {
+        <div class="fv6-track">
+            <div class="fv6-fill"
+                 style="width:@BarWidth(Model.ModelDisagreementScore.Value);background:#f59e0b;">
+            </div>
+        </div>
+    }
+
+    <div class="fv6-row">
+        <span>Detektorių palaikymas</span>
+        <strong>
+            @(support.HasValue ? $"{support.Value:0}/4" : "—")
+        </strong>
+    </div>
+
+    <div class="fv6-row">
+        <span>Grad-CAM Top-1 stačiakampyje</span>
+        <strong>
+            @(top1.ValueKind == JsonValueKind.True
+                ? "Taip"
+                : top1.ValueKind == JsonValueKind.False
+                    ? "Ne"
+                    : "—")
+        </strong>
+    </div>
+
+    <p class="fv6-caption">
+        Modelių suderinamumas nėra diagnostinio tikslumo garantija.
+        Lokalizacijos rezultatas nekeičia klasifikavimo sprendimo.
+    </p>
+
+</div>
+
+@if (!positive && definitive && Model.LocalizationAvailable == true)
+{
+    <div class="doctor-ai-guide neutral">
+        <strong>Pažymėta kandidatė sritis</strong>
+        <p>
+            Detektoriai nustatė galimą lokalizaciją, tačiau
+            klasifikatorių ansamblis neaptiko lūžio požymių.
+            Pažymėta sritis nėra patvirtintas lūžis.
+        </p>
+    </div>
+}
+
+<div id="rcTechnicalDetails">
+<details class="fv6-section">
+
+    <summary>Anatominių zonų analizė</summary>
+
+    <div class="fv6-content">
+
+        @for (int i = 0; i < zoneNames.Length; i++)
+        {
+            var score = Number(zones, zoneNames[i]);
+
+            <div class="fv6-row">
+                <span>@ZoneName(zoneNames[i])</span>
+                <strong>@Percent(score)</strong>
+            </div>
+
+            @if (score.HasValue)
+            {
+                <div class="fv6-track">
+                    <div class="fv6-fill"
+                         style="width:@BarWidth(score.Value);background:@zoneColors[i];">
+                    </div>
+                </div>
+            }
+        }
+
+        <p class="fv6-caption">
+            Zonų įverčiai apskaičiuojami derinant detektorių,
+            anatomijos segmentavimo ir Grad-CAM informaciją.
+            Jie nėra klinikinės tikimybės.
+        </p>
+
+        @if (!positive)
+        {
+            <p class="fv6-caption">
+                Neigiamo klasifikavimo atveju zonų įverčiai
+                pateikiami tik kaip papildoma lokalizacijos informacija.
+            </p>
+        }
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>Individualūs klasifikatoriai · 8 modeliai</summary>
+
+    <div class="fv6-content">
+
+        @if (classifiers.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var item in classifiers.EnumerateObject())
+            {
+                if (item.Value.ValueKind != JsonValueKind.Number)
+                    continue;
+
+                var score = item.Value.GetDouble();
+
+                <div class="fv6-row">
+                    <span>@ModelName(item.Name)</span>
+                    <strong>@Percent(score)</strong>
+                </div>
+
+                <div class="fv6-track">
+                    <div class="fv6-fill"
+                         style="width:@BarWidth(score);background:#3b82f6;">
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Individualių modelių duomenų nėra.</p>
+        }
+
+        <p class="fv6-caption">
+            Atskirų modelių išvesties įverčiai.
+            Galutinis sprendimas gaunamas naudojant MIX_B.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>Detektorių ansamblio analizė</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>Lokalizacijos kandidatai</span>
+            <strong>@(Model.DetectorCandidateCount?.ToString() ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Detektorių palaikymo dalis</span>
+            <strong>@Percent(supportFraction)</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Vidutinis geriausias tarpusavio IoU</span>
+            <strong>@Percent(meanIoU)</strong>
+        </div>
+
+        <p class="fv6-caption">
+            YOLOv8s, YOLO11s, YOLO26s ir Faster R-CNN.
+            Tarpusavio IoU nėra sutapimas su gydytojo anotacija.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>Grad-CAM paaiškinamumo analizė</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>Top-3 taškų palaikymas</span>
+            <strong>@Percent(Number(cam, "top3_support"))</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Top-5 taškų palaikymas</span>
+            <strong>@Percent(Number(cam, "top5_support"))</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Aktyvacijos energija stačiakampyje</span>
+            <strong>@Percent(Number(cam, "energy_inside_bbox"))</strong>
+        </div>
+
+        <p class="fv6-caption">
+            CAM_A parodo modelio aktyvacijos sritis.
+            Tai nėra tiesioginė lūžio segmentacija.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>Vizualizacijų spalvų legenda</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#4bb9f5;"></span>
+            Proksimalinė žastikaulio zona
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#f5d25f;"></span>
+            Diafizė
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#4bd2a5;"></span>
+            Distalinė žastikaulio zona
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#ff4b55;"></span>
+            Lokalizacija esant teigiamam DI sprendimui
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:#ffc850;"></span>
+            Kandidatė sritis esant neigiamam DI sprendimui
+        </div>
+
+        <div class="fv6-legend-row">
+            <span class="fv6-dot" style="background:white;border:1px solid #64748b;"></span>
+            Penki stipriausi Grad-CAM taškai
+        </div>
+
+        <p class="fv6-caption">
+            Šiltos spalvos žymi Grad-CAM aktyvaciją.
+            Anatominių kaukių kontūrai vizualiai glodinami,
+            o silpnos CAM aktyvacijos prislopinamos tik atvaizdavimo metu.
+            Skaičiavimams naudojami nepakeisti modelių rezultatai.
+        </p>
+
+    </div>
+</details>
+
+<details class="fv6-section">
+
+    <summary>Techninė analizės informacija</summary>
+
+    <div class="fv6-content">
+
+        <div class="fv6-row">
+            <span>Klasifikavimas</span>
+            <strong>@(Model.ClassifierMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Detekcija</span>
+            <strong>@(Model.DetectorMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Segmentavimas</span>
+            <strong>@(Model.AnatomyMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Paaiškinamumas</span>
+            <strong>@(Model.GradCamMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Zonų derinimas</span>
+            <strong>@(Model.ZoneMethod ?? "—")</strong>
+        </div>
+
+        <div class="fv6-row">
+            <span>Algoritmo vykdymo trukmė</span>
+            <strong>
+                @(Model.TotalInferenceMs.HasValue
+                    ? $"{Model.TotalInferenceMs.Value / 1000:F2} s"
+                    : "—")
+            </strong>
+        </div>
+
+    </div>
+</details>
+
+<details class="doctor-ai-legend">
+    <summary>Kaip teisingai skaityti DI rodiklius?</summary>
+
+    <p>
+        <strong>Klasifikavimo įvertis:</strong>
+        nėra kalibruota klinikinė lūžio tikimybė.
+    </p>
+
+    <p>
+        <strong>Lokalizacijos įvertis:</strong>
+        nėra diagnozės patikimumo procentas.
+    </p>
+
+    <p>
+        <strong>Anatominės zonos įvertis:</strong>
+        normalizuotas kelių metodų derinimo rezultatas.
+    </p>
+</details>
+
+</div>
+@if (Model.ModelDisagreementScore.GetValueOrDefault() > 0)
+{
+    <div class="rc-warning" role="note"><strong>Modelių rezultatai nesutampa</strong><br />Nesutarimo įvertis: @Percent(Model.ModelDisagreementScore). Būtina gydytojo peržiūra.</div>
+}
+<div class="clinical-note">
+    Mokslinio tyrimo prototipas. Klinikinė validacija
+    neatlikta. DI rezultatai nėra savarankiška diagnozė.
+    Galutinį sprendimą priima gydytojas.
+</div>
+
+@if (Model.AICompletedAt.HasValue)
+{
+    <div class="text-muted mt-2" style="font-size:.61rem;">
+        Analizė atlikta:
+        @(Model.AICompletedAt.Value
+            .ToLocalTime()
+            .ToString("yyyy-MM-dd HH:mm"))
+    </div>
+}

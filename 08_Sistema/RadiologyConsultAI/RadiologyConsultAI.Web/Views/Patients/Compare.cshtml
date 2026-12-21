@@ -1,0 +1,80 @@
+@model RadiologyConsultAI.Web.ViewModels.Patients.PatientComparisonViewModel
+@{
+    ViewData["Title"] = L["Patients.ComparePageTitle"].Value;
+    var left = Model.Left;
+    var right = Model.Right;
+}
+<style>
+    .cmp-page { max-width:1500px; margin:0 auto; }
+    .cmp-head { display:flex; flex-wrap:wrap; gap:15px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .cmp-head h1 { font-size:1.65rem; font-weight:750; margin:0; }
+    .cmp-sub { margin-top:6px; color:#64748b; font-size:.82rem; }
+    .cmp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; align-items:start; }
+    .cmp-card { background:#fff; border:1px solid #e2e8f0; border-radius:15px; padding:20px; box-shadow:0 2px 10px rgba(15,23,42,.04); }
+    .cmp-card h2 { font-size:1.15rem; font-weight:750; margin:0 0 7px; }
+    .cmp-meta { font-size:.78rem; color:#64748b; margin-bottom:17px; }
+    .cmp-row { display:flex; gap:12px; justify-content:space-between; border-bottom:1px solid #edf2f7; padding:8px 0; font-size:.81rem; }
+    .cmp-row strong { text-align:right; }
+    .cmp-media { margin-top:19px; }
+    .cmp-media h3 { color:#334155; font-size:.86rem; font-weight:750; }
+    .cmp-media img { max-width:100%; height:auto; max-height:380px; object-fit:contain; display:block; margin:auto; border:1px solid #e2e8f0; border-radius:8px; background:#0f172a; }
+    .cmp-photo { display:flex; align-items:center; justify-content:center; min-height:190px; background:#f8fafc; border-radius:9px; padding:10px; }
+    .cmp-alert { padding:11px 13px; border-radius:9px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:.8rem; margin-top:15px; }
+    .cmp-note { border:1px solid #bfdbfe; background:#eff6ff; padding:14px 16px; border-radius:10px; margin:0 0 19px; color:#1e40af; font-size:.82rem; }
+    @@media(max-width:900px) { .cmp-grid { grid-template-columns:1fr; } }
+</style>
+<div class="cmp-page">
+    <div class="cmp-head">
+        <div>
+            <h1>@L["Patients.ComparisonTitle"]</h1>
+            <div class="cmp-sub">@L["Patients.PatientLabel"] <strong>@Model.PatientCode</strong> @L["Patients.CompareSubtitle"]</div>
+        </div>
+        <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" class="btn btn-outline-secondary">@L["Patients.BackRecord"]</a>
+    </div>
+    <div class="cmp-note"><strong>@L["Patients.Important"]</strong> @L["Patients.ComparisonDisclaimer"]</div>
+    <div class="cmp-grid">
+        @foreach (var entry in new[] { left, right })
+        {
+            <section class="cmp-card">
+                <h2>Atvejis #@entry.Case.Id · @entry.Case.Title</h2>
+                <div class="cmp-meta">@entry.Case.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm") · @entry.Case.StudyType</div>
+                <div class="cmp-row"><span>@L["Patients.AIResult"]</span><strong>@entry.Case.AIResultText</strong></div>
+                <div class="cmp-row"><span>@L["Patients.HumerusZone"]</span><strong>@entry.Case.ZoneText</strong></div>
+                <div class="cmp-row"><span>@L["Patients.AIConfidence"]</span><strong>@(entry.Case.DetectionConfidence.HasValue ? entry.Case.DetectionConfidence.Value.ToString("P1") : "Nenurodytas")</strong></div>
+                <div class="cmp-row"><span>@L["Patients.WorkflowStatus"]</span><strong>@entry.Case.WorkflowStatusText</strong></div>
+                @if (entry.Case.ModelsDisagree)
+                {
+                    <div class="cmp-alert">@L["Patients.DisagreementDescription"]</div>
+                }
+                <div class="cmp-media">
+                    <h3>@L["Patients.OriginalRadiograph"]</h3>
+                    @if (!string.IsNullOrWhiteSpace(entry.OriginalImagePath))
+                    {
+                        <div class="cmp-photo"><img src="@entry.OriginalImagePath" alt="Atvejo #@entry.Case.Id rentgenograma" loading="lazy" /></div>
+                    }
+                    else
+                    {
+                        <div class="cmp-photo text-muted">@L["Patients.RadiographMissing"]</div>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(entry.CombinedResultPath))
+                {
+                    <div class="cmp-media"><h3>@L["Patients.IntegratedVisualization"]</h3><div class="cmp-photo"><img src="@entry.CombinedResultPath" alt="Integruotas DI rezultatas" loading="lazy" /></div></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(entry.GradCamPath))
+                {
+                    <div class="cmp-media"><h3>Grad-CAM</h3><div class="cmp-photo"><img src="@entry.GradCamPath" alt="@L["Patients.GradCamMap"]" loading="lazy" /></div></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(entry.BoundingBoxPath))
+                {
+                    <div class="cmp-media"><h3>@L["Patients.FractureLocalization"]</h3><div class="cmp-photo"><img src="@entry.BoundingBoxPath" alt="@L["Patients.FractureLocalization"]" loading="lazy" /></div></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(entry.AnatomyMaskPath))
+                {
+                    <div class="cmp-media"><h3>@L["Patients.Segmentation"]</h3><div class="cmp-photo"><img src="@entry.AnatomyMaskPath" alt="@L["Patients.Segmentation"]" loading="lazy" /></div></div>
+                }
+                <a asp-controller="Cases" asp-action="Details" asp-route-id="@entry.Case.Id" class="btn btn-outline-primary mt-3">@L["Patients.OpenFullCase"]</a>
+            </section>
+        }
+    </div>
+</div>

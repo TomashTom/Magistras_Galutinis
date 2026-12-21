@@ -1,0 +1,464 @@
+@model RadiologyConsultAI.Web.ViewModels.Patients.PatientDetailsViewModel
+@{
+    ViewData["Title"] = L["Patients.Record"].Value;
+    var newest = Model.Cases.FirstOrDefault();
+    var needsReview = Model.Cases.Count(c => c.NeedsDoctorReview);
+    var disagreementCount = Model.Cases.Count(c => c.ModelsDisagree);
+}
+<style>
+    .patient-detail { max-width:1500px; margin:0 auto; }
+    .patient-detail-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:20px; }
+    .patient-detail-head h1 { margin:0; font-size:1.75rem; font-weight:750; letter-spacing:-.03em; }
+    .patient-detail-sub { margin-top:5px; font-size:.82rem; color:#64748b; }
+    .pd-card { background:white; border:1px solid #e2e8f0; border-radius:15px; box-shadow:0 2px 10px rgba(15,23,42,.04); overflow:hidden; margin-bottom:18px; }
+    .pd-padding { padding:20px; }
+    .pd-section { margin:0 0 16px; color:#16233b; font-size:1rem; font-weight:750; }
+    .pd-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .pd-label { color:#64748b; font-size:.73rem; margin-bottom:5px; }
+    .pd-value { color:#17243a; font-size:.92rem; font-weight:650; }
+    .pd-muted { color:#64748b; font-size:.77rem; }
+    .pd-toolbar { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:14px; }
+    .pd-toolbar .form-control { max-width:440px; background:#f8fafc; border-color:#e2e8f0; }
+    .pd-table { margin:0; width:100%; border-collapse:collapse; }
+    .pd-table thead { background:#f8fafc; }
+    .pd-table th { padding:12px 14px; color:#64748b; font-size:.68rem; font-weight:750; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+    .pd-table td { padding:15px 14px; font-size:.81rem; vertical-align:middle; border-bottom:1px solid #edf1f5; }
+    .pd-table tbody tr:last-child td { border-bottom:0; }
+    .pd-table tbody tr:hover { background:#f8fbff; }
+    .pd-id { color:#2563eb; font-weight:750; }
+    .pd-title { color:#1f2937; font-weight:650; }
+    .pd-small { color:#94a3b8; font-size:.68rem; margin-top:2px; }
+    .pd-status { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-size:.69rem; font-weight:700; border:1px solid #e2e8f0; white-space:nowrap; color:#64748b; background:#f1f5f9; }
+    .pd-status:before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .pd-status.status-ai { color:#2563eb; background:#eff6ff; border-color:#bfdbfe; }
+    .pd-status.status-consultation { color:#7c3aed; background:#f5f3ff; border-color:#ddd6fe; }
+    .pd-status.status-report { color:#b45309; background:#fffbeb; border-color:#fde68a; }
+    .pd-status.status-reviewed { color:#047857; background:#ecfdf5; border-color:#a7f3d0; }
+    .pd-status.status-approved { color:#15803d; background:#f0fdf4; border-color:#bbf7d0; }
+    .pd-status.status-esveikata { color:#166534; background:#dcfce7; border-color:#86efac; }
+    .pd-open { display:inline-flex; align-items:center; justify-content:center; min-height:35px; min-width:88px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:0 12px; color:#2563eb; text-decoration:none; font-weight:700; font-size:.72rem; }
+    .pd-open:hover { background:#2563eb; color:#fff; }
+    .pd-linker { background:#f8fafc; border-top:1px solid #e9edf2; padding:16px 20px; }
+    .pd-linker summary { cursor:pointer; color:#334155; font-size:.8rem; font-weight:700; }
+    .pd-warning { display:block; margin-top:5px; font-size:.71rem; font-weight:700; color:#b91c1c; }
+    .pd-next { color:#475569; font-size:.73rem; }
+    .pd-filter { max-width:230px; min-height:38px; border-color:#e2e8f0; background:#f8fafc; }
+    .pd-compare-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:13px 20px; background:#f8fafc; border-top:1px solid #e2e8f0; }
+    .pd-compare-bar button[disabled] { opacity:.5; }
+    .pd-compare-tip { color:#64748b; font-size:.75rem; }
+    .pd-assign-select { min-width:250px; max-width:620px; flex:1; }
+    .pd-assign-warning { max-width:900px; font-size:.76rem; color:#7c2d12; border:1px solid #fed7aa; border-radius:9px; background:#fff7ed; padding:10px 12px; margin:12px 0; }
+    .pd-linker details[open] summary { margin-bottom:12px; }
+    @@media(max-width:950px) { .pd-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @@media(max-width:600px) { .pd-facts { grid-template-columns:1fr; } }
+
+    .pd-ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 9px;
+        border: 1px solid;
+        border-radius: 7px;
+        font-size: .73rem;
+        font-weight: 650;
+        line-height: 1.4;
+    }
+
+    .pd-ai-dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .pd-ai-positive {
+        color: #166534;
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+    }
+
+    .pd-ai-negative {
+        color: #b91c1c;
+        background: #fef2f2;
+        border-color: #fecaca;
+    }
+
+    .pd-ai-suspected {
+        color: #92400e;
+        background: #fffbeb;
+        border-color: #fde68a;
+    }
+
+    .pd-ai-unknown {
+        color: #475569;
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+
+    .pd-ai-detail {
+        margin-top: 5px;
+        color: #64748b;
+        font-size: .69rem;
+        line-height: 1.45;
+    }
+
+    .pd-ai-votes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 6px;
+    }
+
+    .pd-ai-votes span {
+        padding: 3px 6px;
+        border-radius: 5px;
+        font-size: .65rem;
+        font-weight: 600;
+    }
+
+    .pd-ai-vote-positive {
+        background: #f0fdf4;
+        color: #166534;
+    }
+
+    .pd-ai-vote-negative {
+        background: #fef2f2;
+        color: #b91c1c;
+    }
+
+    .pd-ai-legacy-note {
+        color: #92400e;
+        font-size: .68rem;
+        margin-top: 5px;
+        line-height: 1.5;
+    }
+
+</style>
+
+<div class="patient-detail">
+    <div class="patient-detail-head">
+        <div>
+            <h1>@L["Patients.Record"]</h1>
+            <div class="patient-detail-sub">@L["Patients.UniqueCode"] <strong>@Model.PatientCode</strong></div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Cases" asp-action="Create" asp-route-patientId="@Model.Id" class="btn btn-primary">@L["Patients.AddStudy"]</a>
+            <a asp-controller="Patients" asp-action="Index" class="btn btn-outline-secondary">@L["Patients.BackList"]</a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["ErrorMessage"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <section class="pd-card pd-padding">
+        <h2 class="pd-section">@L["Patients.Information"]</h2>
+        @if (needsReview > 0 || disagreementCount > 0)
+        {
+            <div class="alert alert-warning mb-3" role="note">
+                @if (needsReview > 0)
+                {
+                    <span><strong>@needsReview</strong> @L["Patients.ReviewCountSuffix"] </span>
+                }
+                @if (disagreementCount > 0)
+                {
+                    <span><strong>@disagreementCount</strong> @L["Patients.DisagreementCountSuffix"]</span>
+                }
+                <div class="small mt-1">@L["Patients.ClinicalDecision"]</div>
+            </div>
+        }
+        <div class="pd-facts">
+            <div><div class="pd-label">@L["Patients.Code"]</div><div class="pd-value">@Model.PatientCode</div></div>
+            <div><div class="pd-label">@L["Patients.RegistrationDate"]</div><div class="pd-value">@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</div></div>
+            <div><div class="pd-label">@L["Patients.MedicalCases"]</div><div class="pd-value">@Model.Cases.Count</div></div>
+            <div><div class="pd-label">@L["Patients.LastStudy"]</div><div class="pd-value">@(newest == null ? "Tyrimų nėra" : newest.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd"))</div></div>
+        </div>
+    </section>
+
+    <section class="pd-card">
+        <div class="pd-padding" style="padding-bottom:0">
+            <h2 class="pd-section">@L["Patients.History"]</h2>
+            <div class="pd-toolbar">
+                <span class="pd-muted">@L["Patients.SelectStudy"]</span>
+                @if (Model.Cases.Count > 0)
+                {
+                    <input id="patientCasesSearch" class="form-control" type="search"
+                           placeholder="@L["Patients.SearchStudyPlaceholder"]" aria-label="@L["Patients.SearchStudy"]" />
+                    <select id="patientCaseStatusFilter" class="form-select pd-filter" aria-label="@L["Patients.FilterStatus"]">
+                        <option value="all">@L["Patients.AllStatuses"]</option>
+                        <option value="review">@L["Patients.AwaitingReview"]</option>
+                        <option value="disagreement">@L["Patients.Disagreements"]</option>
+                        <option value="finished">@L["Patients.ApproveSubmit"]</option>
+                        <option value="without-ai">@L["Patients.NoAnalysis"]</option>
+                    </select>
+                }
+            </div>
+        </div>
+
+        @if (Model.Cases.Count == 0)
+        {
+            <div class="pd-padding"><div class="alert alert-info mb-0">@L["Patients.NoAssignedCases"]</div></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="pd-table">
+                    <thead><tr>
+                        <th>@L["Patients.Compare"]</th>
+                        <th>@L["Patients.Case"]</th>
+                        <th>@L["Patients.Title"]</th>
+                        <th>@L["Patients.Date"]</th>
+                        <th>@L["Patients.AIResult"]</th>
+                        <th>@L["Patients.Status"]</th>
+                        <th class="text-end">@L["Patients.Actions"]</th>
+                    </tr></thead>
+                    <tbody id="patientCasesBody">
+                        @foreach (var item in Model.Cases)
+                        {
+                            <tr data-search="@($"{item.Id} {item.Title} {item.AIResultText} {item.ZoneText} {item.WorkflowStatusText}".ToLowerInvariant())"
+                                data-review="@(item.NeedsDoctorReview ? "true" : "false")"
+                                data-disagreement="@(item.ModelsDisagree ? "true" : "false")"
+                                data-finished="@((item.ApprovedByDoctor || item.SubmittedToESveikata) ? "true" : "false")"
+                                data-without-ai="@(!item.HasAIAnalysis ? "true" : "false")">
+                                <td>
+                                    @if (Model.Cases.Count >= 2)
+                                    {
+                                        <input type="checkbox" class="form-check-input pd-compare-check" value="@item.Id" aria-label="@L["Patients.SelectCase", item.Id]" />
+                                    }
+                                    else
+                                    {
+                                        <span class="pd-muted">—</span>
+                                    }
+                                </td>
+                                <td class="pd-id">#@item.Id</td>
+                                <td><div class="pd-title">@item.Title</div><div class="pd-small">@item.StudyType</div></td>
+                                <td>
+                                    @item.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")
+                                    <div class="pd-small">@item.CreatedAt.ToLocalTime().ToString("HH:mm")</div>
+                                </td>
+                                <td>
+    @{
+        var votes = item.PositiveClassifierVotes;
+
+        var resultClass = "pd-ai-unknown";
+        var resultKey = "PatientAI.NotAnalyzed";
+
+        if (item.HasAIAnalysis)
+        {
+            if (item.FractureDetected == true)
+            {
+                resultClass = "pd-ai-positive";
+                resultKey = "FusionV6.State.Detected";
+            }
+            else if (item.FractureDetected == false)
+            {
+                if (item.IsFusionV6Analysis && !votes.HasValue)
+                {
+                    resultClass = "pd-ai-unknown";
+                    resultKey = "FusionV6.State.Incomplete";
+                }
+                else if (item.IsFusionV6Analysis &&
+                         votes.GetValueOrDefault() > 0)
+                {
+                    resultClass = "pd-ai-suspected";
+                    resultKey = "FusionV6.State.Suspected";
+                }
+                else
+                {
+                    resultClass = "pd-ai-negative";
+                    resultKey = "FusionV6.State.NotDetected";
+                }
+            }
+            else
+            {
+                resultKey = "FusionV6.State.Unavailable";
+            }
+        }
+    }
+
+    <span class="pd-ai-badge @resultClass">
+        <span class="pd-ai-dot" aria-hidden="true"></span>
+        @L[resultKey]
+    </span>
+
+    @if (item.HasAIAnalysis && item.FractureDetected == true)
+    {
+        <div class="pd-ai-detail">
+            @L["Patients.ZoneLabel"] @item.ZoneText
+        </div>
+    }
+
+    @if (item.IsFusionV6Analysis && votes.HasValue)
+    {
+        <div class="pd-ai-votes">
+            <span class="pd-ai-vote-positive">
+                @L["PatientAI.Detected"]: @votes.Value/8
+            </span>
+            <span class="pd-ai-vote-negative">
+                @L["PatientAI.NotDetected"]: @(8 - votes.Value)/8
+            </span>
+        </div>
+
+        @if (item.FractureDetected == false && votes.Value > 0)
+        {
+            <div class="pd-ai-detail">
+                @L["FusionV6.OriginalDecision"]:
+                @L["FusionV6.State.NotDetected"]
+            </div>
+        }
+    }
+    else if (item.IsFusionV6Analysis)
+    {
+        <div class="pd-ai-detail">
+            @L["FusionV6.IncompleteEvidence"]
+        </div>
+    }
+    else if (item.LegacyDecisionConflict)
+    {
+        <div class="pd-ai-legacy-note">
+            @L["PatientAI.LegacyDisagreement"]
+        </div>
+    }
+    else if (item.ModelsDisagree)
+    {
+        <div class="pd-ai-legacy-note">
+            @L["PatientAI.LegacyWarning"]
+        </div>
+    }
+</td>
+
+<td>
+    @if (item.SubmittedToESveikata)
+    {
+        <span class="pd-status status-esveikata">
+            @L["PatientAI.SubmittedDemo"]
+        </span>
+    }
+    else
+    {
+        <span class="pd-status @item.WorkflowStatusClass">
+            @item.WorkflowStatusText
+        </span>
+    }
+
+    @if (item.HasActionableNextStep &&
+         !string.IsNullOrWhiteSpace(item.NextStepText))
+    {
+        <div class="pd-next">
+            @L["Patients.NextStep"] @item.NextStepText
+        </div>
+    }
+</td>
+                                <td class="text-end"><a class="pd-open" asp-controller="Cases" asp-action="Details" asp-route-id="@item.Id">@L["Patients.Open"]</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.Cases.Count >= 2)
+            {
+                <form id="patientCompareForm" asp-controller="Patients" asp-action="Compare" method="get" class="pd-compare-bar">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="leftCaseId" id="compareLeftId" />
+                    <input type="hidden" name="rightCaseId" id="compareRightId" />
+                    <span class="pd-compare-tip" id="compareInfo">@L["Patients.SelectTwoNote"]</span>
+                    <button type="submit" id="compareButton" class="btn btn-outline-primary" disabled>@L["Patients.CompareTwo"]</button>
+                </form>
+            }
+        }
+        <div class="pd-linker">
+            <details>
+                <summary>@L["Patients.AssignExisting"]</summary>
+                <p class="pd-muted mb-2">@L["Patients.AssignmentWarning"] <strong>@L["Patients.DoesNotProve"]</strong> @L["Patients.SamePatient"]</p>
+                @if (Model.UnassignedCases.Count == 0)
+                {
+                    <p class="pd-muted mb-0">@L["Patients.NoUnassigned"]</p>
+                }
+                else
+                {
+                    <form asp-controller="Patients" asp-action="AssignExistingCase" asp-route-id="@Model.Id" method="post"
+                          data-confirm-message="@L["Patients.AssignmentConfirmMessage"]" onsubmit="return confirm(this.dataset.confirmMessage);">
+                        @Html.AntiForgeryToken()
+                        <div class="d-flex gap-2 flex-wrap align-items-center">
+                            <select id="unassignedCaseSelect" name="caseId" class="form-select pd-assign-select" required aria-label="Nepriskirtas tyrimas">
+                                <option value="">@L["Patients.SelectUnassigned"]</option>
+                                @foreach (var candidate in Model.UnassignedCases)
+                                {
+                                    <option value="@candidate.Id">#@candidate.Id · @candidate.Title · @candidate.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd") · @L["Patients.LegacyCode"] @candidate.OldPatientCode</option>
+                                }
+                            </select>
+                            <a id="unassignedPreviewLink" href="#" class="btn btn-outline-secondary disabled" target="_blank" rel="noopener" aria-disabled="true">@L["Patients.ViewStudy"]</a>
+                            <button type="submit" class="btn btn-outline-primary">@L["Patients.ConfirmAssignment"]</button>
+                        </div>
+                        <div class="pd-assign-warning">@L["Patients.IdentityWarning"]</div>
+                    </form>
+                }
+                <a asp-controller="Cases" asp-action="Index" asp-route-unassignedOnly="true" class="pd-muted">@L["Patients.AllUnassigned"]</a>
+            </details>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const search = document.getElementById('patientCasesSearch');
+            const filter = document.getElementById('patientCaseStatusFilter');
+            const rows = Array.from(document.querySelectorAll('#patientCasesBody tr'));
+            function refresh() {
+                const q = (search?.value || '').trim().toLocaleLowerCase();
+                const f = filter?.value || 'all';
+                rows.forEach(row => {
+                    const matchesText = (row.dataset.search || '').includes(q);
+                    const matchesFilter = f === 'all' ||
+                        (f === 'review' && row.dataset.review === 'true') ||
+                        (f === 'disagreement' && row.dataset.disagreement === 'true') ||
+                        (f === 'finished' && row.dataset.finished === 'true') ||
+                        (f === 'without-ai' && row.dataset.withoutAi === 'true');
+                    row.hidden = !(matchesText && matchesFilter);
+                });
+            }
+            search?.addEventListener('input', refresh);
+            filter?.addEventListener('change', refresh);
+
+            const boxes = Array.from(document.querySelectorAll('.pd-compare-check'));
+            const button = document.getElementById('compareButton');
+            const info = document.getElementById('compareInfo');
+            function updateComparison(changed) {
+                let selected = boxes.filter(x => x.checked);
+                if (selected.length > 2 && changed) {
+                    changed.checked = false;
+                    selected = boxes.filter(x => x.checked);
+                }
+                const left = document.getElementById('compareLeftId');
+                const right = document.getElementById('compareRightId');
+                if (left) left.value = selected[0]?.value || '';
+                if (right) right.value = selected[1]?.value || '';
+                if (button) button.disabled = selected.length !== 2;
+                if (info) info.textContent = selected.length === 2
+                    ? 'Parinkti tyrimai #' + selected[0].value + ' ir #' + selected[1].value
+                    : (@(Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Patients.ComparisonSelected"].Value)))).replace("{0}", String(selected.length));
+            }
+            boxes.forEach(box => box.addEventListener('change', () => updateComparison(box)));
+
+            const choose = document.getElementById('unassignedCaseSelect');
+            const preview = document.getElementById('unassignedPreviewLink');
+            const previewBaseUrl = '@Url.Action("Details", "Cases")';
+            function updatePreview() {
+                if (!choose || !preview) return;
+                const id = choose.value;
+                preview.href = id ? previewBaseUrl + '?id=' + encodeURIComponent(id) : '#';
+                preview.classList.toggle('disabled', !id);
+                preview.setAttribute('aria-disabled', id ? 'false' : 'true');
+            }
+            choose?.addEventListener('change', updatePreview);
+            updatePreview();
+        });
+    </script>
+}
+
