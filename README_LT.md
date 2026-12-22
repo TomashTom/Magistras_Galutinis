@@ -1,5 +1,7 @@
 # Žastikaulio lūžių analizė – Full Fusion V6
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482633.svg)](https://doi.org/10.5281/zenodo.25482633)
+
 [English](README.md) | [Lietuvių](README_LT.md)
 
 ## Projekto aprašymas
