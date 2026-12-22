@@ -53,9 +53,7 @@ if (-not $LocalPackages) {
 
 $LocalPackages = [IO.Path]::GetFullPath($LocalPackages)
 
-if (-not (Test-Path "$LocalPackages\RUNTIME_EXTRA.zip")) {
-    throw "RUNTIME_EXTRA.zip is missing."
-}
+# Missing packages are obtained from the verified Zenodo release.
 
 Write-Host "`n[1/9] PYTHON ENVIRONMENT"
 
@@ -132,6 +130,16 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "Runtime dependencies and CUDA: PASS"
 
+
+Write-Host "`n[DOWNLOAD] PREPARE VERIFIED ZENODO PACKAGES"
+
+& $VenvPython "$Root\reproduce\download_zenodo_packages.py" `
+    --group $Group `
+    --packages $LocalPackages
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Zenodo package preparation failed."
+}
 
 Write-Host "`n[3/9] RESTORE SUPPORT PACKAGE"
 

@@ -219,11 +219,14 @@ A separate clean verification database was successfully
 created using all 12 migrations, without importing patient
 records or medical cases.
 
-## Reserved Zenodo DOI
+## Published Zenodo release
 
 DOI: [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
 
-Version: 1.0.0.
+Version: 1.0.0. Access: open.
 
-The DOI has been reserved.
-The Zenodo record has not yet been published.
+Automated installation: `Setup.ps1`.
+
+Download all research archives:
+
+`python reproduce/download_zenodo_packages.py --group COMPLETE`

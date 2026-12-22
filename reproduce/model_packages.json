@@ -10,7 +10,7 @@
       "bytes": 4926863509,
       "sha256": "ba0df35c99686510c5757a20bfdecadd32918168793552ed5e1075c9473b49e7",
       "weight_sha256_verification": "PASS",
-      "download_url": null,
+      "download_url": "https://zenodo.org/api/records/25482633/files/SYSTEM.zip/content",
       "zenodo_doi": null,
       "redistribution_rights_verified": false
     },
@@ -21,7 +21,7 @@
       "bytes": 8707352180,
       "sha256": "25b94b6d65f665ab1b01d9bb3e4e35b6b046bc13fec40131dc5079b591fe958f",
       "weight_sha256_verification": "PASS",
-      "download_url": null,
+      "download_url": "https://zenodo.org/api/records/25482633/files/RESEARCH_EXTRA.zip/content",
       "zenodo_doi": null,
       "redistribution_rights_verified": false
     }

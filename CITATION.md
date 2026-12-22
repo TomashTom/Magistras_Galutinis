@@ -96,7 +96,7 @@ remain subject to their applicable original terms.
 See LICENSE, NOTICE, DATASET_LICENSES.md,
 MODEL_WEIGHT_LICENSES.md and THIRD_PARTY_LICENSES.md.
 
-## Reserved Zenodo DOI
+## Published Zenodo release
 
 DOI: 10.5281/zenodo.25482633
 
@@ -104,8 +104,12 @@ https://doi.org/10.5281/zenodo.25482633
 
 Version: 1.0.0
 
-This DOI has been reserved for the Zenodo deposit.
-The record has not yet been published.
+Publication date: 2026-12-21
 
-The final publication date and citation details
-will be confirmed after publication.
+Access: Open.
+
+### Published software citation
+
+Smolskij, T. (2026). RadiologyConsultAI - Full Fusion V6: Humerus Fracture Detection and Anatomical Localization in Radiographs Using Deep Learning and Model Fusion (Version 1.0.0)
+[Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25482633

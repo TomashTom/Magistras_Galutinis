@@ -1,0 +1,87 @@
+{
+  "doi": "10.5281/zenodo.25482633",
+  "record_id": "25482633",
+  "version": "1.0.0",
+  "publication_date": "2026-12-21",
+  "access_right": "open",
+  "status": "PUBLISHED_VERIFIED",
+  "files": [
+    {
+      "filename": "ANNOTATIONS.zip",
+      "bytes": 5532985,
+      "sha256": "e08226e2bc4f587904d51a2ab156534bcfa9503bd015db8b2324481c55dca0cf",
+      "md5": "26dad84d7905408329b3320db27a916a",
+      "download_url": "https://zenodo.org/api/records/25482633/files/ANNOTATIONS.zip/content"
+    },
+    {
+      "filename": "DATASETS_TEST.zip",
+      "bytes": 96031467,
+      "sha256": "f780b199259d6985093c840321610e4d04b82458a5441fa60229bec2cddcd664",
+      "md5": "592a87024961c789d8f6ca50f43b2b09",
+      "download_url": "https://zenodo.org/api/records/25482633/files/DATASETS_TEST.zip/content"
+    },
+    {
+      "filename": "DATASETS_TRAINING.zip",
+      "bytes": 879743805,
+      "sha256": "12367bd261ff109dff56a713c8990494667a0b7b63c307ca20726eeb1430a5fa",
+      "md5": "ca51db40ec4b4a4e49aef0ff89993aff",
+      "download_url": "https://zenodo.org/api/records/25482633/files/DATASETS_TRAINING.zip/content"
+    },
+    {
+      "filename": "REPRODUCTION_SUPPORT.zip",
+      "bytes": 20357926,
+      "sha256": "adac020e66614ca554494835072c65461accd3142af0a5138993d938e456e510",
+      "md5": "7f3353b98b59b04ec44ebde0a6c0e9aa",
+      "download_url": "https://zenodo.org/api/records/25482633/files/REPRODUCTION_SUPPORT.zip/content"
+    },
+    {
+      "filename": "RESEARCH_EXTRA.zip",
+      "bytes": 8707352180,
+      "sha256": "25b94b6d65f665ab1b01d9bb3e4e35b6b046bc13fec40131dc5079b591fe958f",
+      "md5": "0ac229d44b0fb38499582ed9db8e9c70",
+      "download_url": "https://zenodo.org/api/records/25482633/files/RESEARCH_EXTRA.zip/content"
+    },
+    {
+      "filename": "RUNTIME_EXTRA.zip",
+      "bytes": 46680,
+      "sha256": "43c9f1a64530ce734b6897abd6333aec7f723c1cf9ea550bc8c990af62656a8d",
+      "md5": "c3d5956e0cb00a82bf8435ee996b0263",
+      "download_url": "https://zenodo.org/api/records/25482633/files/RUNTIME_EXTRA.zip/content"
+    },
+    {
+      "filename": "SCIENTIFIC_RESULTS.zip",
+      "bytes": 41498868,
+      "sha256": "c3c3382dd9686310d8a0d83d95c2c208b90b53663cf49875aef554b3a6adeb87",
+      "md5": "db21c0ba9249aeaf9b6b6f32cf22b8c5",
+      "download_url": "https://zenodo.org/api/records/25482633/files/SCIENTIFIC_RESULTS.zip/content"
+    },
+    {
+      "filename": "SYSTEM.zip",
+      "bytes": 4926863509,
+      "sha256": "ba0df35c99686510c5757a20bfdecadd32918168793552ed5e1075c9473b49e7",
+      "md5": "54aae575b860ecd3afecf4d48aea69ff",
+      "download_url": "https://zenodo.org/api/records/25482633/files/SYSTEM.zip/content"
+    },
+    {
+      "filename": "final_package_manifest.json",
+      "bytes": 6561,
+      "sha256": "871416c0d26e0584c8f1a3911e055af1ad286acc680c2235525b35a13a2f44e5",
+      "md5": "380acd8a91caf4dde570877478edcd88",
+      "download_url": "https://zenodo.org/api/records/25482633/files/final_package_manifest.json/content"
+    },
+    {
+      "filename": "reproduction_support_manifest.json",
+      "bytes": 1285713,
+      "sha256": "27dbea624d01c6ef6400cab37a34b5a86f7eb5ad7ce73c3d8c1a127e5bd08009",
+      "md5": "e171bdf56997d945a35227657f4f4316",
+      "download_url": "https://zenodo.org/api/records/25482633/files/reproduction_support_manifest.json/content"
+    },
+    {
+      "filename": "zenodo_package_manifest.json",
+      "bytes": 1069,
+      "sha256": "7dad92aad414bef00cb064afa23557c82f995adf5983743dc5cee4b87da6a818",
+      "md5": "ca1234df4970c608556878251486f19a",
+      "download_url": "https://zenodo.org/api/records/25482633/files/zenodo_package_manifest.json/content"
+    }
+  ]
+}

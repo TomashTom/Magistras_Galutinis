@@ -1,9 +1,9 @@
 {
   "filename": "REPRODUCTION_SUPPORT.zip",
-  "bytes": 19580665,
-  "sha256": "aeec1b12367236c9fb5d1a665a4229bee0322bbd64ba7edcf513476465649f43",
-  "file_count": 5195,
-  "manifest_sha256": "507c1e2275ef2af8a7dad2e9860d76b8dee89575b87d63201098e9ef47e85bff",
-  "download_url": null,
+  "bytes": 20357926,
+  "sha256": "adac020e66614ca554494835072c65461accd3142af0a5138993d938e456e510",
+  "file_count": 5236,
+  "manifest_sha256": "27dbea624d01c6ef6400cab37a34b5a86f7eb5ad7ce73c3d8c1a127e5bd08009",
+  "download_url": "https://zenodo.org/api/records/25482633/files/REPRODUCTION_SUPPORT.zip/content",
   "redistribution_rights_verified": false
 }

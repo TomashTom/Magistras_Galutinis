@@ -1,0 +1,20 @@
+{
+  "status": "ZENODO_PUBLICATION_VERIFIED",
+  "doi": "10.5281/zenodo.25482633",
+  "version": "1.0.0",
+  "publication_date": "2026-12-21",
+  "access_right": "open",
+  "published_files": 11,
+  "published_bytes": 14678720763,
+  "remote_size_and_md5_matches": 11,
+  "download_links_verified": 11,
+  "full_remote_archive_download_tests": 2,
+  "support_members_checked": 5236,
+  "support_conflicts": 0,
+  "automatic_download_integrated": true,
+  "full_online_setup_verified": false,
+  "full_historical_retraining_verified": false,
+  "comprehensive_functional_validation_completed": false,
+  "clinical_validation_completed": false,
+  "redistribution_rights_independently_verified": false
+}

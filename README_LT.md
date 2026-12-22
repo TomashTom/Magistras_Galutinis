@@ -221,10 +221,14 @@ Atskiroje testavimo duomenų bazėje sėkmingai pritaikytos
 visos 12 migracijų, neimportuojant pacientų duomenų
 ar medicininių atvejų.
 
-## Rezervuotas Zenodo DOI
+## Paskelbta Zenodo publikacija
 
 DOI: [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
 
-Versija: 1.0.0.
+Versija: 1.0.0. Prieiga: viesoji.
 
-DOI rezervuotas. Zenodo publikacija dar nepaskelbta.
+Automatinis diegimas: `Setup.ps1`.
+
+Visu tyrimo archyvu atsisiuntimas:
+
+`python reproduce/download_zenodo_packages.py --group COMPLETE`

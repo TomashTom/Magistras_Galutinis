@@ -2,10 +2,13 @@
   "doi": "10.5281/zenodo.25482633",
   "doi_url": "https://doi.org/10.5281/zenodo.25482633",
   "version": "1.0.0",
-  "status": "RESERVED_NOT_PUBLISHED",
+  "status": "PUBLISHED_VERIFIED",
   "reservation_reported_by_author": true,
-  "online_registration_verified": false,
-  "publication_date": null,
-  "download_urls_verified": false,
-  "redistribution_rights_verified": false
+  "online_registration_verified": true,
+  "publication_date": "2026-12-21",
+  "download_urls_verified": true,
+  "redistribution_rights_verified": false,
+  "access_right": "open",
+  "record_url": null,
+  "file_count": 11
 }
