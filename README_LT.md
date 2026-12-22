@@ -4,7 +4,7 @@
 
 [English](README.md) | [Lietuvių](README_LT.md)
 
-**Tyrimo archyvai:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Programinė įranga:** [Versija v1.0.0](https://github.com/TomashTom/Magistras_Galutinis/releases/tag/v1.0.0)
+**Tyrimo archyvai:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Programinė įranga:** [Naujausia versija](https://github.com/TomashTom/Magistras_Galutinis/releases/latest)
 
 ## Projekto aprašymas
 

@@ -4,7 +4,7 @@
 
 [English](README.md) | [Lietuvių](README_LT.md)
 
-**Research archives:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Software:** [Release v1.0.0](https://github.com/TomashTom/Magistras_Galutinis/releases/tag/v1.0.0)
+**Research archives:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Software:** [Latest release](https://github.com/TomashTom/Magistras_Galutinis/releases/latest)
 
 ## Overview
 
