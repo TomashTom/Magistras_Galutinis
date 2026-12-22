@@ -4,7 +4,12 @@ param(
         "TEST",
         "TRAINING",
         "CLASSIFICATION",
-        "OPTIMIZATION"
+        "OPTIMIZATION",
+        "MODELS",
+        "EXPERIMENTS",
+        "SCIENTIFIC",
+        "SENSITIVITY",
+        "VERIFY"
     )]
     [string]$Mode = "METRICS",
 
@@ -69,6 +74,24 @@ Write-Host "=========================================="
 Write-Host "Mode: $Mode"
 
 switch ($Mode) {
+
+    { $_ -in @(
+        "MODELS",
+        "EXPERIMENTS",
+        "SCIENTIFIC",
+        "SENSITIVITY",
+        "VERIFY"
+    ) } {
+
+        $Arguments = @(
+            "$Repro\reproduction_extended.py",
+            "--mode", $Mode,
+            "--output", $Output
+        )
+
+        break
+    }
+
 
     "METRICS" {
 

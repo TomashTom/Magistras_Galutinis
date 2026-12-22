@@ -1,8 +1,10 @@
 # Žastikaulio lūžių analizė – Full Fusion V6
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482633.svg)](https://doi.org/10.5281/zenodo.25482633)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25482633-blue)](https://doi.org/10.5281/zenodo.25482633)
 
 [English](README.md) | [Lietuvių](README_LT.md)
+
+**Tyrimo archyvai:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Programinė įranga:** [Versija v1.0.0](https://github.com/TomashTom/Magistras_Galutinis/releases/tag/v1.0.0)
 
 ## Projekto aprašymas
 
@@ -28,14 +30,14 @@ radiologinių konsultacijų sistemą RadiologyConsultAI.
 ## Pasiūlytas metodas
 
 
-| Component | Method |
+| Komponentas | Metodas |
 |---|---|
-| Classification | MIX_B |
-| Detection | MIX_FULL_HYBRID |
-| Anatomy segmentation | MIX_E |
-| Explainable localization | CAM_A |
-| Anatomical zone fusion | Z08_FULL_EQUAL |
-| Classification threshold | 0.56 |
+| Klasifikavimas | MIX_B |
+| Detektavimas | MIX_FULL_HYBRID |
+| Anatomijos segmentavimas | MIX_E |
+| Paaiškinamas lokalizavimas | CAM_A |
+| Anatominės zonos nustatymas | Z08_FULL_EQUAL |
+| Klasifikavimo slenkstis | 0.56 |
 
 
 Dvejetainį lūžio sprendimą nustato klasifikatorių ansamblis.
@@ -74,14 +76,57 @@ TEST50 skirtas anatomijos segmentavimui vertinti.
 
 ## Greita pradžia
 
-Gavus reikalingus prognozių failus:
+### 1. Sistemos reikalavimai
 
-    python -m pip install scikit-learn==1.9.1
+- Windows operacinė sistema, Git ir PowerShell.
+- Python 3.12.
+- .NET 8 SDK.
+- SQL Server su integruota Windows autentifikacija.
+- SQLCMD ir Entity Framework CLI 8.0.22.
+- Suderinama NVIDIA vaizdo plokštė, CUDA tvarkyklė
+  ir pakankamai laisvos vietos diske.
 
-    python reproduce/recalculate_final_metrics.py --output results/recalculated_metrics
+Žr. [Sistemos diegimas](docs/lt/SYSTEM_INSTALLATION.md).
 
-Komanda perskaičiuoja diagnostines metrikas iš išsaugotų
-prognozių. Modelių inferencija nevykdoma.
+### 2. Projekto klonavimas ir diegimas
+
+PowerShell terminale vykdykite:
+
+    git clone https://github.com/TomashTom/Magistras_Galutinis.git
+    cd Magistras_Galutinis
+    .\Setup.ps1 -Group SYSTEM
+
+Diegimo skriptas skirtas automatiškai atsisiųsti
+reikalingus sistemos archyvus iš Zenodo, patikrinti
+jų vientisumą, atkurti modelių svorius ir papildomus
+artefaktus, paruošti Python aplinką, inicializuoti
+duomenų bazę ir sukompiliuoti programą.
+
+SYSTEM paketų grupės atsisiuntimo dydis yra apie 4,95 GB,
+neįskaitant programinės įrangos priklausomybių.
+
+Jau turimi patikrinti vietiniai archyvai gali būti
+naudojami pakartotinai.
+
+### 3. Sistemos paleidimas
+
+    .\Start.ps1
+
+### 4. Sistemos sustabdymas
+
+    .\Stop.ps1
+
+### 5. Diagnostinių rodiklių perskaičiavimas
+
+Diegimo metu atkūrus reikalingus prognozių failus:
+
+    .\Reproduce.ps1 -Mode METRICS
+
+Rodikliai perskaičiuojami iš išsaugotų prognozių,
+neatliekant naujos modelių inferencijos.
+
+Visas diegimas naujame kompiuteryje, naudojant tik
+iš interneto atsisiųstus failus, dar nepatikrintas.
 
 Žr. [Greita pradžia](docs/lt/QUICK_START.md).
 
@@ -119,24 +164,52 @@ Projekte išskiriami trys atkuriamumo lygiai:
 - B: vertinimo rinkinių ir eksperimentų atkūrimas.
 - C: mokymo rinkinių atkūrimas ir eksperimentų kartojimas.
 
-Vietinėje aplinkoje patikrintas duomenų rinkinių atkūrimas,
-sistemos svorių atkūrimas ir diagnostinių metrikų perskaičiavimas.
+Vietinėje aplinkoje patikrintas visų 102 unikalių
+modelių svorių ir 34 duomenų rinkinių versijų atkūrimas,
+diagnostinių rodiklių perskaičiavimas bei sistemos veikimas.
 
-Visas vykdymas iš švarios projekto kopijos ir istorinių
-modelių mokymo pakartojimas dar nepatikrinti.
+Atskira švari projekto kopija patikrinta naudojant
+vietinius archyvus, įskaitant duomenų bazės inicializavimą
+ir skaitinių rezultatų regresijos patikras.
+
+Visas diegimas vien iš interneto, tikslus kiekvienos
+istorinės mokymo aplinkos atkūrimas ir visų modelių
+pakartotinis mokymas dar nepatikrinti.
 
 ## Duomenų ir modelių prieinamumas
+
+Mokslinio tyrimo archyvai paskelbti Zenodo:
+
+**DOI:** [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
+
+Publikaciją sudaro 8 archyvai ir 3 manifestų failai,
+kurių bendras dydis yra apie 14,68 GB.
+
+| Archyvas | Turinys |
+|---|---|
+| SYSTEM.zip | 27 sistemos modelių svoriai |
+| RESEARCH_EXTRA.zip | 75 papildomi modelių svoriai |
+| RUNTIME_EXTRA.zip | Papildomi vykdymo artefaktai |
+| REPRODUCTION_SUPPORT.zip | Tyrimo atkūrimo failai |
+| DATASETS_TRAINING.zip | Mokymo ir validavimo vaizdai |
+| DATASETS_TEST.zip | Vertinimo vaizdai |
+| ANNOTATIONS.zip | Tyrimo anotacijos |
+| SCIENTIFIC_RESULTS.zip | Mokslinės lentelės ir figūros |
 
 Originaliems duomenų rinkiniams taikomos jų licencijos
 ir prieigos sąlygos.
 
-Išorinis modelių svorių bei papildomų duomenų paketų
-prieinamumas dar neužtikrintas.
+Viešas prieinamumas savaime nepatvirtina platinimo teisių.
+Visos platinimo teisės ir turinio privatumas nėra
+nepriklausomai patikrinti.
 
-Ne visos platinimo teisės patvirtintos.
+Žr. [Duomenų rinkinių licencijos](DATASET_LICENSES.md),
+[Modelių svorių licencijos](MODEL_WEIGHT_LICENSES.md)
+ir [Trečiųjų šalių licencijos](THIRD_PARTY_LICENSES.md).
 
-Vien GitHub projekto kopijos šiuo metu nepakanka
-visai inferencijai ir istoriniam modelių mokymui.
+GitHub projekto kopijoje pateikiamas programinis kodas
+ir atsisiuntimo įrankiai. Modelių inferencijai bei
+išplėstiniam tyrimo atkūrimui reikalingi Zenodo artefaktai.
 
 ## Tyrimo apribojimai
 
@@ -157,47 +230,64 @@ naudojama kaip savarankiška klinikinės diagnostikos priemonė.
 
 ## Automatinis diegimas ir tyrimų atkūrimas
 
-Projekte pateikiamos pagrindinės PowerShell komandos:
-
 | Komanda | Paskirtis |
 |---|---|
-| `./Setup.ps1 -Group SYSTEM` | Sistemos aplinkos ir modelių paruošimas |
-| `./Setup.ps1 -Group ALL` | Sistemos ir papildomų tyrimų modelių atkūrimas |
+| `./Setup.ps1 -Group SYSTEM` | Sistemos ir 27 modelių svorių paruošimas |
+| `./Setup.ps1 -Group ALL` | Visų 102 modelių svorių atkūrimas ir sistemos paruošimas |
 | `./Start.ps1` | Sistemos paleidimas |
 | `./Stop.ps1` | Tvarkingas sistemos sustabdymas |
 | `./Reproduce.ps1 -Mode METRICS` | Diagnostinių rodiklių perskaičiavimas |
 
-Papildomi atkūrimo režimai: TEST, TRAINING,
-CLASSIFICATION ir OPTIMIZATION.
+ALL grupė papildomai atkuria mokslinio tyrimo modelių
+svorius. Į aktyvią sistemos vykdymo aplinką įdiegiami
+tik sistemai reikalingi modeliai.
 
-Sistemai reikalinga Windows aplinka, Python 3.12,
-.NET SDK, SQL Server ir suderinama NVIDIA CUDA vaizdo plokštė.
+Galimi tyrimo atkūrimo režimai:
 
-Modelių paketai: SYSTEM.zip, RUNTIME_EXTRA.zip
-ir RESEARCH_EXTRA.zip. Šiuo metu jie prieinami
-vietinėje aplinkoje. Išorinis publikavimas atidėtas.
+| Režimas | Paskirtis |
+|---|---|
+| METRICS | Išsaugotų diagnostinių rodiklių perskaičiavimas |
+| TEST | Vertinimo rinkinių paruošimas |
+| TRAINING | Mokymo rinkinių artefaktų paruošimas |
+| CLASSIFICATION | Klasifikavimo artefaktų paruošimas |
+| OPTIMIZATION | Optimizavimo artefaktų pasiekimas |
+| MODELS | Modelių atkuriamumo įrodymų eksportavimas |
+| EXPERIMENTS | Eksperimentų programų nuorodų patikra |
+| SCIENTIFIC | Mokslinių artefaktų nuorodų patikra |
+| SENSITIVITY | Jautrumo analizės įrodymų eksportavimas |
+| VERIFY | Išplėstinės atkuriamumo patikros |
 
-Savarankiškos sistemos paleidimas patikrintas.
-Visas diegimas iš švarios Git kopijos,
-duomenų bazės paruošimas ir pakartotinis visų
-modelių mokymas dar nepatikrinti.
+Išplėstiniams režimams gali reikėti papildomų tyrimo artefaktų ir vietinėje aplinkoje atkurtų rezultatų katalogų.
+Šie režimai automatiškai neatlieka istorinio modelių mokymo.
 
-Diagnostiniai rodikliai perskaičiuojami naudojant
-išsaugotas prognozes, neatliekant naujos inferencijos.
-Sistema yra mokslinių tyrimų prototipas,
-kurio klinikinis tinkamumas nepatvirtintas.
+Atsisiuntus duomenų rinkinių archyvus, supakuotus rinkinius galima atkurti komanda:
 
-### Papildomas vietinis priklausomybių paketas
+    .\Restore_Datasets.ps1 -Group ALL
 
-Be modelių paketų, Setup.ps1 reikalingi
-REPRODUCTION_SUPPORT.zip ir
-reproduction_support_manifest.json failai,
-esantys vietiniame paketų kataloge.
+### Mokslinio tyrimo archyvų atsisiuntimas
 
-Pakete saugomos istorinės konfigūracijos,
-anotacijos ir tyrimų atkūrimo metaduomenys.
-Išorinis platinimas atidėtas iki privatumo
-ir platinimo teisių patikros.
+    python reproduce/download_zenodo_packages.py --group COMPLETE
+
+Atsisiuntimo įrankis naudoja paskelbtų Zenodo failų
+katalogą ir tikrina archyvų dydžius bei SHA256
+kontrolines sumas.
+
+Patikrintos visų 11 paskelbtų failų nuorodos.
+Du mažesni archyvai visiškai atsisiųsti ir patikrinti.
+Visas diegimas vien iš interneto dar neišbandytas.
+
+### Tyrimo atkūrimo paketas
+
+Setup naudoja REPRODUCTION_SUPPORT.zip ir išsamų jo
+manifestą istorinėms konfigūracijoms, anotacijoms
+bei tyrimo atkūrimo metaduomenims atkurti.
+
+Paskelbtą paketą sudaro 5 236 failai.
+Jų turinys patikrintas pagal vietinius failus.
+Neišspręstų turinio konfliktų neliko.
+
+Visas istorinis modelių permokymas, išsamus funkcinis
+testavimas ir klinikinė validacija dar neatlikti.
 
 ### SQL duomenų bazės inicializavimas
 
@@ -227,10 +317,10 @@ ar medicininių atvejų.
 
 DOI: [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
 
-Versija: 1.0.0. Prieiga: viesoji.
+Versija: 1.0.0. Prieiga: viešoji.
 
 Automatinis diegimas: `Setup.ps1`.
 
-Visu tyrimo archyvu atsisiuntimas:
+Visų tyrimo archyvų atsisiuntimas:
 
 `python reproduce/download_zenodo_packages.py --group COMPLETE`

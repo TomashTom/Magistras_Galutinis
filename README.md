@@ -1,8 +1,10 @@
 # Humerus Fracture Analysis - Full Fusion V6
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482633.svg)](https://doi.org/10.5281/zenodo.25482633)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25482633-blue)](https://doi.org/10.5281/zenodo.25482633)
 
 [English](README.md) | [Lietuvių](README_LT.md)
+
+**Research archives:** [Zenodo](https://doi.org/10.5281/zenodo.25482633) | **Software:** [Release v1.0.0](https://github.com/TomashTom/Magistras_Galutinis/releases/tag/v1.0.0)
 
 ## Overview
 
@@ -75,14 +77,55 @@ See [Detailed results](docs/en/RESULTS.md).
 
 ## Quick start
 
-After obtaining the required prediction files:
+### 1. Prerequisites
 
-    python -m pip install scikit-learn==1.9.1
+- Windows with Git and PowerShell.
+- Python 3.12.
+- .NET 8 SDK.
+- SQL Server with Windows integrated authentication.
+- SQLCMD and Entity Framework CLI 8.0.22.
+- Compatible NVIDIA GPU, CUDA driver and sufficient disk space.
 
-    python reproduce/recalculate_final_metrics.py --output results/recalculated_metrics
+See [System installation](docs/en/SYSTEM_INSTALLATION.md).
 
-This command recalculates diagnostic metrics from saved
-predictions. It does not execute model inference.
+### 2. Clone and install
+
+Run in PowerShell:
+
+    git clone https://github.com/TomashTom/Magistras_Galutinis.git
+    cd Magistras_Galutinis
+    .\Setup.ps1 -Group SYSTEM
+
+The setup script is designed to download the required
+system archives from Zenodo, verify their integrity,
+restore model weights and supporting artifacts, prepare
+the Python environment, initialize the database and build
+the application.
+
+The SYSTEM download group requires approximately 4.95 GB
+of downloads, excluding software dependencies.
+
+Existing verified local archives can be reused.
+
+### 3. Start the application
+
+    .\Start.ps1
+
+### 4. Stop the application
+
+    .\Stop.ps1
+
+### 5. Recalculate diagnostic metrics
+
+After setup has restored the required prediction files:
+
+    .\Reproduce.ps1 -Mode METRICS
+
+Metric recalculation uses saved predictions and does not
+execute new model inference.
+
+A complete installation using only internet downloads
+on a fresh machine has not yet been verified.
 
 See [Quick start](docs/en/QUICK_START.md).
 
@@ -120,24 +163,52 @@ The project distinguishes three reproduction levels:
 - B: reconstructing evaluation datasets and reproducing evaluation.
 - C: reconstructing training datasets and repeating experiments.
 
-Local verification has covered dataset reconstruction,
-system weight restoration and diagnostic metric recalculation.
+Local verification covered restoration of all 102 unique
+model weights, reconstruction of 34 dataset versions,
+diagnostic metric recalculation and system execution.
 
-Complete clean-clone execution and historical retraining
-have not yet been verified.
+A separate clean repository copy was tested using local
+archives, including database initialization and numerical
+regression checks.
+
+Complete internet-only installation, exact reconstruction
+of every historical training environment and full historical
+retraining have not been verified.
 
 ## Data and model availability
+
+Research archives are published on Zenodo:
+
+**DOI:** [10.5281/zenodo.25482633](https://doi.org/10.5281/zenodo.25482633)
+
+The publication contains 8 archives and 3 manifest files,
+approximately 14.68 GB in total.
+
+| Archive | Contents |
+|---|---|
+| SYSTEM.zip | 27 system model weights |
+| RESEARCH_EXTRA.zip | 75 additional model weights |
+| RUNTIME_EXTRA.zip | Additional runtime artifacts |
+| REPRODUCTION_SUPPORT.zip | Reproduction support files |
+| DATASETS_TRAINING.zip | Training and validation images |
+| DATASETS_TEST.zip | Evaluation images |
+| ANNOTATIONS.zip | Research annotations |
+| SCIENTIFIC_RESULTS.zip | Scientific tables and figures |
 
 Original datasets remain subject to their respective
 licenses and access conditions.
 
-External availability of pretrained weights and supplemental
-data packages has not yet been established.
+Public availability does not establish redistribution rights.
+Redistribution permissions and content privacy have not been
+independently verified in full.
 
-Redistribution permissions are not fully verified.
+See [Dataset licenses](DATASET_LICENSES.md),
+[Model weight licenses](MODEL_WEIGHT_LICENSES.md)
+and [Third-party licenses](THIRD_PARTY_LICENSES.md).
 
-A repository clone alone is currently insufficient for
-complete model inference and historical retraining.
+A repository clone contains the source code and download
+tools. Additional Zenodo artifacts are required for
+model inference and extended research reproduction.
 
 ## Research limitations
 
@@ -158,46 +229,63 @@ be used as an autonomous clinical diagnostic system.
 
 ## Automated setup and reproduction
 
-The repository provides four main PowerShell entry points:
-
 | Command | Purpose |
 |---|---|
-| `./Setup.ps1 -Group SYSTEM` | Prepare the application environment and system models |
-| `./Setup.ps1 -Group ALL` | Prepare system and additional research weights |
+| `./Setup.ps1 -Group SYSTEM` | Prepare the application and 27 system model weights |
+| `./Setup.ps1 -Group ALL` | Restore all 102 model weights and prepare the application |
 | `./Start.ps1` | Start the application |
 | `./Stop.ps1` | Gracefully stop the application |
-| `./Reproduce.ps1 -Mode METRICS` | Recalculate diagnostic metrics from saved predictions |
+| `./Reproduce.ps1 -Mode METRICS` | Recalculate diagnostic metrics |
 
-Additional reproduction modes: TEST, TRAINING,
-CLASSIFICATION and OPTIMIZATION.
+The ALL group restores the research weights in addition
+to the system weights. Only the required system models
+are installed into the active application runtime.
 
-The system requires Windows, Python 3.12,
-.NET SDK, SQL Server and a compatible NVIDIA CUDA GPU.
+Available reproduction modes:
 
-The model packages are SYSTEM.zip, RUNTIME_EXTRA.zip
-and RESEARCH_EXTRA.zip. They are currently available
-locally only. External publication remains pending.
+| Mode | Purpose |
+|---|---|
+| METRICS | Recalculate saved diagnostic metrics |
+| TEST | Prepare evaluation datasets |
+| TRAINING | Prepare training dataset artifacts |
+| CLASSIFICATION | Prepare classification artifacts |
+| OPTIMIZATION | Access optimization artifacts |
+| MODELS | Export model reproducibility evidence |
+| EXPERIMENTS | Verify experiment program references |
+| SCIENTIFIC | Verify scientific artifact references |
+| SENSITIVITY | Export sensitivity-analysis evidence |
+| VERIFY | Run extended evidence checks |
 
-A running standalone application has been verified.
-Complete installation from a fresh Git clone,
-database provisioning and full research retraining
-have not yet been verified.
+Extended modes may require additional research artifacts and locally restored result directories.
+They do not automatically repeat historical training.
 
-Metric reproduction uses saved predictions and does
-not constitute a new inference experiment.
-The application is a research prototype and has
-not been clinically validated.
+After downloading the dataset archives, restore packaged datasets with:
 
-### Required local support package
+    .\Restore_Datasets.ps1 -Group ALL
 
-In addition to model packages, Setup.ps1 requires
-REPRODUCTION_SUPPORT.zip and
-reproduction_support_manifest.json in the local
-package directory.
+### Download research archives
 
-The support archive contains historical configuration,
-annotation and reproduction metadata. Its external
-distribution is pending privacy and licensing review.
+    python reproduce/download_zenodo_packages.py --group COMPLETE
+
+The downloader uses the published Zenodo download catalog
+and checks archive sizes and SHA256 hashes.
+
+All 11 published file links were checked. Two smaller
+archives were downloaded in full and verified.
+A complete internet-only setup has not yet been tested.
+
+### Reproduction support package
+
+Setup uses REPRODUCTION_SUPPORT.zip and its detailed
+manifest to restore historical configurations, annotations
+and reproduction metadata.
+
+The published support archive contains 5,236 files.
+Its members were checked against existing local files,
+with no remaining content conflicts.
+
+Full historical retraining and comprehensive functional
+and clinical validation have not been completed.
 
 ### SQL database initialization
 

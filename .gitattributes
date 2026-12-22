@@ -3,3 +3,7 @@
 
 # Preserve exact runtime integrity bytes.
 /08_Sistema/RadiologyConsultAI/** -text
+/Reproduce.ps1 -text
+/Restore_Datasets.ps1 -text
+/reproduce/reproduction_extended.py -text
+/reproduce/restore_packaged_datasets.py -text
