@@ -154,7 +154,48 @@ def isolate_ultralytics_git_metadata():
     sys.meta_path.insert(0, IsolatedGitFinder())
 
 
+
+def selected_device():
+    config = APP / "system_runtime/device_config.json"
+    device = read_json(config)["device"] if config.exists() else "cuda:0"
+
+    require(device in ("cpu", "cuda:0"), "Invalid execution device.")
+    return device
+
+
+def verify_cpu_runtime():
+    manifest_path = SERVICE / "fusion_v7/cpu_deployment_manifest.json"
+
+    require(
+        sha256(manifest_path) == "89e614c1a9ee8b311bed764894a528ae23fed4f697d936371bc2a00ea519c68a",
+        "CPU deployment manifest mismatch."
+    )
+
+    manifest = read_json(manifest_path)
+
+    for name, expected in manifest["files"].items():
+        path = (SERVICE / name).resolve()
+
+        require(
+            path.is_relative_to(SERVICE.resolve()),
+            "External CPU runtime file."
+        )
+
+        require(
+            path.is_file() and sha256(path) == expected,
+            f"CPU runtime integrity mismatch: {name}"
+        )
+
+    print("CPU deployment integrity: PASS", flush=True)
+    return sha256(manifest_path)
+
+
 def main():
+    device = selected_device()
+
+    if device == "cpu":
+        os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+
     isolate_ultralytics_git_metadata()
 
     print("=" * 65, flush=True)
@@ -280,6 +321,7 @@ def main():
     print("Local Python environment: PASS", flush=True)
 
     v7_manifest_hash = verify_v7_runtime()
+    cpu_manifest_hash = verify_cpu_runtime() if device == "cpu" else None
 
     with socket.socket(
         socket.AF_INET,
@@ -308,6 +350,8 @@ def main():
             ),
             "guard_installed": True,
             "deployment_version": "7.0",
+            "device": device,
+            "cpu_manifest_sha256": cpu_manifest_hash,
             "deployment_manifest_sha256": v7_manifest_hash,
             "environment": environment,
             "audit_report": str(audit_path),
@@ -327,7 +371,7 @@ def main():
         import uvicorn
 
         config = uvicorn.Config(
-            app="main_v7:app",
+            app="main_v7_cpu:app" if device == "cpu" else "main_v7:app",
             host="127.0.0.1",
             port=8000,
             reload=False,

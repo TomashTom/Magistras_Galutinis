@@ -1,5 +1,34 @@
 # RadiologyConsultAI — Full Fusion V7
 
+
+## CPU and NVIDIA CUDA support (v1.2.0)
+
+NVIDIA GPU hardware is optional for Full Fusion V7.
+
+Automatic device selection:
+    .\Setup.ps1 -Group SYSTEM -Device AUTO
+
+CPU-only installation:
+    .\Setup.ps1 -Group SYSTEM -Device CPU
+
+NVIDIA CUDA installation:
+    .\Setup.ps1 -Group SYSTEM -Device CUDA
+
+Start and stop:
+    .\Start.ps1
+    .\Stop.ps1
+
+CPU operation was verified using six test images.
+All six diagnostic decisions matched the CUDA reference.
+Five scores matched exactly; maximum difference: 0.014081244.
+Full TEST1016 equivalence on CPU has not been verified.
+Published scientific reproduction results remain CUDA-based.
+Full Fusion V6 requires CUDA.
+
+The archived scientific release remains v1.1.0:
+https://doi.org/10.5281/zenodo.25829602
+
+
 [![DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25482633-blue)](https://doi.org/10.5281/zenodo.25482633)
 
 [English](README.md) | [Lietuvių](README_LT.md)

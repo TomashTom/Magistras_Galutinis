@@ -65,17 +65,31 @@ if preparation_v7.exists():
     preparation_v7.unlink()
 
 
+import os
+from start_fastapi_production_v7 import selected_device, verify_cpu_runtime
+
+device = selected_device()
+
+if device == "cpu":
+    os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+    verify_cpu_runtime()
+
 import torch
 import torchvision
 import ultralytics
 import fastapi
 import uvicorn
 
-if not torch.cuda.is_available():
+if device == "cuda:0" and not torch.cuda.is_available():
     raise RuntimeError("CUDA unavailable")
 
-if torch.ones(2, device="cuda").sum().item() != 2:
-    raise RuntimeError("CUDA verification failed")
+if device == "cpu" and torch.cuda.is_available():
+    raise RuntimeError("CPU isolation failed")
+
+if torch.ones(2, device=device).sum().item() != 2:
+    raise RuntimeError("Tensor execution verification failed")
+
+print("Selected execution device:", device)
 
 subprocess.run(
     [sys.executable, "-m", "pip", "check"],
@@ -102,8 +116,10 @@ report = {
     "environment": environment,
     "torch_version": torch.__version__,
     "cuda_version": torch.version.cuda,
-    "cuda_available": True,
-    "cuda_tensor_verified": True,
+    "device": device,
+    "cuda_available": torch.cuda.is_available(),
+    "cuda_tensor_verified": device == "cuda:0",
+    "cpu_tensor_verified": device == "cpu",
     "source": "CURRENT_LOCAL_ENVIRONMENT",
     "verified_at": datetime.now(timezone.utc).isoformat()
 }

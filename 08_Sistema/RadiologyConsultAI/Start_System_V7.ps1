@@ -20,6 +20,20 @@ $Runtime = Join-Path $App "system_runtime"
 $Logs = Join-Path $Runtime "logs"
 $StatePath = Join-Path $Runtime "system_processes.json"
 
+$RuntimeDevice = "cuda:0"
+$DeviceConfig = Join-Path $Runtime "device_config.json"
+
+if (Test-Path $DeviceConfig -PathType Leaf) {
+    $RuntimeDevice = [string](
+        (Get-Content $DeviceConfig -Raw | ConvertFrom-Json).device
+    )
+}
+
+if ($RuntimeDevice -notin @("cpu", "cuda:0")) {
+    throw "Invalid execution device."
+}
+
+
 $Stamp = Get-Date -Format "yyyyMMdd_HHmmss"
 
 $ApiProcess = $null
@@ -103,7 +117,7 @@ function Wait-Api {
 
         $Expected = @{
             status = "ok"
-            device = "cuda:0"
+            device = $RuntimeDevice
             version = "7.0"
             pipeline = "FUSION_V7_K5"
             classifier = "MIX_G"

@@ -2,6 +2,9 @@ param(
     [ValidateSet("SYSTEM", "ALL")]
     [string]$Group = "SYSTEM",
 
+    [ValidateSet("AUTO", "CPU", "CUDA")]
+    [string]$Device = "AUTO",
+
     [string]$LocalPackages = "",
 
     [string]$Python = "",
@@ -122,13 +125,51 @@ Write-Host "Python environment: PASS"
 
 Write-Host "`n[2/9] INSTALL DEPENDENCIES"
 
-& $VenvPython -m pip install `
-    -r "$Tools\requirements_gpu_locked.txt" `
-    --index-url https://download.pytorch.org/whl/cu128 `
-    --disable-pip-version-check --quiet
 
-if ($LASTEXITCODE -ne 0) {
-    throw "GPU dependency installation failed."
+$SelectedDevice = $Device
+
+if ($SelectedDevice -eq "AUTO") {
+    $Nvidia = Get-CimInstance Win32_VideoController |
+        Where-Object { $_.Name -match "NVIDIA" }
+
+    $SelectedDevice = if ($Nvidia) { "CUDA" } else { "CPU" }
+}
+
+if ($SelectedDevice -eq "CUDA") {
+
+    & $VenvPython -m pip install `
+        -r "$Tools\requirements_gpu_locked.txt" `
+        --index-url https://download.pytorch.org/whl/cu128 `
+        --disable-pip-version-check --quiet
+
+    $CudaOK = ($LASTEXITCODE -eq 0)
+
+    if ($CudaOK) {
+        & $VenvPython -c "import torch; assert torch.cuda.is_available(); assert torch.ones(2,device='cuda').sum().item()==2"
+        $CudaOK = ($LASTEXITCODE -eq 0)
+    }
+
+    if (-not $CudaOK) {
+        if ($Device -eq "AUTO") {
+            Write-Host "CUDA unavailable. Switching to CPU."
+            $SelectedDevice = "CPU"
+        }
+        else {
+            throw "CUDA installation or verification failed."
+        }
+    }
+}
+
+if ($SelectedDevice -eq "CPU") {
+
+    & $VenvPython -m pip install `
+        -r "$Tools\requirements_cpu_locked.txt" `
+        --index-url https://download.pytorch.org/whl/cpu `
+        --disable-pip-version-check --quiet
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "CPU dependency installation failed."
+    }
 }
 
 & $VenvPython -m pip install `
@@ -145,13 +186,17 @@ if ($LASTEXITCODE -ne 0) {
     throw "Dependency compatibility check failed."
 }
 
-& $VenvPython -c "import torch, torchvision, ultralytics, fastapi, uvicorn; assert torch.cuda.is_available(); assert torch.ones(2, device='cuda').sum().item() == 2"
+$RuntimeDevice = if ($SelectedDevice -eq "CPU") { "cpu" } else { "cuda:0" }
+
+& $VenvPython -c "import torch,torchvision,ultralytics,fastapi,uvicorn; assert torch.ones(2,device='$RuntimeDevice').sum().item()==2"
 
 if ($LASTEXITCODE -ne 0) {
-    throw "Runtime or CUDA verification failed."
+    throw "Runtime execution verification failed."
 }
 
-Write-Host "Runtime dependencies and CUDA: PASS"
+Write-Host "Selected device: $RuntimeDevice"
+Write-Host "Runtime dependencies: PASS"
+
 
 
 Write-Host "`n[DOWNLOAD] PREPARE VERIFIED ZENODO PACKAGES"
@@ -280,6 +325,13 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "DOTNET build: PASS"
+
+
+[ordered]@{
+    schema_version = 1
+    device = $RuntimeDevice
+} | ConvertTo-Json |
+    Set-Content (Join-Path $Runtime "device_config.json") -Encoding UTF8
 
 Write-Host "`n[9/9] INITIALIZE RUNTIME VERIFICATION"
 

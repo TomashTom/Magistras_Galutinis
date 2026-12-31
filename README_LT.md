@@ -1,5 +1,34 @@
 # RadiologyConsultAI — Full Fusion V7
 
+
+## CPU ir NVIDIA CUDA palaikymas (v1.2.0)
+
+Full Fusion V7 sistemai NVIDIA vaizdo plokštė neprivaloma.
+
+Automatinis įrenginio pasirinkimas:
+    .\Setup.ps1 -Group SYSTEM -Device AUTO
+
+Diegimas naudojant procesorių:
+    .\Setup.ps1 -Group SYSTEM -Device CPU
+
+Diegimas naudojant NVIDIA CUDA:
+    .\Setup.ps1 -Group SYSTEM -Device CUDA
+
+Sistemos paleidimas ir sustabdymas:
+    .\Start.ps1
+    .\Stop.ps1
+
+CPU režimas patikrintas naudojant šešis testavimo vaizdus.
+Visi šeši diagnostiniai sprendimai sutapo su CUDA rezultatais.
+Penki balai sutapo tiksliai, didžiausias skirtumas: 0,014081244.
+Viso TEST1016 rinkinio lygiavertiškumas CPU režimu nepatikrintas.
+Publikuoti mokslinio atkuriamumo rezultatai pagrįsti CUDA režimu.
+Full Fusion V6 reikalinga CUDA.
+
+Archyvuota mokslinio tyrimo versija išlieka v1.1.0:
+https://doi.org/10.5281/zenodo.25829602
+
+
 [![DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25482633-blue)](https://doi.org/10.5281/zenodo.25482633)
 
 [English](README.md) | [Lietuvių](README_LT.md)

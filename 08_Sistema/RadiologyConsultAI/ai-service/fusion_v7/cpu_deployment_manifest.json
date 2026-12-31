@@ -1,0 +1,14 @@
+{
+  "method": "V7_K5_ABCD_HGB",
+  "device": "cpu",
+  "feature_count": 84,
+  "threshold": 0.3,
+  "clinical_validation_completed": false,
+  "full_cpu_gpu_equivalence_verified": false,
+  "files": {
+    "main_v7_cpu.py": "922d2a91bf9de71ec2be84cf3392c544c067899702d26e79ec0e0e9b8382b5b2",
+    "fusion_v6/detector_mix_final_cpu.py": "20b02d5127083773821edc369adaedd37c1d377d48daf6bf312ddfbd342af70c",
+    "fusion_v6/detector_mix_deployment_cpu.py": "8de205abcbd9a9bb98a547282f1594afb0a9ef01c4ab478eb8a7e606f7ed1342",
+    "fusion_v7/live_pipeline_cpu.py": "2b83bf917c41aace78726639ef67ec9808b527c9af73dca3586d760bd7661da9"
+  }
+}
