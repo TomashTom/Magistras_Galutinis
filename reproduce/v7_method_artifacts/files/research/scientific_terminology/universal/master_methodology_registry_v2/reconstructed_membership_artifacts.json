@@ -1,0 +1,136 @@
+{
+  "CLASSIFICATION_V4": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V4\\membership.csv",
+      "sha256": "20f56568e55efde8c4d90e7e9b8261486d98e7f7d53523fd8f883c1d2d0b0871",
+      "size_bytes": 1608186
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V4\\train.csv",
+      "sha256": "1fb8eceb94e191c6002c565e78c81353b81457eb0ab99b2bce8de5f572fb2df1",
+      "size_bytes": 1430530
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V4\\val.csv",
+      "sha256": "6fe30f878dbd68475d9875242cb119475579e81932c192c366136c98ae2e7c33",
+      "size_bytes": 177788
+    }
+  ],
+  "CLASSIFICATION_V5": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V5\\membership.csv",
+      "sha256": "ebe104fb559e48a1b42e24719e0276d631064ebde408828d0b13a8bf069f2d0e",
+      "size_bytes": 1987995
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V5\\train.csv",
+      "sha256": "c42e446e49b71c8154d79b6d3ce8233803edf94b8007fa9a8cfe87acacd272ed",
+      "size_bytes": 1772186
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\CLASSIFICATION_V5\\val.csv",
+      "sha256": "4cbcf117c6f65058c4d5587f4151b474734ae328124bd1050ef9c209fd31afaa",
+      "size_bytes": 215941
+    }
+  ],
+  "DENSENET_BASELINE": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_BASELINE\\membership.csv",
+      "sha256": "52adba324ffa364621a5d5c398820bbdfd4eb31bd7ca535a0f1415f3ef078f5b",
+      "size_bytes": 293357
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_BASELINE\\test.csv",
+      "sha256": "30239001b2d8597a8ee374b7fd19bfde615b43bbac05afc43155c99eb88ba9c2",
+      "size_bytes": 43754
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_BASELINE\\train.csv",
+      "sha256": "7644190b57c911be608df76d1b5a3ff17e5a7ed96a5e53e4ad5fc20bd14ac531",
+      "size_bytes": 206547
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_BASELINE\\val.csv",
+      "sha256": "77391c0f45e0a7ea08f61e0fa246ab0cc5d5674efed58e0936c8906dce3eee77",
+      "size_bytes": 43320
+    }
+  ],
+  "DENSENET_MURA_BASELINE_CLEAN": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_MURA_BASELINE_CLEAN\\membership.csv",
+      "sha256": "ef1c5030c1767cde3c782dfa04886b85ce0d3398910741edf2defc6e3673e742",
+      "size_bytes": 281976
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_MURA_BASELINE_CLEAN\\test.csv",
+      "sha256": "43a41faec08740ae1c863875a8a89ed6e9844b74e37dd69899e9d8e0ad248f14",
+      "size_bytes": 42428
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_MURA_BASELINE_CLEAN\\train.csv",
+      "sha256": "878ff148ec04dccbf8c55fc800b35774dc417c9abc5feb528d302b3c948a44e4",
+      "size_bytes": 197520
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_MURA_BASELINE_CLEAN\\val.csv",
+      "sha256": "4dba717383020e0738269abfcc54587ea27983d432854787874c7a93b3ffbfd6",
+      "size_bytes": 42292
+    }
+  ],
+  "DENSENET_NEW_BASELINE": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_NEW_BASELINE\\membership.csv",
+      "sha256": "61d2fb9bb14504cf4c1a3811de5d18a9ed85bf973e150bb088d0de2b3e837458",
+      "size_bytes": 243398
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_NEW_BASELINE\\test.csv",
+      "sha256": "bb7cf9e705334a25bb63f6473d391e9183fc8cbdac99dd8437ac064f4150b4e9",
+      "size_bytes": 36528
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_NEW_BASELINE\\train.csv",
+      "sha256": "a61431706ff23dad9cfcc981228319e07d7edb24fb6f68ea935680aafb9e7f92",
+      "size_bytes": 170714
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_NEW_BASELINE\\val.csv",
+      "sha256": "fe063998189fb6a635b5ec8b3eb12ec95cbb1f94de444eac7a713dacadfbb9b3",
+      "size_bytes": 36420
+    }
+  ],
+  "DENSENET_V2": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2\\membership.csv",
+      "sha256": "3d0ed8c43d86a41074b7b1654a7966b7ad6188fb4326df01cba2ae0faebb6c1a",
+      "size_bytes": 1480007
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2\\train.csv",
+      "sha256": "058b783ebb466f70adba5c159c4ed0de36274a0278848148f57f51c58dbb6429",
+      "size_bytes": 1266615
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2\\val.csv",
+      "sha256": "a6edcbf3385d0e7e5f91f2d0250ad7c630af9bda6d06f7795d2ab8f0e158afd0",
+      "size_bytes": 213524
+    }
+  ],
+  "DENSENET_V2_FINAL": [
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2_FINAL\\membership.csv",
+      "sha256": "3e1fdaadfc44735e100727b45075b47b7d4c137a368a078f83926e5f9fd4b3a8",
+      "size_bytes": 1537153
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2_FINAL\\train.csv",
+      "sha256": "90563b2ca2bb1ea787bbf737469a625c1462443b3b5a0618187878e35376aa5b",
+      "size_bytes": 1315361
+    },
+    {
+      "path": "results\\reproducibility_verification\\classification_20261219_222034\\reconstructed\\manifests\\DENSENET_V2_FINAL\\val.csv",
+      "sha256": "25fb25a5671832c01e785aa41000c5fdac74e4ea4f0e418fd3a82138491b93a4",
+      "size_bytes": 221924
+    }
+  ]
+}

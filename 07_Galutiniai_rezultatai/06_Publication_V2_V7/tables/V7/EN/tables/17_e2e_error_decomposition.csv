@@ -1,0 +1,25 @@
+﻿dataset,method,images,CORRECT,DIAGNOSTIC_FN,DIAGNOSTIC_FP,ZONE_UNCERTAIN,ZONE_INCORRECT
+Primary test cohort of 212 images,Adaptive classifier pair fusion,212,164,32,6,0,10
+Primary test cohort of 212 images,Detector-feature L1 logistic regression,212,167,31,4,0,10
+Primary test cohort of 212 images,Classifier-detector L2 logistic regression,212,163,32,7,0,10
+Primary test cohort of 212 images,Classifier-detector-anatomy histogram gradient boosting,212,157,33,13,0,9
+Primary test cohort of 212 images,Full-feature histogram gradient boosting,212,159,32,12,0,9
+Primary test cohort of 212 images,Full-feature random forest,212,162,30,9,0,11
+Primary test cohort of 212 images,Two-classifier probability averaging ensemble,212,163,35,5,0,9
+Primary test cohort of 212 images,Full Fusion V6,212,164,33,6,0,9
+Exploratory test cohort of 289 images,Adaptive classifier pair fusion,289,202,17,58,3,9
+Exploratory test cohort of 289 images,Detector-feature L1 logistic regression,289,235,27,20,1,6
+Exploratory test cohort of 289 images,Classifier-detector L2 logistic regression,289,209,16,54,2,8
+Exploratory test cohort of 289 images,Classifier-detector-anatomy histogram gradient boosting,289,222,18,39,2,8
+Exploratory test cohort of 289 images,Full-feature histogram gradient boosting,289,219,16,44,2,8
+Exploratory test cohort of 289 images,Full-feature random forest,289,175,10,92,3,9
+Exploratory test cohort of 289 images,Two-classifier probability averaging ensemble,289,214,17,47,2,9
+Exploratory test cohort of 289 images,Full Fusion V6,289,155,13,109,3,9
+Combined TEST212 and TEST289 cohort,Adaptive classifier pair fusion,501,366,49,64,3,19
+Combined TEST212 and TEST289 cohort,Detector-feature L1 logistic regression,501,402,58,24,1,16
+Combined TEST212 and TEST289 cohort,Classifier-detector L2 logistic regression,501,372,48,61,2,18
+Combined TEST212 and TEST289 cohort,Classifier-detector-anatomy histogram gradient boosting,501,379,51,52,2,17
+Combined TEST212 and TEST289 cohort,Full-feature histogram gradient boosting,501,378,48,56,2,17
+Combined TEST212 and TEST289 cohort,Full-feature random forest,501,337,40,101,3,20
+Combined TEST212 and TEST289 cohort,Two-classifier probability averaging ensemble,501,377,52,52,2,18
+Combined TEST212 and TEST289 cohort,Full Fusion V6,501,319,46,115,3,18

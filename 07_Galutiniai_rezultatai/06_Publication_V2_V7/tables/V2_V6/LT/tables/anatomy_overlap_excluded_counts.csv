@@ -1,0 +1,5 @@
+﻿dataset,category,metric,before,after,difference,difference_pp,excluded_images
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,Atvejų skaičius,212.0,207.0,-5.0,,5.0
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,Atvejų skaičius,289.0,289.0,0.0,,0.0
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,Atvejų skaičius,515.0,509.0,-6.0,,6.0
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,Atvejų skaičius,1016.0,1005.0,-11.0,,11.0

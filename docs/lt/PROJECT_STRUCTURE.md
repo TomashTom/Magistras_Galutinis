@@ -1,3 +1,5 @@
+> **Dabartinis V7 procesas:** žr. [V7 atkūrimą](V7_REPRODUCTION.md). Toliau išsaugota istorinė V6 informacija.
+
 # Projekto struktūra
 
 ## Pagrindiniai katalogai

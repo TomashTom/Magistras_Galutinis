@@ -1,0 +1,18 @@
+﻿dataset,split,images,fracture,no_fracture,fracture_percent,unique_images,duplicate_occurrences
+DenseNet dataset V2,TRAIN,4089,2049,2040,50.11005135730007,4089,0
+DenseNet dataset V2,VALID,700,340,360,48.57142857142857,700,0
+Final DenseNet dataset V2,TRAIN,4088,2048,2040,50.09784735812133,4088,0
+Final DenseNet dataset V2,VALID,700,340,360,48.57142857142857,700,0
+Fracture classification dataset V4,TRAIN,4150,2073,2077,49.95180722891566,4150,0
+Fracture classification dataset V4,VALID,523,260,263,49.7131931166348,523,0
+Fracture classification dataset V5,TRAIN,5132,2267,2865,44.173811379579114,5132,0
+Fracture classification dataset V5,VALID,634,282,352,44.4794952681388,634,0
+Baseline DenseNet dataset,TRAIN,712,215,497,30.196629213483146,712,0
+Baseline DenseNet dataset,TEST,151,44,107,29.13907284768212,151,0
+Baseline DenseNet dataset,VALID,150,46,104,30.666666666666668,150,0
+Clean baseline DenseNet MURA dataset,TRAIN,633,168,465,26.540284360189574,633,0
+Clean baseline DenseNet MURA dataset,VALID,136,36,100,26.470588235294116,136,0
+Clean baseline DenseNet MURA dataset,TEST,136,36,100,26.470588235294116,136,0
+New baseline DenseNet dataset,TRAIN,505,166,339,32.87128712871287,505,0
+New baseline DenseNet dataset,VALID,108,36,72,33.333333333333336,108,0
+New baseline DenseNet dataset,TEST,108,36,72,33.333333333333336,108,0

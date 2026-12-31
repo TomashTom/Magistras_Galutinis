@@ -1,0 +1,21 @@
+﻿dataset,category,metric,before,after,difference,difference_pp
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,Tikslumas,0.8160377358490566,0.821256038647343,0.0052183027982863,0.5218302798286389
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,Jautrumas,0.6886792452830188,0.6886792452830188,0.0,0.0
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,Specifiškumas,0.9433962264150944,0.9603960396039604,0.016999813188866,1.6999813188866009
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,F1 rodiklis,0.7891891891891892,0.7978142076502732,0.0086250184610839,0.8625018461083989
+Pagrindinis 212 vaizdų testavimo rinkinys,diagnostic,Plotas po ROC kreive,0.8915984336062656,0.8956659816925088,0.0040675480862432,0.4067548086243211
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,Tikslumas,0.5778546712802768,0.5778546712802768,0.0,0.0
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,Jautrumas,0.7936507936507936,0.7936507936507936,0.0,0.0
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,Specifiškumas,0.5176991150442478,0.5176991150442478,0.0,0.0
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,F1 rodiklis,0.4504504504504504,0.4504504504504504,0.0,0.0
+Tiriamasis 289 vaizdų testavimo rinkinys,diagnostic,Plotas po ROC kreive,0.7330383480825958,0.7330383480825958,0.0,0.0
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,Tikslumas,0.9572815533980582,0.9587426326129664,0.0014610792149083,0.1461079214908345
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,Jautrumas,0.9215686274509804,0.924,0.0024313725490197,0.2431372549019705
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,Specifiškumas,0.9923076923076924,0.9922779922779924,-2.97000297000416e-05,-0.0029700029700041
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,F1 rodiklis,0.9552845528455284,0.9565217391304348,0.0012371862849063,0.1237186284906322
+Retrospektyvus 515 vaizdų testavimo rinkinys,diagnostic,Plotas po ROC kreive,0.9861538461538462,0.9861312741312742,-2.25720225719428e-05,-0.0022572022571942
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,Tikslumas,0.8198818897637795,0.8208955223880597,0.0010136326242802,0.1013632624280225
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,Jautrumas,0.8443396226415094,0.8448687350835322,0.0005291124420228,0.0529112442022805
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,Specifiškumas,0.8023648648648649,0.8037542662116041,0.0013894013467391,0.1389401346739149
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,F1 rodiklis,0.796440489432703,0.7972972972972973,0.0008568078645943,0.08568078645943
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",diagnostic,Plotas po ROC kreive,0.9137198814380416,0.913417286404327,-0.0003025950337146,-0.0302595033714658

@@ -1,0 +1,4 @@
+﻿dataset,images,positive,negative,fn,fp,errors,error_rate,false_negative_rate,false_positive_rate
+Pagrindinis 212 vaizdų testavimo rinkinys,212,106,106,33,6,39,0.18396226415094338,0.3113207547169811,0.05660377358490566
+Tiriamasis 289 vaizdų testavimo rinkinys,289,63,226,13,109,122,0.42214532871972316,0.20634920634920634,0.4823008849557522
+Retrospektyvus 515 vaizdų testavimo rinkinys,515,255,260,20,2,22,0.04271844660194175,0.0784313725490196,0.007692307692307693

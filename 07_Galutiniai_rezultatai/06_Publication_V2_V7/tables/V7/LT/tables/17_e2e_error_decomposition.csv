@@ -1,0 +1,25 @@
+﻿dataset,method,images,CORRECT,DIAGNOSTIC_FN,DIAGNOSTIC_FP,ZONE_UNCERTAIN,ZONE_INCORRECT
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,212,164,32,6,0,10
+Pagrindinis 212 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,212,167,31,4,0,10
+Pagrindinis 212 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,212,163,32,7,0,10
+Pagrindinis 212 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,157,33,13,0,9
+Pagrindinis 212 vaizdų testavimo rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,212,159,32,12,0,9
+Pagrindinis 212 vaizdų testavimo rinkinys,Visų keturių požymių grupių atsitiktinių miškų metodas,212,162,30,9,0,11
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,212,163,35,5,0,9
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,212,164,33,6,0,9
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,289,202,17,58,3,9
+Tiriamasis 289 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,289,235,27,20,1,6
+Tiriamasis 289 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,289,209,16,54,2,8
+Tiriamasis 289 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,222,18,39,2,8
+Tiriamasis 289 vaizdų testavimo rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,289,219,16,44,2,8
+Tiriamasis 289 vaizdų testavimo rinkinys,Visų keturių požymių grupių atsitiktinių miškų metodas,289,175,10,92,3,9
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,289,214,17,47,2,9
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,289,155,13,109,3,9
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,501,366,49,64,3,19
+Jungtinis TEST212 ir TEST289 rinkinys,Detektorių požymių L1 logistinė regresija,501,402,58,24,1,16
+Jungtinis TEST212 ir TEST289 rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,501,372,48,61,2,18
+Jungtinis TEST212 ir TEST289 rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,379,51,52,2,17
+Jungtinis TEST212 ir TEST289 rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,501,378,48,56,2,17
+Jungtinis TEST212 ir TEST289 rinkinys,Visų keturių požymių grupių atsitiktinių miškų metodas,501,337,40,101,3,20
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,501,377,52,52,2,18
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,501,319,46,115,3,18

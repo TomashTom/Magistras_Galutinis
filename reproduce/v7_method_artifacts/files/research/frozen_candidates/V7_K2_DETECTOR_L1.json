@@ -1,0 +1,39 @@
+{
+  "candidate": "V7_K2_DETECTOR_L1",
+  "type": "LEARNED",
+  "algorithm": "LOGISTIC_L1",
+  "feature_set": "B_DETECTOR",
+  "features": [
+    "det_YOLO11s_V5_C_available",
+    "det_YOLO11s_V5_C_count",
+    "det_YOLO11s_V5_C_max_score",
+    "det_YOLO11s_V5_C_top3_mean",
+    "det_YOLO26s_V5_C_available",
+    "det_YOLO26s_V5_C_count",
+    "det_YOLO26s_V5_C_max_score",
+    "det_YOLO26s_V5_C_top3_mean",
+    "det_YOLOv8s_V5_C_available",
+    "det_YOLOv8s_V5_C_count",
+    "det_YOLOv8s_V5_C_max_score",
+    "det_YOLOv8s_V5_C_top3_mean",
+    "det_FasterRCNN_V5_A_available",
+    "det_FasterRCNN_V5_A_count",
+    "det_FasterRCNN_V5_A_max_score",
+    "det_FasterRCNN_V5_A_top3_mean",
+    "det_individual_max_score",
+    "det_individual_min_score",
+    "det_individual_mean_score",
+    "det_individual_score_std",
+    "det_individual_available_count"
+  ],
+  "feature_count": 21,
+  "params": {
+    "C": 10,
+    "class_weight": "balanced"
+  },
+  "threshold": 0.5,
+  "cv_objective": 0.9621597329220684,
+  "cv_std": 0.01837644092719258,
+  "model_file": "V7_K2_DETECTOR_L1.joblib",
+  "model_sha256": "d34b20920114bd6611514482a2d9264c8c9ac8b6e4447d5e79baaf91f89c7025"
+}

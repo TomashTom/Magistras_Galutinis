@@ -1,0 +1,33 @@
+﻿scenario,method,score,rank
+Equal criterion weights,Full Fusion V6,0.7352836234309446,8
+Equal criterion weights,Two-classifier probability averaging ensemble,0.763030139915595,5
+Equal criterion weights,Adaptive classifier pair fusion,0.7598695440745563,6
+Equal criterion weights,Detector-feature L1 logistic regression,0.7690145044067079,4
+Equal criterion weights,Classifier-detector L2 logistic regression,0.7697361059646753,3
+Equal criterion weights,Classifier-detector-anatomy histogram gradient boosting,0.7704678275945636,2
+Equal criterion weights,Full-feature histogram gradient boosting,0.77504055664064,1
+Equal criterion weights,Full-feature random forest,0.7581394626897185,7
+Fracture detection safety priority,Full Fusion V6,0.7184180620429053,7
+Fracture detection safety priority,Two-classifier probability averaging ensemble,0.7223151934015933,6
+Fracture detection safety priority,Adaptive classifier pair fusion,0.7255448346864123,5
+Fracture detection safety priority,Detector-feature L1 logistic regression,0.7177283234084432,8
+Fracture detection safety priority,Classifier-detector L2 logistic regression,0.7361925234628701,3
+Fracture detection safety priority,Classifier-detector-anatomy histogram gradient boosting,0.7323534721862931,4
+Fracture detection safety priority,Full-feature histogram gradient boosting,0.741678649374653,2
+Fracture detection safety priority,Full-feature random forest,0.7433612898639773,1
+Diagnostic balance,Full Fusion V6,0.7847063929734243,8
+Diagnostic balance,Two-classifier probability averaging ensemble,0.8212714654531474,5
+Diagnostic balance,Adaptive classifier pair fusion,0.8164187270559599,6
+Diagnostic balance,Detector-feature L1 logistic regression,0.8306616195193484,1
+Diagnostic balance,Classifier-detector L2 logistic regression,0.824075586427531,4
+Diagnostic balance,Classifier-detector-anatomy histogram gradient boosting,0.8268461811991674,3
+Diagnostic balance,Full-feature histogram gradient boosting,0.8292070258580827,2
+Diagnostic balance,Full-feature random forest,0.8060629074151475,7
+Full-system performance priority,Full Fusion V6,0.7003180121376162,8
+Full-system performance priority,Two-classifier probability averaging ensemble,0.7218772249906258,6
+Full-system performance priority,Adaptive classifier pair fusion,0.7201777972432567,7
+Full-system performance priority,Detector-feature L1 logistic regression,0.7267441767363363,4
+Full-system performance priority,Classifier-detector L2 logistic regression,0.7315317245439323,2
+Full-system performance priority,Classifier-detector-anatomy histogram gradient boosting,0.7309953027699003,3
+Full-system performance priority,Full-feature histogram gradient boosting,0.7378027124555739,1
+Full-system performance priority,Full-feature random forest,0.7245388140490473,5

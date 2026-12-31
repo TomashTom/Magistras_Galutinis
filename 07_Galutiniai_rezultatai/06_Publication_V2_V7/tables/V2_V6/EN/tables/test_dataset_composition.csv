@@ -1,0 +1,8 @@
+﻿dataset,role,total,fracture,no_fracture,fracture_percent,no_fracture_percent
+Primary test cohort of 212 images,Primary,212,106,106,50.0,50.0
+Exploratory test cohort of 289 images,Exploratory,289,63,226,21.79930795847751,78.20069204152249
+Combined TEST212 and TEST289 cohort,Pooled,501,169,332,33.73253493013972,66.26746506986028
+Retrospective test cohort of 515 images,Retrospective,515,255,260,49.51456310679612,50.48543689320388
+Test cohort of 514 images,Sensitivity subset,514,254,260,49.416342412451364,50.583657587548636
+"Combined TEST212, TEST289 and TEST515 cohort",Pooled,1016,424,592,41.732283464566926,58.267716535433074
+Combined test cohort of 1015 images,Sensitivity subset,1015,423,592,41.67487684729064,58.32512315270936

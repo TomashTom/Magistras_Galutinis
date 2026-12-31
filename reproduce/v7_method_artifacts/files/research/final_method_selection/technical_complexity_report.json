@@ -1,0 +1,22 @@
+{
+  "status": "TECHNICAL_COMPLEXITY_AUDIT_COMPLETE",
+  "freeze_manifest_sha256": "d3f0f6de6e08d77f04df68b3a489289c20d96d80bfa07515f4fc699f1bdb5f87",
+  "candidate_count": 6,
+  "learned_models_benchmarked": 5,
+  "benchmark_images": 1016,
+  "single_repetitions": 100,
+  "batch_repetitions": 10,
+  "warmup_repetitions": 10,
+  "benchmark_scope": "DECISION_MODEL_ONLY",
+  "feature_generation_included": false,
+  "neural_network_inference_included": false,
+  "full_pipeline_latency_measured": false,
+  "ground_truth_used": false,
+  "model_parameters_modified": false,
+  "thresholds_modified": false,
+  "tables": {
+    "candidate_complexity.csv": "4c457d85160401c81ef7d2435c16559c2f1f857746f72413d7a295b7a0195cf6",
+    "component_timing_summary.csv": "b91fb9e2b84ca810450f7f501dd840ceca7e3a790f68a2d3873c1bf6d6a38c96",
+    "decision_model_benchmark.csv": "656fc9b23e125b88945dc4fb85dbe3a861d6e5d63d4d1006d1cd655608afc823"
+  }
+}

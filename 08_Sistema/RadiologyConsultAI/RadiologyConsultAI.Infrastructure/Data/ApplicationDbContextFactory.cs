@@ -42,6 +42,18 @@ public sealed class ApplicationDbContextFactory
                 configuration.InitialCatalog,
                 "RadiologyConsultAI_FusionV6_Clean",
                 StringComparison.OrdinalIgnoreCase
+            )
+            ||
+            string.Equals(
+                configuration.InitialCatalog,
+                "RadiologyConsultAI_FusionV7",
+                StringComparison.OrdinalIgnoreCase
+            )
+            ||
+            string.Equals(
+                configuration.InitialCatalog,
+                "RadiologyConsultAI_FusionV7_Clean",
+                StringComparison.OrdinalIgnoreCase
             );
 
         var allowedConfiguration =

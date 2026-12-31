@@ -1,0 +1,8 @@
+﻿dataset,images,tp,tn,fp,fn
+Pagrindinis 212 vaizdų testavimo rinkinys,212,73,100,6,33
+Tiriamasis 289 vaizdų testavimo rinkinys,289,50,117,109,13
+Jungtinis TEST212 ir TEST289 rinkinys,501,123,217,115,46
+Retrospektyvus 515 vaizdų testavimo rinkinys,515,235,258,2,20
+514 vaizdų testavimo rinkinys,514,234,258,2,20
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",1016,358,475,117,66
+Jungtinis 1015 vaizdų testavimo rinkinys,1015,357,475,117,66

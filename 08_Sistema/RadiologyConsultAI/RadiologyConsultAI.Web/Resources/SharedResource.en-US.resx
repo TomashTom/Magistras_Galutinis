@@ -3384,4 +3384,139 @@
   <data name="Cases.Viewer.GradCamDescription" xml:space="preserve"><value>Visualization of neural network attention regions.</value></data>
   <data name="Cases.Viewer.AnatomyTitle" xml:space="preserve"><value>Anatomical segmentation</value></data>
   <data name="Cases.Viewer.AnatomyDescription" xml:space="preserve"><value>Segmentation of anatomical regions of the humerus.</value></data>
+  <data name="FusionV7.DiagnosticScore" xml:space="preserve">
+    <value>Diagnostic score (K5)</value>
+  </data>
+  <data name="FusionV7.ScoreExplanation" xml:space="preserve">
+    <value>The AI score is not a calibrated clinical fracture probability.</value>
+  </data>
+  <data name="FusionV7.ControlScore" xml:space="preserve">
+    <value>Control classifier score (MIX_G)</value>
+  </data>
+  <data name="FusionV7.ControlThreshold" xml:space="preserve">
+    <value>Control decision threshold</value>
+  </data>
+  <data name="FusionV7.ControlExplanation" xml:space="preserve">
+    <value>Mean of two classifiers; the final decision is produced by K5.</value>
+  </data>
+  <data name="FusionV7.State.Positive" xml:space="preserve">
+    <value>AI detected fracture signs</value>
+  </data>
+  <data name="FusionV7.State.Negative" xml:space="preserve">
+    <value>AI did not detect fracture signs</value>
+  </data>
+  <data name="FusionV7.CandidateExplanation" xml:space="preserve">
+    <value>The detectors identified a candidate region, but the final K5 decision is negative. The highlighted region is not a confirmed fracture.</value>
+  </data>
+  <data name="FusionV7.IndividualExplanation" xml:space="preserve">
+    <value>Two classifier scores are used as K5 features together with detection, anatomy and Grad-CAM information.</value>
+  </data>
+  <data name="FusionV7.LegacyExplanation" xml:space="preserve">
+    <value>Individual model scores. The final V6 decision is produced by MIX_B.</value>
+  </data>
+  <data name="FusionV7.DiagnosticMethod" xml:space="preserve">
+    <value>Diagnostic method</value>
+  </data>
+  <data name="FusionV7.FeatureCount" xml:space="preserve">
+    <value>Number of diagnostic features</value>
+  </data>
+  <data name="FusionV7.Dashboard.Unanimous" xml:space="preserve"><value>Both classifiers voted the same way</value></data>
+  <data name="FusionV7.Dashboard.EqualVotes" xml:space="preserve"><value>Classifier votes evenly split: 1 / 1</value></data>
+  <data name="FusionV7.Clinical.ReviewTitle" xml:space="preserve"><value>What to review</value></data>
+  <data name="FusionV7.Clinical.PositiveLocalized" xml:space="preserve"><value>Review the possible fracture region highlighted on the radiograph.</value></data>
+  <data name="FusionV7.Clinical.PositiveNotLocalized" xml:space="preserve"><value>The AI could not localize a specific region. Review the entire radiograph.</value></data>
+  <data name="FusionV7.Clinical.NegativeLocalized" xml:space="preserve"><value>Although the final AI result is negative, a candidate region was highlighted. Review it and the entire radiograph.</value></data>
+  <data name="FusionV7.Clinical.Negative" xml:space="preserve"><value>A negative AI result does not rule out a fracture. Review the radiograph.</value></data>
+  <data name="FusionV7.Clinical.Unknown" xml:space="preserve"><value>The AI result is unavailable. Assess the radiograph independently.</value></data>
+  <data name="FusionV7.Clinical.Disagreement" xml:space="preserve"><value>AI components disagree. Careful image review is required.</value></data>
+  <data name="FusionV7.Clinical.TechnicalDetails" xml:space="preserve"><value>Detailed AI results</value></data>
+  <data name="FusionV7.Clinical.TechnicalHeading" xml:space="preserve"><value>Final decision and classifier scores</value></data>
+  <data name="FusionV7.Clinical.TechnicalEmpty" xml:space="preserve"><value>Technical results are available after a Full Fusion analysis.</value></data>
+  <data name="FusionV7.Clinical.MainScore" xml:space="preserve"><value>Overall AI score</value></data>
+  <data name="FusionV7.Clinical.AboveThreshold" xml:space="preserve"><value>The score exceeds the fracture-sign detection threshold.</value></data>
+  <data name="FusionV7.Clinical.BelowThreshold" xml:space="preserve"><value>The score is below the fracture-sign detection threshold.</value></data>
+  <data name="FusionV7.Clinical.NotProbability" xml:space="preserve"><value>This is an algorithmic score, not a clinical probability.</value></data>
+  <data name="FusionV7.Clinical.Classifiers" xml:space="preserve"><value>Classifiers</value></data>
+  <data name="FusionV7.Clinical.ClassifierSupport" xml:space="preserve"><value>Detected fracture signs</value></data>
+  <data name="FusionV7.Clinical.Detectors" xml:space="preserve"><value>Detectors</value></data>
+  <data name="FusionV7.Clinical.DetectorAgreement" xml:space="preserve"><value>Agreed with the highlighted region</value></data>
+  <data name="FusionV7.Technical.ClassifierScore" xml:space="preserve"><value>Classifier-only score (MIX_G)</value></data>
+  <data name="FusionV7.Technical.ClassifierThreshold" xml:space="preserve"><value>Classifier-only decision threshold</value></data>
+  <data name="FusionV7.Technical.ClassifierExplanation" xml:space="preserve"><value>Mean of two classifiers. It is an input feature for K5, not the final V7 decision.</value></data>
+  <data name="FusionV7.Technical.IndividualClassifiers" xml:space="preserve"><value>Individual classifiers (2 models)</value></data>
+  <data name="FusionV7.Technical.ConsensusExplanation" xml:space="preserve"><value>K5 uses classification, detection, anatomy and Grad-CAM features. Agreement does not guarantee diagnostic correctness.</value></data>
+  <data name="FusionV7.Technical.DetectorAgreement" xml:space="preserve"><value>Detectors agreeing with the selected region (IoU ≥ 0.50)</value></data>
+  <data name="FusionV7.Technical.GradcamAgreement" xml:space="preserve"><value>Strongest Grad-CAM point inside the highlighted region</value></data>
+  <data name="FusionV7.Technical.LocalizationScore" xml:space="preserve"><value>Detector ensemble localization score</value></data>
+  <data name="FusionV7.Technical.ZoneExplanation" xml:space="preserve"><value>Score for the selected humeral zone based on overlap with the anatomical zone, distance and Grad-CAM evidence (0–1). It is not zone identification accuracy. Method: Z08.</value></data>
+  <data name="FusionV7.Clinical.PositiveDisagreement" xml:space="preserve"><value>AI detected fracture signs – assessments disagree</value></data>
+  <data name="FusionV7.Clinical.Suspected" xml:space="preserve"><value>Possible fracture signs – review required</value></data>
+  <data name="FusionV7.Clinical.FinalDecision" xml:space="preserve"><value>Final V7 decision</value></data>
+  <data name="FusionV7.Clinical.FractureScorePoints" xml:space="preserve"><value>AI fracture-sign score</value></data>
+  <data name="FusionV7.Clinical.Points" xml:space="preserve"><value>points</value></data>
+  <data name="FusionV7.Clinical.PointsExplanation" xml:space="preserve"><value>Higher points indicate a stronger AI signal for possible fracture signs. Points are not a percentage fracture probability.</value></data>
+  <data name="FusionV7.Technical.DetectorExplanation" xml:space="preserve"><value>Score assigned by the detector ensemble to the marked potential fracture region (0–1). It is not a fracture probability. Method: MIX_FULL_HYBRID.</value></data>
+  <data name="FusionV7.Pro.Heading" xml:space="preserve">
+    <value>Integrated AI assessment</value>
+  </data>
+  <data name="FusionV7.Pro.Positive" xml:space="preserve">
+    <value>AI detected fracture signs</value>
+  </data>
+  <data name="FusionV7.Pro.Negative" xml:space="preserve">
+    <value>AI detected no fracture signs</value>
+  </data>
+  <data name="FusionV7.Pro.Disagreement" xml:space="preserve">
+    <value>AI model results disagree</value>
+  </data>
+  <data name="FusionV7.Pro.Incomplete" xml:space="preserve">
+    <value>Incomplete model information</value>
+  </data>
+  <data name="FusionV7.Pro.FinalDecision" xml:space="preserve">
+    <value>Integrated method decision</value>
+  </data>
+  <data name="FusionV7.Pro.Zone" xml:space="preserve">
+    <value>Preliminary fracture location</value>
+  </data>
+  <data name="FusionV7.Pro.Score" xml:space="preserve">
+    <value>Integrated AI score</value>
+  </data>
+  <data name="FusionV7.Pro.Points" xml:space="preserve">
+    <value>points</value>
+  </data>
+  <data name="FusionV7.Pro.Threshold" xml:space="preserve">
+    <value>Decision threshold</value>
+  </data>
+  <data name="FusionV7.Pro.ScoreExplanation" xml:space="preserve">
+    <value>A higher score indicates a stronger algorithmic signal of possible fracture signs. It is not a percentage probability of fracture.</value>
+  </data>
+  <data name="FusionV7.Pro.Classifiers" xml:space="preserve">
+    <value>Classifiers</value>
+  </data>
+  <data name="FusionV7.Pro.ClassifierEvidence" xml:space="preserve">
+    <value>Detected fracture signs</value>
+  </data>
+  <data name="FusionV7.Pro.Detectors" xml:space="preserve">
+    <value>Detectors</value>
+  </data>
+  <data name="FusionV7.Pro.DetectorEvidence" xml:space="preserve">
+    <value>Agreed with marked region</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewPositive" xml:space="preserve">
+    <value>Review the marked potential fracture location.</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewNegative" xml:space="preserve">
+    <value>Review the radiograph independently even if AI detected no fracture signs.</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewDisagreement" xml:space="preserve">
+    <value>Model signals disagree. Review the radiograph carefully.</value>
+  </data>
+  <data name="FusionV7.Pro.CandidateRegion" xml:space="preserve">
+    <value>Detectors marked a candidate region, but the integrated method detected no fracture signs.</value>
+  </data>
+  <data name="FusionV7.Pro.Technical" xml:space="preserve">
+    <value>Detailed AI analysis</value>
+  </data>
+  <data name="FusionV7.Pro.Review" xml:space="preserve">
+    <value>The final decision is made by the physician.</value>
+  </data>
 </root>

@@ -13,6 +13,19 @@ public class AIAnalysisResult
 
     public string? AnalysisId { get; set; }
 
+    public string? DiagnosticMethod { get; set; }
+    public double? DiagnosticScore { get; set; }
+    public double? DiagnosticThreshold { get; set; }
+    public bool? ScoreIsCalibrated { get; set; }
+
+    public double? ClassifierControlScore { get; set; }
+    public double? ClassifierControlThreshold { get; set; }
+    public bool? ClassifierControlFractureDetected { get; set; }
+
+    public int? FeatureCount { get; set; }
+    public bool? ResearchOnly { get; set; }
+    public string? SelectionType { get; set; }
+
     // Classification
 
     public bool FractureDetected { get; set; }

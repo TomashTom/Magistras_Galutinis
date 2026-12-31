@@ -635,6 +635,12 @@ public class CaseDetailsViewModel
 
     public string? ModelVersion { get; set; }
 
+    public bool IsFusionV7 =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.IsV7(ModelVersion);
+
+    public bool HasFusionDecision =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(ModelVersion);
+
     public double? ClassificationMargin { get; set; }
 
     public double? ModelDisagreementScore { get; set; }
@@ -896,8 +902,9 @@ public class CaseDetailsViewModel
     public bool IntegratedFractureDetected =>
         HasAIAnalysis &&
         (
-            DenseNetFractureDecision == true ||
-            DetectorFoundFracture
+            HasFusionDecision
+                ? FractureDetected == true
+                : DenseNetFractureDecision == true || DetectorFoundFracture
         );
 
 
@@ -906,9 +913,11 @@ public class CaseDetailsViewModel
     public bool HasDefinitiveIntegratedAIResult =>
         HasAIAnalysis &&
         (
-            IntegratedFractureDetected ||
-            (DenseNetFractureDecision == false &&
-             DetectorFractureDetected == false)
+            HasFusionDecision
+                ? FractureDetected.HasValue
+                : IntegratedFractureDetected ||
+                  (DenseNetFractureDecision == false &&
+                   DetectorFractureDetected == false)
         );
 
 

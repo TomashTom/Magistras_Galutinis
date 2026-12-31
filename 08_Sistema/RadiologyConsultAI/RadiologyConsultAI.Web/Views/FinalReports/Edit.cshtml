@@ -382,7 +382,7 @@
                     <div class="fr-v6-summary">
 
     <div class="fr-v6-version">
-        @L["Global.9502e7167e6a"]
+        @(Model.AIModelVersion ?? L["Global.9502e7167e6a"].Value)
     </div>
 
     <div class="fr-v6-decision @(Model.AIFractureDetected == true ? "positive" : Model.AIFractureDetected == false ? "negative" : "neutral")">
@@ -393,13 +393,13 @@
     <div class="fr-v6-grid">
 
         <div class="fr-v6-metric">
-            <span>@L["Global.917cd70fd0b8"]</span>
+            <span>@L[Model.IsFusionV7 ? "FusionV7.DiagnosticScore" : "Global.917cd70fd0b8"]</span>
             <strong>
                 @(Model.AIFractureProbability.HasValue
-                    ? Model.AIFractureProbability.Value.ToString("P1")
+                    ? Model.AIFractureProbability.Value.ToString(Model.IsFusionV7 ? "F6" : "P1")
                     : "—")
             </strong>
-            <small>@L["Clinical.Visible.54a2073a6581485b"]</small>
+            <small>@L[Model.IsFusionV7 ? "FusionV7.ScoreExplanation" : "Clinical.Visible.54a2073a6581485b"]</small>
         </div>
 
         <div class="fr-v6-metric">
@@ -435,14 +435,14 @@
 
     </div>
 
-    @if (Model.AIModelVersion?.StartsWith("Full Fusion V6") == true)
+    @if (Model.HasFusionDecision)
 {
     <div class="fr-v6-grid fr-v6-extra">
 
         <div class="fr-v6-metric">
             <span>@L["Global.3709d1706636"]</span>
             <strong>
-                @(Model.AIClassificationThreshold?.ToString("P1") ?? "—")
+                @(Model.AIClassificationThreshold?.ToString(Model.IsFusionV7 ? "F2" : "P1") ?? "—")
             </strong>
             <small>@L["Clinical.Visible.76eaa8b8868e9336"]</small>
         </div>

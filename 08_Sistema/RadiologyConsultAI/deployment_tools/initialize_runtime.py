@@ -59,6 +59,12 @@ preparation = TOOLS / "production_guarded_launcher_preparation.json"
 if preparation.exists():
     preparation.unlink()
 
+preparation_v7 = TOOLS / "production_guarded_launcher_preparation_v7.json"
+
+if preparation_v7.exists():
+    preparation_v7.unlink()
+
+
 import torch
 import torchvision
 import ultralytics
@@ -161,5 +167,99 @@ write_json(
         "full_system_independence_verified": False
     }
 )
+
+
+# V7 AUTOMATED RUNTIME INITIALIZATION
+
+import re
+
+v7_manifest_path = SERVICE / "fusion_v7/deployment_manifest.json"
+v7_launcher_path = TOOLS / "start_fastapi_production_v7.py"
+
+if not v7_manifest_path.is_file():
+    raise RuntimeError("V7 deployment manifest missing")
+
+if not v7_launcher_path.is_file():
+    raise RuntimeError("V7 production launcher missing")
+
+v7_manifest_hash = sha(v7_manifest_path)
+v7_manifest = read_json(v7_manifest_path)
+
+if (
+    v7_manifest["status"] != "FROZEN"
+    or v7_manifest["method"] != "V7_K5_ABCD_HGB"
+    or v7_manifest["feature_count"] != 84
+    or v7_manifest["threshold"] != 0.30
+    or v7_manifest["research_only"] is not True
+):
+    raise RuntimeError("Unexpected V7 deployment configuration")
+
+launcher_source = v7_launcher_path.read_text(encoding="utf-8-sig")
+
+expected_manifest = re.search(
+    r'sha256\(manifest_path\)\s*==\s*"([a-f0-9]{64})"',
+    launcher_source
+)
+
+if not expected_manifest:
+    raise RuntimeError("V7 launcher manifest contract missing")
+
+if expected_manifest.group(1) != v7_manifest_hash:
+    raise RuntimeError("V7 deployment manifest hash mismatch")
+
+verified = 0
+
+for name, expected in v7_manifest["files"].items():
+
+    artifact = (SERVICE / name).resolve()
+
+    if not artifact.is_relative_to(SERVICE.resolve()):
+        raise RuntimeError(f"External V7 artifact: {name}")
+
+    if not artifact.is_file():
+        raise FileNotFoundError(artifact)
+
+    if sha(artifact) != expected:
+        raise RuntimeError(f"V7 artifact hash mismatch: {name}")
+
+    verified += 1
+    print("V7 INTEGRITY PASS:", name)
+
+if verified != 9:
+    raise RuntimeError("Unexpected V7 deployment file count")
+
+# The original guard tests must have actually succeeded in
+# this environment before V7 launch preparation is created.
+
+if (
+    control["status"] != "PASS"
+    or control["tests_passed"] != 12
+    or control["actual_blocked_accesses"] != 6
+    or control["guard_sha256"] != guard_hash
+):
+    raise RuntimeError("Current runtime guard verification failed")
+
+write_json(
+    "production_guarded_launcher_preparation_v7.json",
+    {
+        "status": "PASS",
+        "production_launcher": "deployment_tools/start_fastapi_production_v7.py",
+        "production_launcher_sha256": sha(v7_launcher_path),
+        "guard_sha256": guard_hash,
+        "deployment_manifest_sha256": v7_manifest_hash,
+        "deployment_version": v7_manifest["version"],
+        "control_tests_passed": 12,
+        "deployment_files_verified": verified,
+        "source": "CURRENT_AUTOMATED_SETUP",
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "production_launcher_runtime_verified": False,
+        "full_system_independence_verified": False
+    }
+)
+
+print("V7 deployment integrity: 9/9 PASS")
+print("Current guard control tests: 12/12 PASS")
+print("V7 launcher preparation: PASS")
+
 
 print("Runtime initialization: PASS")

@@ -1,3 +1,5 @@
+> **Current V7 workflow:** see [V7 reproduction](V7_REPRODUCTION.md). Historical V6 information is preserved below.
+
 # Quick start
 
 ## 1. Obtain the project

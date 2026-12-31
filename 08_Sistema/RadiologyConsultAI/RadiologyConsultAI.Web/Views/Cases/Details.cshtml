@@ -1250,8 +1250,8 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
                     @if (!string.IsNullOrWhiteSpace(Model.BoundingBoxPath))
                     {
                         <button type="button" class="viewer-tab" data-viewer-src="@Model.BoundingBoxPath"
-                                data-viewer-title="@(Model.ModelVersion?.StartsWith("Full Fusion V6") == true ? L["Cases.Targeted.3771ec7f45566e68"].Value : L["Cases.Targeted.65eb22ce350cde6b"].Value)"
-                                data-viewer-description="@(Model.ModelVersion?.StartsWith("Full Fusion V6") == true
+                                data-viewer-title="@(Model.HasFusionDecision ? L["Cases.Targeted.3771ec7f45566e68"].Value : L["Cases.Targeted.65eb22ce350cde6b"].Value)"
+                                data-viewer-description="@(Model.HasFusionDecision
     ? Model.LocalizationAvailable == true
         ? (Model.FractureDetected == true
             ? L["FusionV6.BBox.PositiveRegion"].Value
@@ -1262,7 +1262,7 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
             + ": " + (Model.DetectionConfidence?.ToString("P1") ?? "—")
             + " · " + L["FusionV6.BBox.ScoreExplanation"].Value
             + (Model.FractureDetected == false
-                ? " " + L["FusionV6.BBox.NegativeExplanation"].Value
+                ? " " + L[Model.IsFusionV7 ? "FusionV7.CandidateExplanation" : "FusionV6.BBox.NegativeExplanation"].Value
                 : "")
         : L["FusionV6.BBox.NoLocalization"].Value
     : L["Cases.Viewer.LegacyFractureLocation"].Value)">
@@ -1353,12 +1353,12 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
                             <figcaption>
     02 · @(string.IsNullOrWhiteSpace(Model.BoundingBoxPath)
         ? L["Patients.IntegratedVisualization"].Value
-        : Model.ModelVersion?.StartsWith("Full Fusion V6") == true
+        : Model.HasFusionDecision
             ? L["FusionV6.BBox.DetectorRegion"].Value
             : L["Cases.Targeted.41eb5d31c7c30be8"].Value)
 </figcaption>
 
-@if (Model.ModelVersion?.StartsWith("Full Fusion V6") == true)
+@if (Model.HasFusionDecision)
 {
     <div class="fv6-bbox-information">
 
@@ -1386,7 +1386,7 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
             @if (Model.FractureDetected == false)
             {
                 <div class="fv6-bbox-description">
-                    @L["FusionV6.BBox.NegativeExplanation"]
+                    @L[Model.IsFusionV7 ? "FusionV7.CandidateExplanation" : "FusionV6.BBox.NegativeExplanation"]
                 </div>
             }
         }
@@ -1448,7 +1448,7 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
 
 
                 @if (Model.HasAIAnalysis &&
-                    Model.ModelVersion?.StartsWith("Full Fusion V6") == true)
+                    Model.HasFusionDecision)
                 {
                     <partial name="_FusionV6Summary" model="Model" />
                 }
@@ -2257,7 +2257,7 @@ body:has(#rcWorkstation) .app-content main{min-width:0;padding-block:8px!importa
         <h2 class="section-title">@L["Global.6ffb5e15416c"]</h2>
         <p class="rc-muted">@L["Clinical.Visible.32f5fff3b4cd0f57"]</p>
         <div id="rcTechnicalContent"></div>
-        <p id="rcTechnicalEmpty">Išsamūs V6 rodikliai pateikiami atlikus V6 analizę. Ankstesnių versijų rezultatai lieka diagnostikos skiltyje.</p>
+        <p id="rcTechnicalEmpty">@L["FusionV7.Clinical.TechnicalEmpty"]</p>
     </section>
 </div>
 
@@ -2369,7 +2369,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const tabs=Array.from(root.querySelectorAll('[data-rc-tab]'));
  const panels=Array.from(root.querySelectorAll('[data-rc-panel]'));
  const tech=document.getElementById('rcTechnicalContent');
- ['rcTechnicalMetrics','rcTechnicalConsensus','rcTechnicalDetails'].forEach(id=>{const el=document.getElementById(id);if(el)tech.append(el);});
+ ['rcTechnicalDecisionScores','rcTechnicalMetrics','rcTechnicalConsensus','rcTechnicalDetails'].forEach(id=>{const el=document.getElementById(id);if(el)tech.append(el);});
  document.getElementById('rcTechnicalEmpty').hidden=tech.children.length>0;
  const report=document.getElementById('rc-report');
  const info=document.createElement('div');info.className='rc-report-info';
@@ -2383,6 +2383,9 @@ document.addEventListener('DOMContentLoaded', function () {
  function resize(){const canvas=root.querySelector('.viewer-canvas');if(!canvas||!canvas.getClientRects().length)return;const viewer=canvas.closest('.viewer');const tools=viewer.querySelector('.doctor-visual-tools');const footer=viewer.querySelector('.viewer-footer');const reserve=(tools?.offsetHeight||0)+(footer?.offsetHeight||0)+20;root.style.setProperty('--rc-canvas-height',Math.max(280,window.innerHeight-canvas.getBoundingClientRect().top-window.scrollY-reserve)+'px');}
  function select(key,focus){if(!tabs.some(t=>t.dataset.rcTab===key))key='diagnostics';panels.forEach(p=>p.hidden=p.dataset.rcPanel!==key);tabs.forEach(t=>{const on=t.dataset.rcTab===key;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus();});if(focus)window.scrollTo(0,0);requestAnimationFrame(resize);}
  nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(tabs[n].dataset.rcTab,true);});
+ root.querySelectorAll('[data-rc-open-technical]').forEach(
+    button => button.addEventListener('click', () => select('technical', true))
+ );
  window.addEventListener('resize',resize);select('diagnostics',false);
 });
 </script>

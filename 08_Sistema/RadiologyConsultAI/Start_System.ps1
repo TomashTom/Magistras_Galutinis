@@ -1,4 +1,4 @@
-﻿param(
+param(
     [switch]$NoBrowser
 )
 
@@ -206,18 +206,32 @@ try {
 
     Write-Host "`n[2/8] DATABASE CONNECTION"
 
-    $Config = Get-Content `
-        (Join-Path $Web "appsettings.json") `
-        -Raw | ConvertFrom-Json
+    $DatabaseConfig = Join-Path $App "system_runtime\database_config.json"
 
-    $ConnectionString = `
-        $Config.ConnectionStrings.DefaultConnection
+    if (-not (Test-Path $DatabaseConfig -PathType Leaf)) {
+        throw "Run Setup.ps1 to configure the database."
+    }
+
+    $SelectedDatabase = [string](
+        (Get-Content $DatabaseConfig -Raw | ConvertFrom-Json).database
+    )
+
+    if ($SelectedDatabase -notin @(
+        "RadiologyConsultAI_FusionV6",
+        "RadiologyConsultAI_FusionV6_Clean",
+        "RadiologyConsultAI_FusionV7",
+        "RadiologyConsultAI_FusionV7_Clean"
+    )) {
+        throw "Unsupported database configuration."
+    }
+
+    $ConnectionString = "Server=.;Database=$SelectedDatabase;Trusted_Connection=True;TrustServerCertificate=True;"
 
     $Builder = New-Object `
         System.Data.SqlClient.SqlConnectionStringBuilder `
         $ConnectionString
 
-    if ($Builder.InitialCatalog -ne "RadiologyConsultAI_FusionV6") {
+    if ($Builder.InitialCatalog -ne $SelectedDatabase) {
         throw "Unexpected database name."
     }
 
@@ -235,7 +249,7 @@ try {
 
         $Database = [string]$Command.ExecuteScalar()
 
-        if ($Database -ne "RadiologyConsultAI_FusionV6") {
+        if ($Database -ne $SelectedDatabase) {
             throw "Connected to an unexpected database."
         }
 
@@ -454,6 +468,11 @@ try {
     $OldEnvironment = $env:ASPNETCORE_ENVIRONMENT
 
     try {
+        $PreviousConnection = $env:ConnectionStrings__DefaultConnection
+        $PreviousSelectedDatabase = $env:RADIOLOGYCONSULTAI_DATABASE
+
+        $env:ConnectionStrings__DefaultConnection = $ConnectionString
+        $env:RADIOLOGYCONSULTAI_DATABASE = $SelectedDatabase
         $env:ASPNETCORE_ENVIRONMENT = "Development"
 
         $WebProcess = Start-Process `
@@ -470,6 +489,8 @@ try {
             -PassThru
     }
     finally {
+        $env:ConnectionStrings__DefaultConnection = $PreviousConnection
+        $env:RADIOLOGYCONSULTAI_DATABASE = $PreviousSelectedDatabase
         $env:ASPNETCORE_ENVIRONMENT = $OldEnvironment
     }
 

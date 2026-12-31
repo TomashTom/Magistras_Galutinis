@@ -16,7 +16,7 @@ $Infrastructure = Join-Path $App `
 $Web = Join-Path $App `
     "RadiologyConsultAI.Web\RadiologyConsultAI.Web.csproj"
 
-if ($Database -notin @("RadiologyConsultAI_FusionV6", "RadiologyConsultAI_FusionV6_Clean")) {
+if ($Database -notin @("RadiologyConsultAI_FusionV6", "RadiologyConsultAI_FusionV6_Clean", "RadiologyConsultAI_FusionV7", "RadiologyConsultAI_FusionV7_Clean")) {
     throw "Invalid or unsupported database name."
 }
 

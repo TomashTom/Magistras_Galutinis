@@ -1,0 +1,5 @@
+﻿model,true_negative,false_positive,missed_fracture,detected_wrong_location,localized_iou50
+YOLOv8s,68,4,6,12,17
+YOLO11s,62,10,7,15,13
+YOLO26s,65,7,5,15,15
+Faster R-CNN,48,24,3,10,22

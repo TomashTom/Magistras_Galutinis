@@ -3384,4 +3384,139 @@
   <data name="Cases.Viewer.GradCamDescription" xml:space="preserve"><value>Neuroninio tinklo dėmesio sričių vizualizacija.</value></data>
   <data name="Cases.Viewer.AnatomyTitle" xml:space="preserve"><value>Anatomijos segmentacija</value></data>
   <data name="Cases.Viewer.AnatomyDescription" xml:space="preserve"><value>Anatominių žastikaulio sričių segmentacija.</value></data>
+  <data name="FusionV7.DiagnosticScore" xml:space="preserve">
+    <value>Diagnostinis įvertis (K5)</value>
+  </data>
+  <data name="FusionV7.ScoreExplanation" xml:space="preserve">
+    <value>DI įvertis nėra kalibruota klinikinė lūžio tikimybė.</value>
+  </data>
+  <data name="FusionV7.ControlScore" xml:space="preserve">
+    <value>Kontrolinis klasifikatorių įvertis (MIX_G)</value>
+  </data>
+  <data name="FusionV7.ControlThreshold" xml:space="preserve">
+    <value>Kontrolinis sprendimo slenkstis</value>
+  </data>
+  <data name="FusionV7.ControlExplanation" xml:space="preserve">
+    <value>Dviejų klasifikatorių vidurkis; galutinį sprendimą priima K5.</value>
+  </data>
+  <data name="FusionV7.State.Positive" xml:space="preserve">
+    <value>DI aptiko lūžio požymius</value>
+  </data>
+  <data name="FusionV7.State.Negative" xml:space="preserve">
+    <value>DI lūžio požymių neaptiko</value>
+  </data>
+  <data name="FusionV7.CandidateExplanation" xml:space="preserve">
+    <value>Detektoriai nustatė galimą lokalizaciją, tačiau galutinis K5 sprendimas neigiamas. Pažymėta sritis nėra patvirtintas lūžis.</value>
+  </data>
+  <data name="FusionV7.IndividualExplanation" xml:space="preserve">
+    <value>Dviejų klasifikatorių įverčiai naudojami kaip K5 požymiai kartu su detekcijos, anatomijos ir Grad-CAM informacija.</value>
+  </data>
+  <data name="FusionV7.LegacyExplanation" xml:space="preserve">
+    <value>Atskiri modelių įverčiai. Galutinis V6 sprendimas gaunamas naudojant MIX_B.</value>
+  </data>
+  <data name="FusionV7.DiagnosticMethod" xml:space="preserve">
+    <value>Diagnostinis metodas</value>
+  </data>
+  <data name="FusionV7.FeatureCount" xml:space="preserve">
+    <value>Diagnostinių požymių skaičius</value>
+  </data>
+  <data name="FusionV7.Dashboard.Unanimous" xml:space="preserve"><value>Abu klasifikatoriai balsavo vienodai</value></data>
+  <data name="FusionV7.Dashboard.EqualVotes" xml:space="preserve"><value>Klasifikatorių balsai pasiskirstė po lygiai: 1 / 1</value></data>
+  <data name="FusionV7.Clinical.ReviewTitle" xml:space="preserve"><value>Ką peržiūrėti</value></data>
+  <data name="FusionV7.Clinical.PositiveLocalized" xml:space="preserve"><value>Patikrinkite DI pažymėtą galimo lūžio vietą rentgenogramoje.</value></data>
+  <data name="FusionV7.Clinical.PositiveNotLocalized" xml:space="preserve"><value>DI tikslios srities nenustatė. Įvertinkite visą rentgenogramą.</value></data>
+  <data name="FusionV7.Clinical.NegativeLocalized" xml:space="preserve"><value>Nors galutinė DI išvada neigiama, pažymėta galima pakitimo sritis. Patikrinkite ją ir visą rentgenogramą.</value></data>
+  <data name="FusionV7.Clinical.Negative" xml:space="preserve"><value>Neigiamas DI rezultatas lūžio neatmeta. Įvertinkite rentgenogramą.</value></data>
+  <data name="FusionV7.Clinical.Unknown" xml:space="preserve"><value>DI išvada negauta. Rentgenogramą įvertinkite savarankiškai.</value></data>
+  <data name="FusionV7.Clinical.Disagreement" xml:space="preserve"><value>DI komponentų vertinimai nesutampa. Reikalinga atidi vaizdo peržiūra.</value></data>
+  <data name="FusionV7.Clinical.TechnicalDetails" xml:space="preserve"><value>Išsamūs DI rodikliai</value></data>
+  <data name="FusionV7.Clinical.TechnicalHeading" xml:space="preserve"><value>Galutinio sprendimo ir klasifikatorių įverčiai</value></data>
+  <data name="FusionV7.Clinical.TechnicalEmpty" xml:space="preserve"><value>Techniniai rodikliai pateikiami atlikus Full Fusion analizę.</value></data>
+  <data name="FusionV7.Clinical.MainScore" xml:space="preserve"><value>Bendras DI įvertis</value></data>
+  <data name="FusionV7.Clinical.AboveThreshold" xml:space="preserve"><value>Įvertis viršija lūžio požymių aptikimo ribą.</value></data>
+  <data name="FusionV7.Clinical.BelowThreshold" xml:space="preserve"><value>Įvertis nesiekia lūžio požymių aptikimo ribos.</value></data>
+  <data name="FusionV7.Clinical.NotProbability" xml:space="preserve"><value>Tai algoritmo įvertis, o ne klinikinė tikimybė.</value></data>
+  <data name="FusionV7.Clinical.Classifiers" xml:space="preserve"><value>Klasifikatoriai</value></data>
+  <data name="FusionV7.Clinical.ClassifierSupport" xml:space="preserve"><value>Aptiko lūžio požymius</value></data>
+  <data name="FusionV7.Clinical.Detectors" xml:space="preserve"><value>Detektoriai</value></data>
+  <data name="FusionV7.Clinical.DetectorAgreement" xml:space="preserve"><value>Sutapo su pažymėta sritimi</value></data>
+  <data name="FusionV7.Technical.ClassifierScore" xml:space="preserve"><value>Tik klasifikatorių įvertis (MIX_G)</value></data>
+  <data name="FusionV7.Technical.ClassifierThreshold" xml:space="preserve"><value>Tik klasifikatorių sprendimo riba</value></data>
+  <data name="FusionV7.Technical.ClassifierExplanation" xml:space="preserve"><value>Dviejų klasifikatorių vidurkis. Tai pagalbinis K5 požymis, o ne galutinis V7 sprendimas.</value></data>
+  <data name="FusionV7.Technical.IndividualClassifiers" xml:space="preserve"><value>Individualūs klasifikatoriai (2 modeliai)</value></data>
+  <data name="FusionV7.Technical.ConsensusExplanation" xml:space="preserve"><value>K5 sprendimui naudojami klasifikavimo, detekcijos, anatomijos ir Grad-CAM požymiai. Komponentų sutarimas negarantuoja teisingos diagnozės.</value></data>
+  <data name="FusionV7.Technical.DetectorAgreement" xml:space="preserve"><value>Detektoriai, sutapę su pasirinkta sritimi (IoU ≥ 0,50)</value></data>
+  <data name="FusionV7.Technical.GradcamAgreement" xml:space="preserve"><value>Stipriausias Grad-CAM taškas pažymėtoje srityje</value></data>
+  <data name="FusionV7.Technical.LocalizationScore" xml:space="preserve"><value>Detektorių ansamblio lokalizacijos įvertis</value></data>
+  <data name="FusionV7.Technical.ZoneExplanation" xml:space="preserve"><value>Pasirinktos žastikaulio zonos atitikties balas pagal pažymėtos srities persidengimą su anatomine zona, atstumą ir Grad-CAM signalą (0–1). Tai nėra zonos nustatymo tikslumas. Metodas: Z08.</value></data>
+  <data name="FusionV7.Clinical.PositiveDisagreement" xml:space="preserve"><value>DI aptiko lūžio požymius – vertinimai nesutampa</value></data>
+  <data name="FusionV7.Clinical.Suspected" xml:space="preserve"><value>Įtariami lūžio požymiai – būtina peržiūra</value></data>
+  <data name="FusionV7.Clinical.FinalDecision" xml:space="preserve"><value>Galutinė V7 išvada</value></data>
+  <data name="FusionV7.Clinical.FractureScorePoints" xml:space="preserve"><value>DI lūžio požymių įvertis</value></data>
+  <data name="FusionV7.Clinical.Points" xml:space="preserve"><value>balų</value></data>
+  <data name="FusionV7.Clinical.PointsExplanation" xml:space="preserve"><value>Kuo daugiau balų, tuo stipresnis DI signalas apie galimus lūžio požymius. Balai nėra lūžio tikimybė procentais.</value></data>
+  <data name="FusionV7.Technical.DetectorExplanation" xml:space="preserve"><value>Pažymėtai galimo lūžio sričiai detektorių ansamblio suteiktas balas (0–1). Tai nėra lūžio tikimybė. Metodas: MIX_FULL_HYBRID.</value></data>
+  <data name="FusionV7.Pro.Heading" xml:space="preserve">
+    <value>Integruotas DI sprendimas</value>
+  </data>
+  <data name="FusionV7.Pro.Positive" xml:space="preserve">
+    <value>DI aptiko lūžio požymius</value>
+  </data>
+  <data name="FusionV7.Pro.Negative" xml:space="preserve">
+    <value>DI lūžio požymių neaptiko</value>
+  </data>
+  <data name="FusionV7.Pro.Disagreement" xml:space="preserve">
+    <value>DI modelių rezultatai nesutampa</value>
+  </data>
+  <data name="FusionV7.Pro.Incomplete" xml:space="preserve">
+    <value>Nepakanka modelių informacijos</value>
+  </data>
+  <data name="FusionV7.Pro.FinalDecision" xml:space="preserve">
+    <value>Integruoto metodo sprendimas</value>
+  </data>
+  <data name="FusionV7.Pro.Zone" xml:space="preserve">
+    <value>Preliminari lūžio vieta</value>
+  </data>
+  <data name="FusionV7.Pro.Score" xml:space="preserve">
+    <value>Integruotas DI įvertis</value>
+  </data>
+  <data name="FusionV7.Pro.Points" xml:space="preserve">
+    <value>balų</value>
+  </data>
+  <data name="FusionV7.Pro.Threshold" xml:space="preserve">
+    <value>Sprendimo riba</value>
+  </data>
+  <data name="FusionV7.Pro.ScoreExplanation" xml:space="preserve">
+    <value>Didesnis balų skaičius reiškia stipresnį algoritmo signalą apie galimus lūžio požymius. Tai nėra lūžio tikimybė procentais.</value>
+  </data>
+  <data name="FusionV7.Pro.Classifiers" xml:space="preserve">
+    <value>Klasifikatoriai</value>
+  </data>
+  <data name="FusionV7.Pro.ClassifierEvidence" xml:space="preserve">
+    <value>Aptiko lūžio požymius</value>
+  </data>
+  <data name="FusionV7.Pro.Detectors" xml:space="preserve">
+    <value>Detektoriai</value>
+  </data>
+  <data name="FusionV7.Pro.DetectorEvidence" xml:space="preserve">
+    <value>Sutapo su pažymėta sritimi</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewPositive" xml:space="preserve">
+    <value>Peržiūrėkite pažymėtą galimo lūžio vietą rentgenogramoje.</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewNegative" xml:space="preserve">
+    <value>Įvertinkite rentgenogramą savarankiškai, net jei DI lūžio požymių neaptiko.</value>
+  </data>
+  <data name="FusionV7.Pro.ReviewDisagreement" xml:space="preserve">
+    <value>Modelių signalai nesutampa. Atidžiai peržiūrėkite rentgenogramą.</value>
+  </data>
+  <data name="FusionV7.Pro.CandidateRegion" xml:space="preserve">
+    <value>Detektoriai pažymėjo kandidatę sritį, tačiau integruotas metodas lūžio požymių neaptiko.</value>
+  </data>
+  <data name="FusionV7.Pro.Technical" xml:space="preserve">
+    <value>Išsami DI analizė</value>
+  </data>
+  <data name="FusionV7.Pro.Review" xml:space="preserve">
+    <value>Galutinį sprendimą priima gydytojas.</value>
+  </data>
 </root>

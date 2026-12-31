@@ -1,0 +1,13 @@
+{
+  "candidate": "V7_K1_ADAPTIVE",
+  "type": "MATHEMATICAL",
+  "features": [
+    "cls_V5_ConvNeXtTiny",
+    "cls_V5_EfficientNetV2S"
+  ],
+  "alpha": 0.5,
+  "direction": 1,
+  "threshold": 0.65,
+  "cv_objective": 0.9646634180018147,
+  "cv_std": 0.004895223343015114
+}

@@ -60,6 +60,8 @@
 
 @{
     var data = ReadDetails(Model.FusionDetailsJson);
+    var isV7 = Model.IsFusionV7;
+    var expectedClassifierCount = isV7 ? 2 : 8;
 
     var classifiers = Field(
         data, "individualClassifierProbabilities");
@@ -98,21 +100,44 @@
     }
 
     var completeClassifierEvidence =
-        validClassifierCount == 8;
+        validClassifierCount == expectedClassifierCount;
 
     var suspected =
+        !isV7 &&
         definitive &&
         !positive &&
         completeClassifierEvidence &&
         positiveClassifierVotes > 0;
 
     var incompleteEvidence =
+        !isV7 &&
         definitive &&
         !positive &&
         !completeClassifierEvidence;
 
+    var controlScore = Number(data, "classifierControlScore");
+    var controlThreshold = Number(data, "classifierControlThreshold");
+
+    var v7ReviewState =
+        isV7 && definitive &&
+        (
+            (completeClassifierEvidence &&
+                (
+                    (positiveClassifierVotes > 0 &&
+                     positiveClassifierVotes < expectedClassifierCount) ||
+                    (!positive && positiveClassifierVotes > 0) ||
+                    (positive && positiveClassifierVotes == 0)
+                )
+            ) ||
+            (controlScore.HasValue &&
+             controlThreshold.HasValue &&
+             (controlScore.Value >= controlThreshold.Value) != positive)
+        );
+
     var displayStateClass =
-        !definitive || incompleteEvidence
+        v7ReviewState
+            ? "fv6-result-suspected"
+            : !definitive || incompleteEvidence
             ? "fv6-result-unknown"
             : positive
                 ? "fv6-result-positive"
@@ -121,15 +146,19 @@
                     : "fv6-result-negative";
 
     var displayStateKey =
-        !definitive
+        v7ReviewState
+            ? (positive
+                ? "FusionV7.Clinical.PositiveDisagreement"
+                : "FusionV7.Clinical.Suspected")
+            : !definitive
             ? "FusionV6.State.Unavailable"
             : positive
-                ? "FusionV6.State.Detected"
+                ? (isV7 ? "FusionV7.State.Positive" : "FusionV6.State.Detected")
                 : incompleteEvidence
                     ? "FusionV6.State.Incomplete"
                     : suspected
                         ? "FusionV6.State.Suspected"
-                        : "FusionV6.State.NotDetected";
+                        : (isV7 ? "FusionV7.State.Negative" : "FusionV6.State.NotDetected");
 
     var support = Number(detector, "support50_count");
 
@@ -620,17 +649,788 @@
         overflow-wrap: anywhere;
     }
 
+
+    .fv7-clinical-dashboard.fv6-result-positive {
+        --fv6-accent: #15803d;
+        --fv6-tint: #f0fdf4;
+        --fv6-border: #bbf7d0;
+    }
+
+    .fv7-clinical-dashboard.fv6-result-negative {
+        --fv6-accent: #b91c1c;
+        --fv6-tint: #fef2f2;
+        --fv6-border: #fecaca;
+    }
+
+    .fv7-clinical-body {
+        padding: 15px;
+        color: #23364a;
+    }
+
+    .fv7-clinical-field {
+        background: #f4f7fa;
+        border: 1px solid #e0e7ef;
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+
+    .fv7-clinical-field span {
+        font-size: .79rem;
+        color: #52647a;
+    }
+
+    .fv7-clinical-field strong {
+        color: #17283e;
+        font-size: 1.15rem;
+    }
+
+    .fv7-review-guidance strong {
+        font-size: .85rem;
+        color: #23364a;
+    }
+
+    .fv7-review-guidance p {
+        font-size: .85rem;
+        line-height: 1.6;
+        color: #46596d;
+        margin: 6px 0 12px;
+    }
+
+    .fv7-evidence-warning {
+        background: #fff6e3;
+        border: 1px solid #edd5a6;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: .79rem;
+        color: #834d14;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    .fv7-technical-button {
+        width: 100%;
+        background: #f1f5f9;
+        border: 1px solid #dae3ed;
+        border-radius: 8px;
+        color: #34516e;
+        padding: 9px 10px;
+        font-weight: 600;
+        font-size: .79rem;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .fv7-technical-button:hover {
+        background: #e6eef7;
+    }
+
+    #rcTechnicalDecisionScores {
+        --fv6-accent: #345b8c;
+        border: 1px solid #dce5ee;
+        border-radius: 12px;
+        background: #fff;
+        max-width: 720px;
+    }
+
+    #rcTechnicalDecisionScores .fv6-vote-indicators {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fv7-technical-heading {
+        font-size: 1rem;
+        color: #23364a;
+        margin: 0 0 16px;
+    }
+
+    .fv7-primary-score {
+        margin-bottom: 15px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #e5eaf0;
+    }
+
+    .fv7-primary-score-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: #536578;
+        font-size: .79rem;
+    }
+
+    .fv7-primary-score-header strong {
+        color: #17283e;
+        font-size: 1.5rem;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fv7-primary-score-header strong small {
+        color: #94a3b8;
+        font-size: .7rem;
+    }
+
+    .fv7-score-scale {
+        display: flex;
+        justify-content: space-between;
+        color: #64748b;
+        font-size: .67rem;
+    }
+
+    .fv7-score-note {
+        display: block;
+        color: #64748b;
+        font-size: .72rem;
+        line-height: 1.45;
+        margin: 6px 0 0;
+    }
+
+    .fv7-evidence-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0 0 15px;
+    }
+
+    .fv7-evidence-card {
+        background: #f8fafc;
+        border: 1px solid #dfe7ef;
+        border-radius: 9px;
+        padding: 11px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .fv7-evidence-card span {
+        font-weight: 600;
+        color: #536578;
+        font-size: .72rem;
+    }
+
+    .fv7-evidence-card strong {
+        font-size: 1.25rem;
+        color: #203c56;
+        font-weight: 750;
+    }
+
+    .fv7-evidence-card small {
+        font-size: .69rem;
+        line-height: 1.35;
+        color: #607387;
+    }
+
+    .fv7-evidence-positive {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+    }
+
+    .fv7-evidence-positive strong {
+        color: #15803d;
+    }
+
+    .fv7-evidence-negative {
+        background: #fef2f2;
+        border-color: #fecaca;
+    }
+
+    .fv7-evidence-negative strong {
+        color: #b91c1c;
+    }
+
+    .fv7-evidence-mixed {
+        background: #fffbeb;
+        border-color: #fde68a;
+    }
+
+    .fv7-evidence-mixed strong {
+        color: #b45309;
+    }
+
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores) {
+        grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
+        align-items: start;
+        gap: 14px;
+    }
+
+    #rcWorkstation #rcTechnicalDecisionScores {
+        grid-column: 1;
+        grid-row: span 2;
+        max-width: none;
+    }
+
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+    #rcTechnicalMetrics {
+        grid-column: 2;
+    }
+
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+    #rcTechnicalConsensus {
+        grid-column: 2;
+        margin-top: 0;
+    }
+
+    #rcWorkstation #rcTechnicalDetails {
+        grid-column: 1 / -1;
+    }
+
+    @@media(max-width: 1000px) {
+        #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores) {
+            grid-template-columns: 1fr;
+        }
+
+        #rcWorkstation #rcTechnicalDecisionScores,
+        #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+        #rcTechnicalMetrics,
+        #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+        #rcTechnicalConsensus {
+            grid-column: 1;
+            grid-row: auto;
+        }
+    }
 </style>
 
 <span class="fv6-version">
     @(Model.ModelVersion ?? "Full Fusion V6.0")
 </span>
 
-<p class="v3-meaning-head">
+<p class="v3-meaning-head @(isV7 ? "rc-v7-legacy-dashboard" : "")">
     @L["VisibleUI.a4c98431b2cadfab"]
 </p>
 
-<div class="fv6-dashboard @displayStateClass">
+
+<style>
+.rc-v7-legacy-dashboard {
+    display:none !important;
+}
+
+.rc-v7-pro-card {
+    --accent:#64748b;
+    --tint:#f1f5f9;
+    --border:#dce4ec;
+
+    color:#17283b !important;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    margin:10px 0 14px;
+    box-shadow:0 6px 20px rgba(15,35,55,.06);
+    font-size:.84rem;
+}
+
+.rc-v7-pro-card.is-positive {
+    --accent:#16804b;
+    --tint:#eefbf3;
+    --border:#c4e6d2;
+}
+
+.rc-v7-pro-card.is-negative {
+    --accent:#b63740;
+    --tint:#fff2f3;
+    --border:#f0c9cd;
+}
+
+.rc-v7-pro-card.is-disagreement {
+    --accent:#a36112;
+    --tint:#fff8e9;
+    --border:#eed6a6;
+}
+
+.rc-v7-pro-top {
+    padding:17px 15px;
+    background:var(--tint);
+    border-bottom:1px solid var(--border);
+}
+
+.rc-v7-pro-topline {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.rc-v7-pro-icon {
+    width:35px;
+    height:35px;
+    flex:0 0 35px;
+    display:grid;
+    place-items:center;
+    background:var(--accent);
+    color:white;
+    font-size:1.35rem;
+    font-weight:700;
+    border-radius:11px;
+}
+
+.rc-v7-pro-eyebrow {
+    font-size:.68rem;
+    color:#526476;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.rc-v7-pro-title {
+    color:var(--accent);
+    font-size:1.02rem;
+    font-weight:750;
+    line-height:1.45;
+}
+
+.rc-v7-pro-final {
+    font-size:.75rem;
+    line-height:1.5;
+    margin-top:12px;
+    color:#475569;
+}
+
+.rc-v7-pro-body {
+    padding:15px;
+    display:grid;
+    gap:15px;
+}
+
+.rc-v7-pro-label {
+    color:#52647a;
+    font-size:.74rem;
+    font-weight:550;
+}
+
+.rc-v7-pro-zone {
+    padding:12px 14px;
+    background:#f3f6fa;
+    border:1px solid #e3eaf1;
+    border-radius:11px;
+}
+
+.rc-v7-pro-zone strong {
+    display:block;
+    font-size:1.13rem;
+    color:#14283d;
+    margin-top:5px;
+}
+
+.rc-v7-pro-scorehead {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.rc-v7-pro-scorevalue {
+    white-space:nowrap;
+    color:#14283d;
+    font-weight:750;
+    font-size:1.65rem;
+    letter-spacing:-.05em;
+    font-variant-numeric:tabular-nums;
+}
+
+.rc-v7-pro-scorevalue small {
+    font-size:.65rem;
+    color:#64748b;
+    letter-spacing:0;
+    font-weight:500;
+}
+
+.rc-v7-pro-gauge {
+    position:relative;
+    height:9px;
+    margin:12px 0 8px;
+    border-radius:20px;
+    background:#e4e9ef;
+}
+
+.rc-v7-pro-gauge-fill {
+    height:100%;
+    border-radius:20px;
+    background:var(--accent);
+}
+
+.rc-v7-pro-marker {
+    position:absolute;
+    top:-4px;
+    width:2px;
+    height:17px;
+    background:#23384e;
+    transform:translateX(-50%);
+}
+
+.rc-v7-pro-scale {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:.68rem;
+    color:#64748b;
+}
+
+.rc-v7-pro-note {
+    font-size:.72rem;
+    line-height:1.6;
+    color:#596b7d;
+    margin-top:9px;
+}
+
+.rc-v7-pro-evidence {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+}
+
+.rc-v7-pro-tile {
+    border:1px solid #dfe7ef;
+    border-radius:11px;
+    background:#f8fafc;
+    padding:11px 9px;
+    min-width:0;
+}
+
+.rc-v7-pro-tile strong {
+    display:block;
+    margin:6px 0;
+    font-size:1.35rem;
+    color:#20374c;
+    font-weight:750;
+}
+
+.rc-v7-pro-tile small {
+    display:block;
+    font-size:.68rem;
+    line-height:1.45;
+    color:#617388;
+}
+
+.rc-v7-pro-segments {
+    display:flex;
+    gap:4px;
+    margin:8px 0;
+}
+
+.rc-v7-pro-segments span {
+    flex:1;
+    height:5px;
+    border-radius:6px;
+    background:#d9e2ec;
+}
+
+.rc-v7-pro-segments .vote-positive {background:#20a661;}
+.rc-v7-pro-segments .vote-negative {background:#db5660;}
+.rc-v7-pro-segments .vote-detector {background:#4683b9;}
+
+.rc-v7-pro-action {
+    display:block;
+    width:100%;
+    border:1px solid #d2e0eb;
+    border-radius:10px;
+    padding:11px 12px;
+    color:#244b6b;
+    background:#eef4f9;
+    font-weight:650;
+    font-size:.79rem;
+    text-align:center;
+    cursor:pointer;
+}
+
+.rc-v7-pro-action:hover {
+    background:#dfeaf4;
+}
+
+.rc-v7-pro-review {
+    border-top:1px solid #e3eaf0;
+    padding-top:12px;
+    line-height:1.55;
+    color:#475569;
+    font-size:.78rem;
+}
+
+.rc-v7-pro-footer {
+    padding:11px 15px;
+    background:#f5f8fb;
+    border-top:1px solid #e3eaf0;
+    color:#53687d;
+    font-size:.72rem;
+    font-weight:600;
+}
+
+#rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores) {
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    gap:14px;
+    align-items:start;
+}
+
+#rcWorkstation #rcTechnicalContent #rcTechnicalDecisionScores {
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:100%;
+    max-width:none;
+    min-width:0;
+}
+
+#rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+#rcTechnicalMetrics {
+    grid-column:2;
+    grid-row:1;
+}
+
+#rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+#rcTechnicalConsensus {
+    grid-column:2;
+    grid-row:2;
+    margin-top:0;
+}
+
+#rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+#rcTechnicalDetails {
+    grid-column:1 / -1;
+}
+
+@@media(max-width:1000px) {
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores) {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    #rcWorkstation #rcTechnicalContent #rcTechnicalDecisionScores,
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+    #rcTechnicalMetrics,
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+    #rcTechnicalConsensus,
+    #rcWorkstation #rcTechnicalContent:has(#rcTechnicalDecisionScores)
+    #rcTechnicalDetails {
+        grid-column:1;
+        grid-row:auto;
+    }
+}
+</style>
+
+
+@if (isV7)
+{
+    var proComplete = validClassifierCount == 2;
+
+    var proControlRaw = Field(data, "classifierControlFractureDetected");
+
+    bool? proControlDecision =
+        proControlRaw.ValueKind == JsonValueKind.True ? true :
+        proControlRaw.ValueKind == JsonValueKind.False ? false :
+        (bool?)null;
+
+    var proControlScore = Number(data, "classifierControlScore");
+    var proControlThreshold = Number(data, "classifierControlThreshold");
+
+    if (!proControlDecision.HasValue &&
+        proControlScore.HasValue &&
+        proControlThreshold.HasValue)
+    {
+        proControlDecision =
+            proControlScore.Value >= proControlThreshold.Value;
+    }
+
+    var proDisagreement = definitive && (
+        (proComplete && positiveClassifierVotes != (positive ? 2 : 0))
+        ||
+        (proControlDecision.HasValue &&
+         proControlDecision.Value != positive)
+    );
+
+    var proState = !definitive || !proComplete
+        ? "is-unknown"
+        : proDisagreement
+            ? "is-disagreement"
+            : positive
+                ? "is-positive"
+                : "is-negative";
+
+    var proFinalKey = !definitive
+        ? "FusionV6.State.Unavailable"
+        : positive
+            ? "FusionV7.Pro.Positive"
+            : "FusionV7.Pro.Negative";
+
+    var proTitleKey = !definitive || !proComplete
+        ? "FusionV7.Pro.Incomplete"
+        : proDisagreement
+            ? "FusionV7.Pro.Disagreement"
+            : proFinalKey;
+
+    var proIcon = !definitive || !proComplete || proDisagreement
+        ? "!"
+        : positive ? "+" : "−";
+
+    var proScore = Number(data, "diagnosticScore")
+        ?? Model.FractureProbability;
+
+    var proThreshold = Number(data, "diagnosticThreshold")
+        ?? Model.ClassificationThreshold;
+
+    var proHasScore =
+        proScore.HasValue &&
+        proThreshold.HasValue &&
+        double.IsFinite(proScore.Value) &&
+        double.IsFinite(proThreshold.Value);
+
+    var proHasDetector =
+        support.HasValue &&
+        support.Value >= 0 &&
+        support.Value <= 4 &&
+        support.Value == Math.Truncate(support.Value);
+
+    <section class="rc-v7-pro-card @proState">
+
+        <div class="rc-v7-pro-top">
+            <div class="rc-v7-pro-topline">
+                <div class="rc-v7-pro-icon" aria-hidden="true">@proIcon</div>
+                <div>
+                    <div class="rc-v7-pro-eyebrow">
+                        @L["FusionV7.Pro.Heading"]
+                    </div>
+                    <div class="rc-v7-pro-title">
+                        @L[proTitleKey]
+                    </div>
+                </div>
+            </div>
+
+            @if (definitive && (proDisagreement || !proComplete))
+            {
+                <div class="rc-v7-pro-final">
+                    @L["FusionV7.Pro.FinalDecision"]:
+                    <strong>@L[proFinalKey]</strong>
+                </div>
+            }
+        </div>
+
+        <div class="rc-v7-pro-body">
+
+            <div class="rc-v7-pro-zone">
+                <div class="rc-v7-pro-label">
+                    @L["FusionV7.Pro.Zone"]
+                </div>
+                <strong>
+                    @(definitive
+                        ? positive
+                            ? ZoneName(Model.DetectedZone)
+                            : L["Common.NotApplicable"].Value
+                        : "—")
+                </strong>
+            </div>
+
+            @if (proHasScore && proScore.HasValue && proThreshold.HasValue)
+            {
+                var proPrecision =
+                    Math.Abs(proScore.Value - proThreshold.Value) < 0.001
+                        ? "F4" : "F1";
+
+                <div>
+                    <div class="rc-v7-pro-scorehead">
+                        <span class="rc-v7-pro-label">
+                            @L["FusionV7.Pro.Score"]
+                        </span>
+                        <strong class="rc-v7-pro-scorevalue">
+                            @((proScore.Value * 100).ToString(proPrecision))
+                            <small>/ 100 @L["FusionV7.Pro.Points"]</small>
+                        </strong>
+                    </div>
+
+                    <div class="rc-v7-pro-gauge" aria-hidden="true">
+                        <div class="rc-v7-pro-gauge-fill"
+                             style="width:@BarWidth(proScore.Value)">
+                        </div>
+                        <div class="rc-v7-pro-marker"
+                             style="left:@BarWidth(proThreshold.Value)">
+                        </div>
+                    </div>
+
+                    <div class="rc-v7-pro-scale">
+                        <span>0</span>
+                        <span>
+                            @L["FusionV7.Pro.Threshold"]:
+                            @((proThreshold.Value * 100).ToString("0.##"))
+                        </span>
+                        <span>100</span>
+                    </div>
+
+                    <div class="rc-v7-pro-note">
+                        @L["FusionV7.Pro.ScoreExplanation"]
+                    </div>
+                </div>
+            }
+
+            <div class="rc-v7-pro-evidence">
+                <div class="rc-v7-pro-tile">
+                    <div class="rc-v7-pro-label">
+                        @L["FusionV7.Pro.Classifiers"]
+                    </div>
+
+                    <strong>
+                        @(proComplete ? $"{positiveClassifierVotes}/2" : "—")
+                    </strong>
+
+                    <div class="rc-v7-pro-segments" aria-hidden="true">
+                        @for (int i = 0; i < 2; i++)
+                        {
+                            <span class="@(proComplete ? (i < positiveClassifierVotes ? "vote-positive" : "vote-negative") : "")"></span>
+                        }
+                    </div>
+
+                    <small>@L["FusionV7.Pro.ClassifierEvidence"]</small>
+                </div>
+
+                <div class="rc-v7-pro-tile">
+                    <div class="rc-v7-pro-label">
+                        @L["FusionV7.Pro.Detectors"]
+                    </div>
+
+                    <strong>
+                        @(proHasDetector && support.HasValue ? $"{support.Value:0}/4" : "—")
+                    </strong>
+
+                    <div class="rc-v7-pro-segments" aria-hidden="true">
+                        @for (int i = 0; i < 4; i++)
+                        {
+                            <span class="@(proHasDetector && support.HasValue && i < support.Value ? "vote-detector" : "")"></span>
+                        }
+                    </div>
+
+                    <small>@L["FusionV7.Pro.DetectorEvidence"]</small>
+                </div>
+            </div>
+
+            @if (definitive && !positive &&
+                 Model.LocalizationAvailable == true)
+            {
+                <div class="rc-v7-pro-note">
+                    @L["FusionV7.Pro.CandidateRegion"]
+                </div>
+            }
+
+            @if (definitive)
+            {
+                <div class="rc-v7-pro-review">
+                    @L[proDisagreement
+                        ? "FusionV7.Pro.ReviewDisagreement"
+                        : positive
+                            ? "FusionV7.Pro.ReviewPositive"
+                            : "FusionV7.Pro.ReviewNegative"]
+                </div>
+            }
+
+            <button type="button"
+                    class="rc-v7-pro-action"
+                    data-rc-open-technical>
+                @L["FusionV7.Pro.Technical"] →
+            </button>
+        </div>
+
+        <div class="rc-v7-pro-footer">
+            @L["FusionV7.Pro.Review"]
+        </div>
+
+    </section>
+}
+
+<div class="fv6-dashboard @displayStateClass @(isV7 ? "rc-v7-legacy-dashboard" : "")">
 
     <div class="fv6-status-panel">
         <div class="fv6-status-caption">
@@ -649,13 +1449,160 @@
                 @L["FusionV6.State.NotDetected"]
             </div>
         }
+        else if (v7ReviewState)
+        {
+            <div class="fv6-original-result">
+                <strong>@L["FusionV7.Clinical.FinalDecision"]:</strong>
+                @L[positive ? "FusionV7.State.Positive" : "FusionV7.State.Negative"]
+            </div>
+        }
     </div>
 
-    <div class="fv6-dashboard-body">
+    @if (isV7)
+    {
+        var evidenceDisagrees = v7ReviewState;
+
+        <div class="fv7-clinical-body">
+
+            <div class="fv7-primary-score">
+
+                <div class="fv7-primary-score-header">
+                    <span>@L["FusionV7.Clinical.FractureScorePoints"]</span>
+
+                    <strong>
+                        @(Model.FractureProbability.HasValue
+                            ? (Model.FractureProbability.Value * 100).ToString(
+                                Model.ClassificationThreshold.HasValue &&
+                                Math.Abs(Model.FractureProbability.Value -
+                                         Model.ClassificationThreshold.Value) < 0.001
+                                    ? "F4" : "F1")
+                            : "—")
+                        <small>/ 100 @L["FusionV7.Clinical.Points"]</small>
+                    </strong>
+                </div>
+
+                @if (Model.FractureProbability.HasValue &&
+                     Model.ClassificationThreshold.HasValue)
+                {
+                    <div class="fv6-score-track">
+                        <div class="fv6-score-fill"
+                             style="width:@BarWidth(Model.FractureProbability.Value)">
+                        </div>
+                        <div class="fv6-threshold-marker"
+                             style="left:@BarWidth(Model.ClassificationThreshold.Value)">
+                        </div>
+                    </div>
+
+                    <div class="fv7-score-scale">
+                        <span>0</span>
+                        <span>
+                            @L["FusionV6.Dashboard.Threshold"]:
+                            @((Model.ClassificationThreshold.Value * 100).ToString("F0"))
+                            @L["FusionV7.Clinical.Points"]
+                        </span>
+                        <span>100</span>
+                    </div>
+                }
+
+                <p class="fv7-score-note">
+                    @L["FusionV7.Clinical.PointsExplanation"]
+                </p>
+
+            </div>
+
+            <div class="fv7-clinical-field">
+                <span>@L["Global.656298f9b87f"]</span>
+                <strong>
+                    @(positive
+                        ? ZoneName(Model.DetectedZone)
+                        : definitive
+                            ? L["Common.NotApplicable"].Value
+                            : "—")
+                </strong>
+            </div>
+
+            <div class="fv7-evidence-grid">
+
+                <div class="fv7-evidence-card @(completeClassifierEvidence
+                    ? positiveClassifierVotes == expectedClassifierCount
+                        ? "fv7-evidence-positive"
+                        : positiveClassifierVotes == 0
+                            ? "fv7-evidence-negative"
+                            : "fv7-evidence-mixed"
+                    : "")">
+
+                    <span>@L["FusionV7.Clinical.Classifiers"]</span>
+
+                    <strong>
+                        @(completeClassifierEvidence
+                            ? $"{positiveClassifierVotes}/{expectedClassifierCount}"
+                            : "—")
+                    </strong>
+
+                    <small>@L["FusionV7.Clinical.ClassifierSupport"]</small>
+
+                </div>
+
+                <div class="fv7-evidence-card">
+
+                    <span>@L["FusionV7.Clinical.Detectors"]</span>
+
+                    <strong>
+                        @(support.HasValue ? $"{support.Value:0}/4" : "—")
+                    </strong>
+
+                    <small>@L["FusionV7.Clinical.DetectorAgreement"]</small>
+
+                </div>
+
+            </div>
+
+            <div class="fv7-review-guidance">
+                <strong>@L["FusionV7.Clinical.ReviewTitle"]</strong>
+                <p>
+                    @L[!definitive
+                        ? "FusionV7.Clinical.Unknown"
+                        : positive
+                            ? Model.LocalizationAvailable == true
+                                ? "FusionV7.Clinical.PositiveLocalized"
+                                : "FusionV7.Clinical.PositiveNotLocalized"
+                            : Model.LocalizationAvailable == true
+                                ? "FusionV7.Clinical.NegativeLocalized"
+                                : "FusionV7.Clinical.Negative"]
+                </p>
+            </div>
+
+            @if (evidenceDisagrees)
+            {
+                <div class="fv7-evidence-warning">
+                    @L["FusionV7.Clinical.Disagreement"]
+                </div>
+            }
+
+            <button type="button"
+                    class="fv7-technical-button"
+                    data-rc-open-technical
+                    aria-controls="rc-technical">
+                @L["FusionV7.Clinical.TechnicalDetails"] →
+            </button>
+        </div>
+    }
+
+    <div class="fv6-dashboard-body"
+         id="@(isV7 ? "rcTechnicalDecisionScores" : null)">
+
+        @if (isV7)
+        {
+            <h4 class="fv7-technical-heading">
+                @L["FusionV7.Clinical.TechnicalHeading"]
+            </h4>
+        }
 
         <div class="fv6-score-heading">
-            <span>@L["FusionV6.Dashboard.EnsembleScore"]</span>
-            <strong>@Percent(Model.FractureProbability)</strong>
+            <span>@L[isV7 ? "FusionV7.DiagnosticScore" : "FusionV6.Dashboard.EnsembleScore"]</span>
+            <strong>@(isV7
+        ? Model.FractureProbability?.ToString("F6") ?? "—"
+        : Percent(Model.FractureProbability))</strong>
         </div>
 
         @if (Model.FractureProbability.HasValue &&
@@ -672,13 +1619,36 @@
             </div>
 
             <div class="fv6-scale-labels">
-                <span>0 %</span>
+                <span>@(isV7 ? "0" : "0 %")</span>
                 <span>
                     @L["FusionV6.Dashboard.Threshold"]:
-                    @Percent(Model.ClassificationThreshold)
+                    @(isV7
+        ? Model.ClassificationThreshold?.ToString("F2") ?? "—"
+        : Percent(Model.ClassificationThreshold))
                 </span>
-                <span>100 %</span>
+                <span>@(isV7 ? "1" : "100 %")</span>
             </div>
+        }
+
+        @if (isV7)
+        {
+            <p class="fv6-caption">
+                @L["FusionV7.ScoreExplanation"]
+            </p>
+
+            <div class="fv6-row">
+                <span>@L["FusionV7.Technical.ClassifierScore"]</span>
+                <strong>@(Number(data, "classifierControlScore")?.ToString("F4") ?? "—")</strong>
+            </div>
+
+            <div class="fv6-row">
+                <span>@L["FusionV7.Technical.ClassifierThreshold"]</span>
+                <strong>@(Number(data, "classifierControlThreshold")?.ToString("F2") ?? "—")</strong>
+            </div>
+
+            <p class="fv6-caption">
+                @L["FusionV7.Technical.ClassifierExplanation"]
+            </p>
         }
 
         <div class="fv6-dashboard-divider"></div>
@@ -692,19 +1662,19 @@
             <div class="fv6-vote-grid">
 
                 <div class="fv6-vote-box fv6-vote-positive">
-                    <strong>@positiveClassifierVotes<span>/8</span></strong>
+                    <strong>@positiveClassifierVotes<span>/@expectedClassifierCount</span></strong>
                     <small>@L["FusionV6.Dashboard.Positive"]</small>
                 </div>
 
                 <div class="fv6-vote-box fv6-vote-negative">
-                    <strong>@(8 - positiveClassifierVotes)<span>/8</span></strong>
+                    <strong>@(expectedClassifierCount - positiveClassifierVotes)<span>/@expectedClassifierCount</span></strong>
                     <small>@L["FusionV6.Dashboard.Negative"]</small>
                 </div>
 
             </div>
 
             <div class="fv6-vote-indicators" aria-hidden="true">
-                @for (var vote = 0; vote < 8; vote++)
+                @for (var vote = 0; vote < expectedClassifierCount; vote++)
                 {
                     <span class="fv6-vote-indicator @(vote < positiveClassifierVotes ? "is-positive" : "is-negative")"></span>
                 }
@@ -730,16 +1700,16 @@
     @if (completeClassifierEvidence)
     {
         if (positiveClassifierVotes == 0 ||
-            positiveClassifierVotes == 8)
+            positiveClassifierVotes == expectedClassifierCount)
         {
             <div class="fv6-agreement-value">
-                @L["FusionV6.Dashboard.Unanimous"]
+                @L[isV7 ? "FusionV7.Dashboard.Unanimous" : "FusionV6.Dashboard.Unanimous"]
             </div>
         }
-        else if (positiveClassifierVotes == 4)
+        else if (positiveClassifierVotes * 2 == expectedClassifierCount)
         {
             <div class="fv6-agreement-value">
-                @L["FusionV6.Dashboard.EqualVotes"]
+                @L[isV7 ? "FusionV7.Dashboard.EqualVotes" : "FusionV6.Dashboard.EqualVotes"]
             </div>
         }
         else
@@ -748,8 +1718,8 @@
                 @L["FusionV6.Dashboard.MajorityVotes"]:
                 @Math.Max(
                     positiveClassifierVotes,
-                    8 - positiveClassifierVotes
-                ) / 8
+                    expectedClassifierCount - positiveClassifierVotes
+                ) / @expectedClassifierCount
             </div>
         }
 
@@ -785,7 +1755,9 @@
     </div>
 
 </div>
-<div class="fv6-zone-card">
+@if (!isV7)
+{
+<div class="fv6-zone-card @(isV7 ? "rc-v7-legacy-dashboard" : "")">
     <div class="fv6-zone-label">
         @L["Global.656298f9b87f"]
     </div>
@@ -798,16 +1770,21 @@
                 : L["FusionV6.State.Unavailable"].Value)
     </div>
 </div>
+}
 <div id="rcTechnicalMetrics" class="ai-grid">
     <div class="ai-metric">
         <div class="ai-metric-label">
-            @L["Global.cf8083728aa5"]
+            @L[isV7 ? "FusionV7.Technical.LocalizationScore" : "Global.cf8083728aa5"]
         </div>
         <div class="ai-metric-value">
-            @Percent(Model.DetectionConfidence)
+            @(isV7
+                ? Model.DetectionConfidence?.ToString("F3") ?? "—"
+                : Percent(Model.DetectionConfidence))
         </div>
         <div class="fv6-caption">
-            MIX_FULL_HYBRID
+            @(isV7
+                ? L["FusionV7.Technical.DetectorExplanation"].Value
+                : "MIX_FULL_HYBRID")
         </div>
     </div>
 
@@ -817,11 +1794,13 @@
         </div>
         <div class="ai-metric-value">
             @(positive
-                ? Percent(Model.ZoneConfidence)
+                ? (isV7
+                    ? Model.ZoneConfidence?.ToString("F3") ?? "—"
+                    : Percent(Model.ZoneConfidence))
                 : "—")
         </div>
         <div class="fv6-caption">
-            @L["Clinical.Visible.848ea30ca9bb1243"]
+            @L[isV7 ? "FusionV7.Technical.ZoneExplanation" : "Clinical.Visible.848ea30ca9bb1243"]
         </div>
     </div>
 
@@ -848,14 +1827,14 @@
     }
 
     <div class="fv6-row">
-        <span>@L["Clinical.Visible.f799b4bacb401e1e"]</span>
+        <span>@L[isV7 ? "FusionV7.Technical.DetectorAgreement" : "Clinical.Visible.f799b4bacb401e1e"]</span>
         <strong>
             @(support.HasValue ? $"{support.Value:0}/4" : "—")
         </strong>
     </div>
 
     <div class="fv6-row">
-        <span>@L["Clinical.Visible.5abc089e09ec88d8"]</span>
+        <span>@L[isV7 ? "FusionV7.Technical.GradcamAgreement" : "Clinical.Visible.5abc089e09ec88d8"]</span>
         <strong>
             @(top1.ValueKind == JsonValueKind.True
                 ? L["Common.Yes"].Value
@@ -866,14 +1845,14 @@
     </div>
 
     <p class="fv6-caption">
-        @L["Clinical.Visible.930ac19a560f74c7"]
+        @L[isV7 ? "FusionV7.Technical.ConsensusExplanation" : "Clinical.Visible.930ac19a560f74c7"]
     </p>
 
 </div>
 
-@if (!positive && definitive && Model.LocalizationAvailable == true)
+@if (!isV7 && !positive && definitive && Model.LocalizationAvailable == true)
 {
-    <div class="doctor-ai-guide neutral">
+    <div class="doctor-ai-guide neutral @(isV7 ? "rc-v7-legacy-dashboard" : "")">
         <strong>@L["FusionV6.BBox.CandidateRegion"]</strong>
 <div style="margin-top:6px;">
     @L["FusionV6.BBox.LocalizationScore"]:
@@ -883,9 +1862,7 @@
     @L["FusionV6.BBox.ScoreExplanation"]
 </div>
         <p>
-            Detektoriai nustatė galimą lokalizaciją, tačiau
-            klasifikatorių ansamblis neaptiko lūžio požymių.
-            Pažymėta sritis nėra patvirtintas lūžis.
+            @L[isV7 ? "FusionV7.CandidateExplanation" : "FusionV6.BBox.NegativeExplanation"]
         </p>
     </div>
 }
@@ -933,7 +1910,7 @@
 
 <details class="fv6-section">
 
-    <summary>@L["Clinical.Visible.c36e3b3b56f012da"]</summary>
+    <summary>@L[isV7 ? "FusionV7.Technical.IndividualClassifiers" : "Clinical.Visible.c36e3b3b56f012da"]</summary>
 
     <div class="fv6-content">
 
@@ -964,8 +1941,7 @@
         }
 
         <p class="fv6-caption">
-            Atskirų modelių išvesties įverčiai.
-            Galutinis sprendimas gaunamas naudojant MIX_B.
+            @L[isV7 ? "FusionV7.IndividualExplanation" : "FusionV7.LegacyExplanation"]
         </p>
 
     </div>
@@ -1080,6 +2056,19 @@
 
     <div class="fv6-content">
 
+        @if (isV7)
+        {
+            <div class="fv6-row">
+                <span>@L["FusionV7.DiagnosticMethod"]</span>
+                <strong>V7_K5_ABCD_HGB</strong>
+            </div>
+
+            <div class="fv6-row">
+                <span>@L["FusionV7.FeatureCount"]</span>
+                <strong>84</strong>
+            </div>
+        }
+
         <div class="fv6-row">
             <span>@L["Global.aabb6c44a65c"]</span>
             <strong>@(Model.ClassifierMethod ?? "—")</strong>
@@ -1121,8 +2110,7 @@
     <summary>@L["Clinical.Visible.18ba7eccabbad5fb"]</summary>
 
     <p>
-        <strong>Klasifikavimo įvertis:</strong>
-        nėra kalibruota klinikinė lūžio tikimybė.
+        @L["FusionV7.ScoreExplanation"]
     </p>
 
     <p>

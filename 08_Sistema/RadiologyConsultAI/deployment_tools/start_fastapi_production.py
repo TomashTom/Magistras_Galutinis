@@ -43,7 +43,85 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+
+# ULTRALYTICS_GIT_METADATA_ISOLATION
+def isolate_ultralytics_git_metadata():
+    import importlib.abc
+    import importlib.machinery
+
+    module_name = "ultralytics.utils.git"
+
+    if module_name in sys.modules:
+        raise RuntimeError(
+            "Ultralytics Git module loaded before isolation."
+        )
+
+    expected = (
+        SERVICE / ".venv/Lib/site-packages/"
+        "ultralytics/utils/git.py"
+    ).resolve()
+
+    class IsolatedGitLoader(importlib.abc.Loader):
+
+        def __init__(self, original):
+            self.original = original
+
+        def create_module(self, spec):
+            return self.original.create_module(spec)
+
+        def exec_module(self, module):
+            self.original.exec_module(module)
+
+            git_repo = getattr(module, "GitRepo", None)
+
+            if git_repo is None or not hasattr(
+                git_repo, "_find_root"
+            ):
+                raise RuntimeError(
+                    "Unsupported Ultralytics Git implementation."
+                )
+
+            # Git metadata is not required for inference.
+            # Do not discover or read external repositories.
+            git_repo._find_root = staticmethod(
+                lambda path: None
+            )
+
+            print(
+                "Ultralytics Git metadata: disabled",
+                flush=True
+            )
+
+    class IsolatedGitFinder(importlib.abc.MetaPathFinder):
+
+        def find_spec(self, fullname, path=None, target=None):
+
+            if fullname != module_name:
+                return None
+
+            spec = importlib.machinery.PathFinder.find_spec(
+                fullname, path
+            )
+
+            if (
+                spec is None
+                or spec.loader is None
+                or spec.origin is None
+                or Path(spec.origin).resolve() != expected
+            ):
+                raise RuntimeError(
+                    "Unexpected Ultralytics Git module origin."
+                )
+
+            spec.loader = IsolatedGitLoader(spec.loader)
+
+            return spec
+
+    sys.meta_path.insert(0, IsolatedGitFinder())
+
+
 def main():
+    isolate_ultralytics_git_metadata()
 
     print("=" * 65, flush=True)
     print("GUARDED FASTAPI - FULL FUSION V6", flush=True)

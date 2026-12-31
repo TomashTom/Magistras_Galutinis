@@ -1,0 +1,110 @@
+﻿dataset,category,metric,before,after,difference,difference_pp
+Primary test cohort of 212 images,diagnostic,Number of cases,212.0,207.0,-5.0,
+Primary test cohort of 212 images,diagnostic,Positive cases,106.0,106.0,0.0,
+Primary test cohort of 212 images,diagnostic,Negative cases,106.0,101.0,-5.0,
+Primary test cohort of 212 images,diagnostic,True positives,73.0,73.0,0.0,
+Primary test cohort of 212 images,diagnostic,True negatives,100.0,97.0,-3.0,
+Primary test cohort of 212 images,diagnostic,False positives,6.0,4.0,-2.0,
+Primary test cohort of 212 images,diagnostic,False negatives,33.0,33.0,0.0,
+Primary test cohort of 212 images,diagnostic,Accuracy,0.8160377358490566,0.821256038647343,0.0052183027982863,0.5218302798286389
+Primary test cohort of 212 images,diagnostic,Balanced accuracy,0.8160377358490566,0.8245376424434896,0.008499906594433,0.8499906594433004
+Primary test cohort of 212 images,diagnostic,Sensitivity,0.6886792452830188,0.6886792452830188,0.0,0.0
+Primary test cohort of 212 images,diagnostic,Specificity,0.9433962264150944,0.9603960396039604,0.016999813188866,1.6999813188866009
+Primary test cohort of 212 images,diagnostic,Precision,0.9240506329113924,0.948051948051948,0.0240013151405555,2.400131514055559
+Primary test cohort of 212 images,diagnostic,F1 score,0.7891891891891892,0.7978142076502732,0.0086250184610839,0.8625018461083989
+Primary test cohort of 212 images,diagnostic,Area under the ROC curve,0.8915984336062656,0.8956659816925088,0.0040675480862432,0.4067548086243211
+Primary test cohort of 212 images,diagnostic,PR-AUC / AP (original metric),0.920222560089248,0.9263933217409324,0.0061707616516842,0.6170761651684287
+Primary test cohort of 212 images,diagnostic,Brier score,0.1441967771107107,0.1427023752509101,-0.0014944018598005,
+Primary test cohort of 212 images,zone,Eligible positive cases,106.0,106.0,0.0,
+Primary test cohort of 212 images,zone,True positives,73.0,73.0,0.0,
+Primary test cohort of 212 images,zone,Determined zone,73.0,73.0,0.0,
+Primary test cohort of 212 images,zone,Correct zone,64.0,64.0,0.0,
+Primary test cohort of 212 images,zone,Correct end-to-end result,64.0,64.0,0.0,
+Primary test cohort of 212 images,zone,Zone coverage,0.6886792452830188,0.6886792452830188,0.0,0.0
+Primary test cohort of 212 images,zone,Zone accuracy when determined,0.8767123287671232,0.8767123287671232,0.0,0.0
+Primary test cohort of 212 images,zone,Zone accuracy among true positives,0.8767123287671232,0.8767123287671232,0.0,0.0
+Primary test cohort of 212 images,zone,Positive-case end-to-end accuracy,0.6037735849056604,0.6037735849056604,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Number of cases,289.0,289.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,Positive cases,63.0,63.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,Negative cases,226.0,226.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,True positives,50.0,50.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,True negatives,117.0,117.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,False positives,109.0,109.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,False negatives,13.0,13.0,0.0,
+Exploratory test cohort of 289 images,diagnostic,Accuracy,0.5778546712802768,0.5778546712802768,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Balanced accuracy,0.6556749543475207,0.6556749543475207,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Sensitivity,0.7936507936507936,0.7936507936507936,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Specificity,0.5176991150442478,0.5176991150442478,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Precision,0.3144654088050314,0.3144654088050314,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,F1 score,0.4504504504504504,0.4504504504504504,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Area under the ROC curve,0.7330383480825958,0.7330383480825958,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,PR-AUC / AP (original metric),0.5372958765484921,0.5372958765484921,0.0,0.0
+Exploratory test cohort of 289 images,diagnostic,Brier score,0.2996180481515568,0.2996180481515568,0.0,
+Exploratory test cohort of 289 images,zone,Eligible positive cases,63.0,63.0,0.0,
+Exploratory test cohort of 289 images,zone,True positives,50.0,50.0,0.0,
+Exploratory test cohort of 289 images,zone,Determined zone,47.0,47.0,0.0,
+Exploratory test cohort of 289 images,zone,Correct zone,38.0,38.0,0.0,
+Exploratory test cohort of 289 images,zone,Correct end-to-end result,38.0,38.0,0.0,
+Exploratory test cohort of 289 images,zone,Zone coverage,0.746031746031746,0.746031746031746,0.0,0.0
+Exploratory test cohort of 289 images,zone,Zone accuracy when determined,0.8085106382978723,0.8085106382978723,0.0,0.0
+Exploratory test cohort of 289 images,zone,Zone accuracy among true positives,0.76,0.76,0.0,0.0
+Exploratory test cohort of 289 images,zone,Positive-case end-to-end accuracy,0.6031746031746031,0.6031746031746031,0.0,0.0
+Exploratory test cohort of 289 images,localization,Eligible positive cases,63.0,63.0,0.0,
+Exploratory test cohort of 289 images,localization,IoU available,63.0,63.0,0.0,
+Exploratory test cohort of 289 images,localization,IoU missing,0.0,0.0,0.0,
+Exploratory test cohort of 289 images,localization,Mean observed IoU,0.4907267895936797,0.4907267895936797,0.0,
+Exploratory test cohort of 289 images,localization,Observed IoU ≥ 0.50,0.5396825396825397,0.5396825396825397,0.0,0.0
+Exploratory test cohort of 289 images,localization,"IoU ≥ 0.50, missing results counted as failures",0.5396825396825397,0.5396825396825397,0.0,0.0
+Retrospective test cohort of 515 images,diagnostic,Number of cases,515.0,509.0,-6.0,
+Retrospective test cohort of 515 images,diagnostic,Positive cases,255.0,250.0,-5.0,
+Retrospective test cohort of 515 images,diagnostic,Negative cases,260.0,259.0,-1.0,
+Retrospective test cohort of 515 images,diagnostic,True positives,235.0,231.0,-4.0,
+Retrospective test cohort of 515 images,diagnostic,True negatives,258.0,257.0,-1.0,
+Retrospective test cohort of 515 images,diagnostic,False positives,2.0,2.0,0.0,
+Retrospective test cohort of 515 images,diagnostic,False negatives,20.0,19.0,-1.0,
+Retrospective test cohort of 515 images,diagnostic,Accuracy,0.9572815533980582,0.9587426326129664,0.0014610792149083,0.1461079214908345
+Retrospective test cohort of 515 images,diagnostic,Balanced accuracy,0.9569381598793364,0.958138996138996,0.0012008362596598,0.1200836259659832
+Retrospective test cohort of 515 images,diagnostic,Sensitivity,0.9215686274509804,0.924,0.0024313725490197,0.2431372549019705
+Retrospective test cohort of 515 images,diagnostic,Specificity,0.9923076923076924,0.9922779922779924,-2.97000297000416e-05,-0.0029700029700041
+Retrospective test cohort of 515 images,diagnostic,Precision,0.9915611814345991,0.9914163090128756,-0.0001448724217235,-0.0144872421723563
+Retrospective test cohort of 515 images,diagnostic,F1 score,0.9552845528455284,0.9565217391304348,0.0012371862849063,0.1237186284906322
+Retrospective test cohort of 515 images,diagnostic,Area under the ROC curve,0.9861538461538462,0.9861312741312742,-2.25720225719428e-05,-0.0022572022571942
+Retrospective test cohort of 515 images,diagnostic,PR-AUC / AP (original metric),0.9890097936908526,0.9888777008350076,-0.0001320928558449,-0.0132092855844923
+Retrospective test cohort of 515 images,diagnostic,Brier score,0.0370804220332409,0.0369983519448272,-8.207008841364799e-05,
+Retrospective test cohort of 515 images,localization,Eligible positive cases,255.0,250.0,-5.0,
+Retrospective test cohort of 515 images,localization,IoU available,255.0,250.0,-5.0,
+Retrospective test cohort of 515 images,localization,IoU missing,0.0,0.0,0.0,
+Retrospective test cohort of 515 images,localization,Mean observed IoU,0.7254353491556781,0.7274103894518491,0.001975040296171,
+Retrospective test cohort of 515 images,localization,Observed IoU ≥ 0.50,0.9019607843137256,0.908,0.0060392156862745,0.6039215686274524
+Retrospective test cohort of 515 images,localization,"IoU ≥ 0.50, missing results counted as failures",0.9019607843137256,0.908,0.0060392156862745,0.6039215686274524
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Number of cases,1016.0,1005.0,-11.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Positive cases,424.0,419.0,-5.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Negative cases,592.0,586.0,-6.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,True positives,358.0,354.0,-4.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,True negatives,475.0,471.0,-4.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,False positives,117.0,115.0,-2.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,False negatives,66.0,65.0,-1.0,
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Accuracy,0.8198818897637795,0.8208955223880597,0.0010136326242802,0.1013632624280225
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Balanced accuracy,0.8233522437531872,0.8243115006475681,0.0009592568943809,0.0959256894380922
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Sensitivity,0.8443396226415094,0.8448687350835322,0.0005291124420228,0.0529112442022805
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Specificity,0.8023648648648649,0.8037542662116041,0.0013894013467391,0.1389401346739149
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Precision,0.7536842105263157,0.7547974413646056,0.0011132308382898,0.1113230838289847
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,F1 score,0.796440489432703,0.7972972972972973,0.0008568078645943,0.08568078645943
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Area under the ROC curve,0.9137198814380416,0.913417286404327,-0.0003025950337146,-0.0302595033714658
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,PR-AUC / AP (original metric),0.9181937905317588,0.9178675199273586,-0.0003262706044001,-0.0326270604400158
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Brier score,0.1341099901677063,0.1342897201319954,0.000179729964289,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Eligible positive cases,169.0,169.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,True positives,123.0,123.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Determined zone,120.0,120.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Correct zone,102.0,102.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Correct end-to-end result,102.0,102.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone coverage,0.7100591715976331,0.7100591715976331,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone accuracy when determined,0.85,0.85,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone accuracy among true positives,0.8292682926829268,0.8292682926829268,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Positive-case end-to-end accuracy,0.6035502958579881,0.6035502958579881,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",localization,Eligible positive cases,318.0,313.0,-5.0,
+"Combined TEST212, TEST289 and TEST515 cohort",localization,IoU available,318.0,313.0,-5.0,
+"Combined TEST212, TEST289 and TEST515 cohort",localization,IoU missing,0.0,0.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",localization,Mean observed IoU,0.6789364835820747,0.6797711984260835,0.0008347148440087,
+"Combined TEST212, TEST289 and TEST515 cohort",localization,Observed IoU ≥ 0.50,0.8301886792452831,0.8338658146964856,0.0036771354512025,0.3677135451202518
+"Combined TEST212, TEST289 and TEST515 cohort",localization,"IoU ≥ 0.50, missing results counted as failures",0.8301886792452831,0.8338658146964856,0.0036771354512025,0.3677135451202518

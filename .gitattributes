@@ -7,3 +7,10 @@
 /Restore_Datasets.ps1 -text
 /reproduce/reproduction_extended.py -text
 /reproduce/restore_packaged_datasets.py -text
+/reproduce/v7_workspace_snapshots/** -text
+/reproduce/v7_method_artifacts/** -text
+/03_Eksperimentiniai_tyrimai/14_Full_Fusion_V7/** -text
+/07_Galutiniai_rezultatai/06_Publication_V2_V7/** -text
+/reproduce/** -text
+/00_Darbo_eiga/** -text
+/docs/** -text

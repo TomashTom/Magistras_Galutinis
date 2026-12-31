@@ -1,0 +1,4 @@
+﻿metric,value
+Pradinis IoU,0.6809282787263569
+Oracle IoU su patikslintu centru,0.7664758930627096
+Oracle IoU su patikslintu dydžiu,0.7471978829080812

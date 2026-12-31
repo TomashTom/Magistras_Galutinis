@@ -1,0 +1,14 @@
+{
+  "stage": "V7.51.11",
+  "selected_candidate": "V7_K5_ABCD_HGB",
+  "verified_final_artifacts": 11,
+  "frozen_candidates": 6,
+  "mathematical_configurations": 1915,
+  "mathematical_families": 13,
+  "formula_source_functions_found": 0,
+  "feature_count": 84,
+  "diagnostic_threshold": 0.3,
+  "selection_type": "RETROSPECTIVE_MULTICRITERIA",
+  "deployment_status": "NOT_YET_INTEGRATED",
+  "original_results_modified": false
+}

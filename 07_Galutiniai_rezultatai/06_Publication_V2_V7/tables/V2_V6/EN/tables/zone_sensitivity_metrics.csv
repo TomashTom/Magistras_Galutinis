@@ -1,0 +1,28 @@
+﻿dataset,category,metric,before,after,difference,difference_pp
+Primary test cohort of 212 images,zone,Eligible positive cases,106.0,106.0,0.0,
+Primary test cohort of 212 images,zone,True positives,73.0,73.0,0.0,
+Primary test cohort of 212 images,zone,Determined zone,73.0,73.0,0.0,
+Primary test cohort of 212 images,zone,Correct zone,64.0,64.0,0.0,
+Primary test cohort of 212 images,zone,Correct end-to-end result,64.0,64.0,0.0,
+Primary test cohort of 212 images,zone,Zone coverage,0.6886792452830188,0.6886792452830188,0.0,0.0
+Primary test cohort of 212 images,zone,Zone accuracy when determined,0.8767123287671232,0.8767123287671232,0.0,0.0
+Primary test cohort of 212 images,zone,Zone accuracy among true positives,0.8767123287671232,0.8767123287671232,0.0,0.0
+Primary test cohort of 212 images,zone,Positive-case end-to-end accuracy,0.6037735849056604,0.6037735849056604,0.0,0.0
+Exploratory test cohort of 289 images,zone,Eligible positive cases,63.0,63.0,0.0,
+Exploratory test cohort of 289 images,zone,True positives,50.0,50.0,0.0,
+Exploratory test cohort of 289 images,zone,Determined zone,47.0,47.0,0.0,
+Exploratory test cohort of 289 images,zone,Correct zone,38.0,38.0,0.0,
+Exploratory test cohort of 289 images,zone,Correct end-to-end result,38.0,38.0,0.0,
+Exploratory test cohort of 289 images,zone,Zone coverage,0.746031746031746,0.746031746031746,0.0,0.0
+Exploratory test cohort of 289 images,zone,Zone accuracy when determined,0.8085106382978723,0.8085106382978723,0.0,0.0
+Exploratory test cohort of 289 images,zone,Zone accuracy among true positives,0.76,0.76,0.0,0.0
+Exploratory test cohort of 289 images,zone,Positive-case end-to-end accuracy,0.6031746031746031,0.6031746031746031,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Eligible positive cases,169.0,169.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,True positives,123.0,123.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Determined zone,120.0,120.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Correct zone,102.0,102.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Correct end-to-end result,102.0,102.0,0.0,
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone coverage,0.7100591715976331,0.7100591715976331,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone accuracy when determined,0.85,0.85,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Zone accuracy among true positives,0.8292682926829268,0.8292682926829268,0.0,0.0
+"Combined TEST212, TEST289 and TEST515 cohort",zone,Positive-case end-to-end accuracy,0.6035502958579881,0.6035502958579881,0.0,0.0

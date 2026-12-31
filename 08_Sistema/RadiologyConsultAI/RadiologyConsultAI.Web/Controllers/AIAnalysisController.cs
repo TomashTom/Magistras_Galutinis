@@ -573,6 +573,27 @@ public class AIAnalysisController : Controller
             var completedAt =
                 DateTime.UtcNow;
 
+            var hasFinalDecision = global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(result.ModelVersion);
+            var isFusionV7 = global::RadiologyConsultAI.Application.AI.FusionModelVersion.IsV7(result.ModelVersion);
+
+            if (isFusionV7 &&
+                (result.DiagnosticMethod != "V7_K5_ABCD_HGB" ||
+                 result.DiagnosticScore is not double score ||
+                 !double.IsFinite(score) ||
+                 score < 0 || score > 1 ||
+                 result.DiagnosticThreshold != 0.30 ||
+                 result.ClassificationThreshold != 0.30 ||
+                 result.FeatureCount != 84 ||
+                 result.ResearchOnly != true ||
+                 result.ScoreIsCalibrated != false ||
+                 result.ClinicalValidationCompleted != false ||
+                 System.Math.Abs(score - result.FractureProbability) > 1e-10 ||
+                 result.FractureDetected != (score >= 0.30)))
+            {
+                throw new System.InvalidOperationException(
+                    "Invalid Full Fusion V7 response.");
+            }
+
             // ====================================================
             // MODEL COMPARISON
             // ====================================================
@@ -620,15 +641,15 @@ public class AIAnalysisController : Controller
                     // ATSKIRŲ MODELIŲ REZULTATAI
                     // ================================================
 
-                    ClassificationFractureDetected = result.ModelVersion == "Full Fusion V6.0"
+                    ClassificationFractureDetected = hasFinalDecision
                         ? result.ClassificationFractureDetected
                         : classificationFractureDetected,
 
-                    DetectorFractureDetected = result.ModelVersion == "Full Fusion V6.0"
+                    DetectorFractureDetected = hasFinalDecision
                         ? result.DetectorFractureDetected
                         : detectorFractureDetected,
 
-                    ModelDisagreement = result.ModelVersion == "Full Fusion V6.0"
+                    ModelDisagreement = hasFinalDecision
                         ? result.ModelDisagreement
                         : modelDisagreement,
 
@@ -845,8 +866,7 @@ public class AIAnalysisController : Controller
                         : string.Empty;
 
 
-            var isFusionV6 =
-                result.ModelVersion?.StartsWith("Full Fusion V6") == true;
+            var isFusionV6 = hasFinalDecision;
 
             bool? auditFractureDetected = isFusionV6
                 ? result.FractureDetected
@@ -854,7 +874,7 @@ public class AIAnalysisController : Controller
 
             var details = isFusionV6
                 ? $"{result.ModelVersion}. " +
-                  $"Klasifikavimo ivertis: {result.FractureProbability:P1}. " +
+                  $"{(isFusionV7 ? "K5 diagnostinis įvertis" : "Klasifikavimo įvertis")}: {(isFusionV7 ? result.FractureProbability.ToString("F6") : result.FractureProbability.ToString("P1"))}. " +
                   $"Sprendimo slenkstis: {result.ClassificationThreshold:P1}. " +
                   $"Modeliu nesutarimas: {(result.ModelDisagreementScore.HasValue ? result.ModelDisagreementScore.Value.ToString("P1") : "N/A")}. " +
                   $"Lokalizacija: {(result.LocalizationAvailable == true ? "prieinama" : "neprieinama")}. " +

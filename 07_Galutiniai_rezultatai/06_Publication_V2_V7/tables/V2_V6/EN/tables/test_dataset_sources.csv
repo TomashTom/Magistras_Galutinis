@@ -1,0 +1,45 @@
+﻿dataset,source,gt_fracture,count
+Primary test cohort of 212 images,MURA,0,106
+Primary test cohort of 212 images,MURA,1,60
+Primary test cohort of 212 images,Mendeley,1,7
+Primary test cohort of 212 images,PediaSHF,1,39
+Exploratory test cohort of 289 images,BoneFract,0,26
+Exploratory test cohort of 289 images,BoneFract,1,20
+Exploratory test cohort of 289 images,FracAtlas,0,200
+Exploratory test cohort of 289 images,FracAtlas,1,43
+Combined TEST212 and TEST289 cohort,BoneFract,0,26
+Combined TEST212 and TEST289 cohort,BoneFract,1,20
+Combined TEST212 and TEST289 cohort,FracAtlas,0,200
+Combined TEST212 and TEST289 cohort,FracAtlas,1,43
+Combined TEST212 and TEST289 cohort,MURA,0,106
+Combined TEST212 and TEST289 cohort,MURA,1,60
+Combined TEST212 and TEST289 cohort,Mendeley,1,7
+Combined TEST212 and TEST289 cohort,PediaSHF,1,39
+Retrospective test cohort of 515 images,BoneFract,0,21
+Retrospective test cohort of 515 images,BoneFract,1,23
+Retrospective test cohort of 515 images,FracAtlas,1,2
+Retrospective test cohort of 515 images,MURA,0,239
+Retrospective test cohort of 515 images,MURA,1,32
+Retrospective test cohort of 515 images,PediaSHF,1,198
+Test cohort of 514 images,BoneFract,0,21
+Test cohort of 514 images,BoneFract,1,23
+Test cohort of 514 images,FracAtlas,1,2
+Test cohort of 514 images,MURA,0,239
+Test cohort of 514 images,MURA,1,32
+Test cohort of 514 images,PediaSHF,1,197
+"Combined TEST212, TEST289 and TEST515 cohort",BoneFract,0,47
+"Combined TEST212, TEST289 and TEST515 cohort",BoneFract,1,43
+"Combined TEST212, TEST289 and TEST515 cohort",FracAtlas,0,200
+"Combined TEST212, TEST289 and TEST515 cohort",FracAtlas,1,45
+"Combined TEST212, TEST289 and TEST515 cohort",MURA,0,345
+"Combined TEST212, TEST289 and TEST515 cohort",MURA,1,92
+"Combined TEST212, TEST289 and TEST515 cohort",Mendeley,1,7
+"Combined TEST212, TEST289 and TEST515 cohort",PediaSHF,1,237
+Combined test cohort of 1015 images,BoneFract,0,47
+Combined test cohort of 1015 images,BoneFract,1,43
+Combined test cohort of 1015 images,FracAtlas,0,200
+Combined test cohort of 1015 images,FracAtlas,1,45
+Combined test cohort of 1015 images,MURA,0,345
+Combined test cohort of 1015 images,MURA,1,92
+Combined test cohort of 1015 images,Mendeley,1,7
+Combined test cohort of 1015 images,PediaSHF,1,236

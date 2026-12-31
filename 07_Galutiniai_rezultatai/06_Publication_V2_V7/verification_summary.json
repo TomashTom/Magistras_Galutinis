@@ -1,0 +1,32 @@
+{
+  "live_regression": {
+    "stage": "V7.53.6",
+    "status": "PASS",
+    "images_checked": 1016,
+    "features_checked": 86360,
+    "max_feature_difference": 1.6001803602005982e-05,
+    "feature_mismatches": 0,
+    "max_score_difference": 1.1102230246251565e-16,
+    "class_mismatches": 0,
+    "feature_tolerance": 0.0001,
+    "score_tolerance": 1e-06,
+    "full_live_regression_passed": true,
+    "full_live_test1016_completed": true,
+    "clinical_validation_completed": false,
+    "v6_files_modified": 0
+  },
+  "api_regression": {
+    "stage": "V7.54.2",
+    "status": "PASS",
+    "images_checked": 6,
+    "api_decision_mismatches": 0,
+    "visualization_files_verified": 24,
+    "invalid_file_rejected": true,
+    "clinical_validation_completed": false
+  },
+  "original_report_sha256": {
+    "live": "41a9f9d92b47e0d3a5d44d88be624e59bd5d2f76492c88c500cba18d3ca96554",
+    "api": "a4d32ef90cd71153429615a72a13b6fcfbc6b302c3e4c2a03940e6199d9b8174"
+  },
+  "individual_records_published": false
+}

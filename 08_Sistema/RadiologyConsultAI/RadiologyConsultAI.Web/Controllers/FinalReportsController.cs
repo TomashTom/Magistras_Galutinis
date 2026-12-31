@@ -2205,9 +2205,7 @@ public class FinalReportsController : Controller
         string? modelVersion)
     {
         // Full Fusion V6 already provides the final decision.
-        if (modelVersion?.StartsWith(
-            "Full Fusion V6",
-            StringComparison.OrdinalIgnoreCase) == true)
+        if (global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(modelVersion))
         {
             return originalFractureDetected;
         }

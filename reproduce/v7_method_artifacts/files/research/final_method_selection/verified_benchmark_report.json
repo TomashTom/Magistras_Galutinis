@@ -1,0 +1,16 @@
+{
+  "status": "VERIFIED_DECISION_BENCHMARK_COMPLETE",
+  "freeze_manifest_sha256": "d3f0f6de6e08d77f04df68b3a489289c20d96d80bfa07515f4fc699f1bdb5f87",
+  "prediction_file_sha256": "bc5c2dd2b02b68e1dea8a29a8d5426ae160e19ce48ca3b08cf1df7a76dc14c3e",
+  "models": 5,
+  "prediction_matches": 5080,
+  "max_probability_difference": 3.3306690738754696e-16,
+  "warnings": 0,
+  "benchmark_scope": "DECISION_MODEL_ONLY",
+  "full_pipeline_latency_measured": false,
+  "feature_generation_included": false,
+  "model_parameters_modified": false,
+  "thresholds_modified": false,
+  "original_benchmark_preserved": true,
+  "verified_benchmark_sha256": "0d6b18bcea41a6f6efda2648077c1b48907ac6b57db706e12b80bd3aed87a6e5"
+}

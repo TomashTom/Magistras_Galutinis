@@ -1,0 +1,9 @@
+﻿method,first_place_fraction,top3_fraction,mean_rank,median_rank
+Full Fusion V6,0.0,3e-05,7.91446,8.0
+Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,0.0,0.00615,5.33482,5.0
+Adaptyvusis klasifikatorių poros derinimas,0.0,0.0,6.03527,6.0
+Detektorių požymių L1 logistinė regresija,0.2698,0.45925,3.70423,4.0
+Klasifikavimo ir aptikimo požymių L2 logistinė regresija,0.02129,0.59174,3.21763,3.0
+"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",0.0,0.74443,3.00698,3.0
+Visų keturių požymių grupių gradientinis stiprinimas,0.63288,0.99327,1.41803,1.0
+Visų keturių požymių grupių atsitiktinių miškų metodas,0.07603,0.20513,5.36858,7.0

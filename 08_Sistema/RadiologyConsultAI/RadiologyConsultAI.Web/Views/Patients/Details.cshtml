@@ -254,16 +254,16 @@
             if (item.FractureDetected == true)
             {
                 resultClass = "pd-ai-positive";
-                resultKey = "FusionV6.State.Detected";
+                resultKey = item.IsFusionV7Analysis ? "FusionV7.State.Positive" : "FusionV6.State.Detected";
             }
             else if (item.FractureDetected == false)
             {
-                if (item.IsFusionV6Analysis && !votes.HasValue)
+                if (item.IsIntegratedFusionAnalysis && !item.IsFusionV7Analysis && !votes.HasValue)
                 {
                     resultClass = "pd-ai-unknown";
                     resultKey = "FusionV6.State.Incomplete";
                 }
-                else if (item.IsFusionV6Analysis &&
+                else if (item.IsIntegratedFusionAnalysis && !item.IsFusionV7Analysis &&
                          votes.GetValueOrDefault() > 0)
                 {
                     resultClass = "pd-ai-suspected";
@@ -272,7 +272,7 @@
                 else
                 {
                     resultClass = "pd-ai-negative";
-                    resultKey = "FusionV6.State.NotDetected";
+                    resultKey = item.IsFusionV7Analysis ? "FusionV7.State.Negative" : "FusionV6.State.NotDetected";
                 }
             }
             else
@@ -294,18 +294,18 @@
         </div>
     }
 
-    @if (item.IsFusionV6Analysis && votes.HasValue)
+    @if (item.IsIntegratedFusionAnalysis && votes.HasValue)
     {
         <div class="pd-ai-votes">
             <span class="pd-ai-vote-positive">
-                @L["PatientAI.Detected"]: @votes.Value/8
+                @L["PatientAI.Detected"]: @(votes.Value)/@(item.ExpectedClassifierCount)
             </span>
             <span class="pd-ai-vote-negative">
-                @L["PatientAI.NotDetected"]: @(8 - votes.Value)/8
+                @L["PatientAI.NotDetected"]: @(item.ExpectedClassifierCount - votes.Value)/@(item.ExpectedClassifierCount)
             </span>
         </div>
 
-        @if (item.FractureDetected == false && votes.Value > 0)
+        @if (!item.IsFusionV7Analysis && item.FractureDetected == false && votes.Value > 0)
         {
             <div class="pd-ai-detail">
                 @L["FusionV6.OriginalDecision"]:
@@ -313,7 +313,7 @@
             </div>
         }
     }
-    else if (item.IsFusionV6Analysis)
+    else if (item.IsIntegratedFusionAnalysis)
     {
         <div class="pd-ai-detail">
             @L["FusionV6.IncompleteEvidence"]

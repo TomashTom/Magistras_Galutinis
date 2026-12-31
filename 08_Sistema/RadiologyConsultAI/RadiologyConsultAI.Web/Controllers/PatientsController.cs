@@ -233,9 +233,10 @@ public class PatientsController : Controller
                 StudyType = c.StudyType,
                 Status = c.Status,
                 HasAIAnalysis = ai != null,
-                    IsFusionV6Analysis = ai != null &&
+                    IsIntegratedFusionAnalysis = ai != null &&
                         ai.ModelVersion != null &&
-                        ai.ModelVersion.StartsWith("Full Fusion V6"),
+                        global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(ai.ModelVersion),
+                    IsFusionV7Analysis = global::RadiologyConsultAI.Application.AI.FusionModelVersion.IsV7(ai?.ModelVersion),
                     PatientFusionDetailsJson = ai?.FusionDetailsJson,
                     LegacyDecisionConflict = ai != null &&
                         ai.ClassificationFractureDetected.HasValue &&
@@ -244,7 +245,7 @@ public class PatientsController : Controller
                         ai.DetectorFractureDetected.Value,
                     ModelsDisagree = ai != null &&
                     (ai.ModelVersion != null &&
-                     ai.ModelVersion.StartsWith("Full Fusion V6")
+                     global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(ai.ModelVersion)
                         ? ai.ModelDisagreementScore > 0
                         : (ai.ModelDisagreement == true ||
                            (ai.ClassificationFractureDetected.HasValue &&
@@ -254,7 +255,7 @@ public class PatientsController : Controller
                 FractureDetected = ai == null
                     ? null
                     : (ai.ModelVersion != null &&
-                       ai.ModelVersion.StartsWith("Full Fusion V6")
+                       global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(ai.ModelVersion)
                         ? ai.FractureDetected
                         : RadiologyConsultAI.Application.AI.IntegratedFractureDecision.Calculate(
                             ai.ClassificationFractureDetected ?? ai.FractureDetected,

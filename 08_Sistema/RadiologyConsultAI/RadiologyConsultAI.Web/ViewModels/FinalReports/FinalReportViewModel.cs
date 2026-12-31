@@ -78,6 +78,12 @@ public class FinalReportViewModel
     public double? AIFusionScore { get; set; }
     // Full Fusion V6
     public string? AIModelVersion { get; set; }
+
+    public bool IsFusionV7 =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.IsV7(AIModelVersion);
+
+    public bool HasFusionDecision =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(AIModelVersion);
     public double? AIClassificationThreshold { get; set; }
     public double? AIClassificationMargin { get; set; }
     public double? AIModelDisagreementScore { get; set; }

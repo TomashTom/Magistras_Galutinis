@@ -334,7 +334,8 @@ public class FinalReportPdfService
         IContainer container,
         FinalReportPdfData data)
     {
-        bool v6 = IsV6(data);
+        bool v6 = IsIntegratedFusion(data);
+        bool isV7 = IsV7(data);
 
         string decisionColor =
             data.AIFractureDetected == true ? Green :
@@ -401,10 +402,11 @@ public class FinalReportPdfService
                             row.RelativeItem().Element(c =>
                                 Metric(
                                     c,
-                                    v6 ? "KLASIFIKAVIMAS"
+                                    isV7 ? "K5 DIAGNOSTINIS ĮVERTIS" : v6 ? "KLASIFIKAVIMAS"
                                        : "DENSENET161",
                                     data.AIFractureProbability,
-                                    Teal));
+                                    Teal,
+                                    isV7));
 
                             row.RelativeItem().Element(c =>
                                 Metric(
@@ -428,13 +430,21 @@ public class FinalReportPdfService
                                     Green));
                         });
 
+                        if (isV7)
+                        {
+                            body.Item()
+                                .Text("K5 įvertis nėra kalibruota klinikinė lūžio tikimybė. Tyrimo prototipas.")
+                                .FontSize(8)
+                                .FontColor(Muted);
+                        }
+
                         if (v6)
                         {
                             body.Item().Element(c =>
                                 ThresholdScale(
                                     c,
                                     data.AIFractureProbability,
-                                    data.AIClassificationThreshold));
+                                    data.AIClassificationThreshold, isV7));
 
                             body.Item().Row(row =>
                             {
@@ -507,7 +517,8 @@ public class FinalReportPdfService
         IContainer container,
         string label,
         double? value,
-        string color)
+        string color,
+        bool diagnosticScore = false)
     {
         container
             .Background(Surface)
@@ -523,7 +534,7 @@ public class FinalReportPdfService
                     .FontColor(Muted);
 
                 column.Item()
-                    .Text(Percent(value))
+                    .Text(diagnosticScore ? value?.ToString("F6") ?? "—" : Percent(value))
                     .FontSize(21)
                     .Bold()
                     .FontColor(Ink);
@@ -558,7 +569,8 @@ public class FinalReportPdfService
     private static void ThresholdScale(
         IContainer container,
         double? probability,
-        double? threshold)
+        double? threshold,
+        bool diagnosticScore = false)
     {
         container.Column(column =>
         {
@@ -567,14 +579,14 @@ public class FinalReportPdfService
             column.Item().Row(row =>
             {
                 row.RelativeItem()
-                    .Text("KLASIFIKAVIMO SKALĖ")
+                    .Text(diagnosticScore ? "K5 DIAGNOSTINĖ SKALĖ" : "KLASIFIKAVIMO SKALĖ")
                     .FontSize(7)
                     .Bold()
                     .FontColor(Muted);
 
                 row.RelativeItem()
                     .AlignRight()
-                    .Text($"Sprendimo slenkstis: {Percent(threshold)}")
+                    .Text($"Sprendimo slenkstis: {(diagnosticScore ? threshold?.ToString("F2") ?? "—" : Percent(threshold))}")
                     .FontSize(8)
                     .SemiBold();
             });
@@ -607,19 +619,19 @@ public class FinalReportPdfService
             column.Item().Row(row =>
             {
                 row.RelativeItem()
-                    .Text("0 %")
+                    .Text(diagnosticScore ? "0" : "0 %")
                     .FontSize(7)
                     .FontColor(Muted);
 
                 row.RelativeItem()
                     .AlignCenter()
-                    .Text($"DI įvertis: {Percent(probability)}")
+                    .Text($"DI įvertis: {(diagnosticScore ? probability?.ToString("F6") ?? "—" : Percent(probability))}")
                     .FontSize(8)
                     .Bold();
 
                 row.RelativeItem()
                     .AlignRight()
-                    .Text("100 %")
+                    .Text(diagnosticScore ? "1" : "100 %")
                     .FontSize(7)
                     .FontColor(Muted);
             });
@@ -840,16 +852,16 @@ public class FinalReportPdfService
                         110));
             });
 
-            if (IsV6(data))
+            if (IsIntegratedFusion(data))
             {
                 column.Item().Element(c =>
                     VisualLegend(c));
 
                 column.Item().Element(c =>
-                    Heading(c, "06", "Full Fusion V6 architektūra"));
+                    Heading(c, "06", IsV7(data) ? "Full Fusion V7 architektūra" : "Full Fusion V6 architektūra"));
 
                 column.Item().ShowEntire().Element(c =>
-                    Architecture(c));
+                    Architecture(c, data));
 
                 column.Item().Row(row =>
                 {
@@ -1057,7 +1069,7 @@ public class FinalReportPdfService
     // FUSION V6 ARCHITECTURE
     // ========================================================
 
-    private static void Architecture(IContainer container)
+    private static void Architecture(IContainer container, FinalReportPdfData data)
     {
         container.Column(column =>
         {
@@ -1069,8 +1081,8 @@ public class FinalReportPdfService
 
                 row.RelativeItem().Element(c =>
                     ArchitectureNode(
-                        c, "08", "Klasifikatoriai",
-                        "MIX_B"));
+                        c, IsV7(data) ? "02" : "08", "Klasifikatoriai",
+                        IsV7(data) ? "MIX_G" : "MIX_B"));
 
                 row.RelativeItem().Element(c =>
                     ArchitectureNode(
@@ -1119,7 +1131,7 @@ public class FinalReportPdfService
                 {
                     fusion.Item()
                         .AlignCenter()
-                        .Text("FULL FUSION V6.0")
+                        .Text(IsV7(data) ? "FULL FUSION V7.0 / K5" : "FULL FUSION V6.0")
                         .FontSize(12)
                         .Bold()
                         .FontColor(Mint);
@@ -1127,7 +1139,9 @@ public class FinalReportPdfService
                     fusion.Item()
                         .AlignCenter()
                         .Text(
-                            "Klasifikavimas | Lokalizacija | Anatominė zona")
+                            IsV7(data)
+                                ? "K5 (84 požymiai) | Lokalizacija | Z08"
+                                : "Klasifikavimas | Lokalizacija | Anatominė zona")
                         .FontSize(7.5f)
                         .FontColor("#FFFFFF");
                 });
@@ -1277,10 +1291,11 @@ public class FinalReportPdfService
     // DATA FORMATTING
     // ========================================================
 
-    private static bool IsV6(FinalReportPdfData data) =>
-        data.AIModelVersion?.StartsWith(
-            "Full Fusion V6",
-            StringComparison.OrdinalIgnoreCase) == true;
+    private static bool IsIntegratedFusion(FinalReportPdfData data) =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(data.AIModelVersion);
+
+    private static bool IsV7(FinalReportPdfData data) =>
+        global::RadiologyConsultAI.Application.AI.FusionModelVersion.IsV7(data.AIModelVersion);
 
     private static string Safe(string? value) =>
         string.IsNullOrWhiteSpace(value)

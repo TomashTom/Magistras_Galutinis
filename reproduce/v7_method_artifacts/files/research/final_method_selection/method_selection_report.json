@@ -1,0 +1,42 @@
+{
+  "status": "FINAL_MULTICRITERIA_ANALYSIS_COMPLETE",
+  "methods": 8,
+  "criteria": [
+    "sensitivity",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "e2e_balanced_accuracy",
+    "positive_e2e",
+    "source_macro_f1"
+  ],
+  "scenarios": [
+    "EQUAL",
+    "FRACTURE_SAFETY",
+    "DIAGNOSTIC_BALANCE",
+    "FULL_SYSTEM"
+  ],
+  "weight_samples": 100000,
+  "random_seed": 42,
+  "weight_distribution": "DIRICHLET_UNIFORM_SIMPLEX",
+  "metric_scaling": "ORIGINAL_0_1",
+  "retrospective_analysis": true,
+  "weights_prespecified_before_test": false,
+  "independent_confirmation": false,
+  "complexity_included_in_score": false,
+  "runtime_included_in_score": false,
+  "statistical_significance_included_in_score": false,
+  "primary_candidate": "K2",
+  "full_fusion_candidate": "K5",
+  "final_method_selected": false,
+  "model_parameters_modified": false,
+  "thresholds_modified": false,
+  "tables": {
+    "final_method_comparison.csv": "f8ce1f1c2e551a02782a21be0a4014d42c70fbee1919ae14aa7eb6a3ac9bace1",
+    "pareto_analysis.csv": "c0d86c5c9823874c365c99b0a875c8431d988975c6bcb5b6fd94e2162232f7bd",
+    "priority_scenario_results.csv": "24964a13688bc2b42adca564d00cd8dd0a9ff3c52cb966318b502c89e083b427",
+    "weight_sensitivity_results.csv": "f46435a6049c2956e63f4e9d38b90b749d897cacbbf1851c0d4625fedd98a2bb",
+    "source_selection_metrics.csv": "65eada6b1d007bf97711cbe84b2b2988fb7ca00cc3a48416eb4086bb5d4502fd"
+  },
+  "scenario_weights_sha256": "b9bded0192c5120583fe75e75fc99f0316c247d15bbc87e24b1424d0f6d6835f"
+}

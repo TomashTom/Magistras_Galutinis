@@ -1,0 +1,5 @@
+﻿dataset,category,metric,before,after,difference,difference_pp,excluded_images
+Primary test cohort of 212 images,diagnostic,Number of cases,212.0,207.0,-5.0,,5.0
+Exploratory test cohort of 289 images,diagnostic,Number of cases,289.0,289.0,0.0,,0.0
+Retrospective test cohort of 515 images,diagnostic,Number of cases,515.0,509.0,-6.0,,6.0
+"Combined TEST212, TEST289 and TEST515 cohort",diagnostic,Number of cases,1016.0,1005.0,-11.0,,11.0

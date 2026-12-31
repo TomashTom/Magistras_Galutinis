@@ -1,0 +1,367 @@
+[
+  {
+    "family": "ADAPTIVE",
+    "configurations": 66,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "direction": [
+        "-1",
+        "1"
+      ]
+    }
+  },
+  {
+    "family": "ADDITIVE",
+    "configurations": 275,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "weight": [
+        "0.1",
+        "0.25",
+        "0.4",
+        "0.5",
+        "0.75"
+      ]
+    }
+  },
+  {
+    "family": "ANATOMY_GUIDED",
+    "configurations": 99,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "beta": [
+        "0.0",
+        "0.25",
+        "0.5"
+      ]
+    }
+  },
+  {
+    "family": "BIDIRECTIONAL",
+    "configurations": 330,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "beta": [
+        "0.25",
+        "0.5"
+      ]
+    }
+  },
+  {
+    "family": "CAM_GUIDED",
+    "configurations": 99,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "beta": [
+        "0.0",
+        "0.25",
+        "0.5"
+      ]
+    }
+  },
+  {
+    "family": "FULL_ADAPTIVE",
+    "configurations": 99,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "beta": [
+        "0.0",
+        "0.25",
+        "0.5"
+      ]
+    }
+  },
+  {
+    "family": "LOG_ODDS",
+    "configurations": 275,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "weight": [
+        "0.1",
+        "0.25",
+        "0.4",
+        "0.5",
+        "0.75"
+      ]
+    }
+  },
+  {
+    "family": "MIX_G_CONTROL",
+    "configurations": 1,
+    "parameters": {
+      "threshold": [
+        "0.68"
+      ]
+    }
+  },
+  {
+    "family": "MULTIPLICATIVE",
+    "configurations": 275,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "weight": [
+        "0.1",
+        "0.25",
+        "0.4",
+        "0.5",
+        "0.75"
+      ]
+    }
+  },
+  {
+    "family": "RESCUE",
+    "configurations": 165,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ]
+    }
+  },
+  {
+    "family": "SUPPRESSION",
+    "configurations": 165,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "detector": [
+        "HYBRID",
+        "INDIVIDUAL_MEAN",
+        "RAW",
+        "YOLO26",
+        "YOLO26_HYBRID"
+      ],
+      "alpha": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ]
+    }
+  },
+  {
+    "family": "THRESHOLD",
+    "configurations": 11,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ]
+    }
+  },
+  {
+    "family": "WEIGHTED",
+    "configurations": 55,
+    "parameters": {
+      "threshold": [
+        "0.3",
+        "0.35",
+        "0.4",
+        "0.45",
+        "0.5",
+        "0.55",
+        "0.6",
+        "0.65",
+        "0.7",
+        "0.75",
+        "0.8"
+      ],
+      "classifier_weight": [
+        "0",
+        "0.25",
+        "0.5",
+        "0.75",
+        "1"
+      ]
+    }
+  }
+]

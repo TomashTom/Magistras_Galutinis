@@ -8,7 +8,9 @@ param(
 
     [ValidateSet(
         "RadiologyConsultAI_FusionV6",
-        "RadiologyConsultAI_FusionV6_Clean"
+        "RadiologyConsultAI_FusionV6_Clean",
+        "RadiologyConsultAI_FusionV7",
+        "RadiologyConsultAI_FusionV7_Clean"
     )]
     [string]$Database = "RadiologyConsultAI_FusionV6"
 )
@@ -24,7 +26,28 @@ $VenvPython = Join-Path $Venv "Scripts\python.exe"
 
 Set-Location $Root
 
-Write-Host "FULL FUSION V6 - AUTOMATED SETUP"
+$DatabaseConfig = Join-Path $App "system_runtime\database_config.json"
+
+if (
+    -not $PSBoundParameters.ContainsKey("Database") -and
+    (Test-Path $DatabaseConfig -PathType Leaf)
+) {
+    $Database = [string](
+        (Get-Content $DatabaseConfig -Raw | ConvertFrom-Json).database
+    )
+}
+
+if ($Database -notin @(
+    "RadiologyConsultAI_FusionV6",
+    "RadiologyConsultAI_FusionV6_Clean",
+    "RadiologyConsultAI_FusionV7",
+    "RadiologyConsultAI_FusionV7_Clean"
+)) {
+    throw "Unsupported database configuration."
+}
+
+
+Write-Host "RADIOLOGY CONSULT AI - AUTOMATED SETUP"
 
 $Ports = @(
     Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
@@ -229,38 +252,13 @@ Write-Host "`n[7/9] INITIALIZE DATABASE"
 $DatabaseInitializer = Join-Path $Root `
     "08_Sistema\RadiologyConsultAI\deployment_tools\Initialize_Database.ps1"
 
+Write-Host "Selected database: $Database"
+
 & $DatabaseInitializer `
     -Server "." `
     -Database $Database
 
-# Configure only the explicitly selected local database.
-$DatabaseFiles = @(
-    "$App\Start_System.ps1",
-    "$App\RadiologyConsultAI.Web\Program.cs",
-    "$App\RadiologyConsultAI.Web\appsettings.json"
-)
 
-foreach ($File in $DatabaseFiles) {
-
-    $Content = [IO.File]::ReadAllText($File)
-
-    # Preserve the shared startup mutex name.
-    $Updated = [regex]::Replace(
-        $Content,
-        'RadiologyConsultAI_FusionV6(?:_Clean)?(?![A-Za-z0-9_])',
-        $Database
-    )
-
-    if ($Updated -ne $Content) {
-        [IO.File]::WriteAllText(
-            $File,
-            $Updated,
-            [System.Text.UTF8Encoding]::new($false)
-        )
-    }
-}
-
-Write-Host "Selected database: $Database"
 
 Write-Host "`n[8/9] BUILD DOTNET APPLICATION"
 
@@ -303,6 +301,15 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Runtime verification: PASS"
+
+[ordered]@{
+    schema_version = 1
+    database = $Database
+} | ConvertTo-Json |
+    Set-Content $DatabaseConfig -Encoding UTF8
+
+Write-Host "Database configuration saved: PASS"
+
 
 Write-Host "`n=========================================="
 Write-Host "Group: $Group"

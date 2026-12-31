@@ -1,0 +1,39 @@
+﻿dataset_id,dataset,task,split,images,unique_images,duplicate_occurrences,annotation_records,images_without_annotation_record,annotation_record_coverage_percent
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v3,Anatomijos segmentavimo duomenys V3,Anatomy segmentation,TRAIN,294,294,0,294,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v3,Anatomijos segmentavimo duomenys V3,Anatomy segmentation,VALID,57,57,0,57,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4,Anatomijos segmentavimo duomenys V4,Anatomy segmentation,TRAIN,294,294,0,294,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4,Anatomijos segmentavimo duomenys V4,Anatomy segmentation,VALID,57,57,0,57,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4_expanded,Išplėstas anatomijos segmentavimo rinkinys V4,Anatomy segmentation,TRAIN,423,423,0,423,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4_expanded,Išplėstas anatomijos segmentavimo rinkinys V4,Anatomy segmentation,VALID,57,57,0,57,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5,Anatomijos segmentavimo duomenys V5,Anatomy segmentation,TRAIN,412,412,0,412,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5,Anatomijos segmentavimo duomenys V5,Anatomy segmentation,VALID,54,54,0,54,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_final,Galutinis anatomijos segmentavimo rinkinys V5,Anatomy segmentation,TRAIN,484,484,0,484,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_final,Galutinis anatomijos segmentavimo rinkinys V5,Anatomy segmentation,VALID,66,66,0,66,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined,Patikslintas anatomijos segmentavimo rinkinys V5,Anatomy segmentation,TRAIN,484,484,0,484,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined,Patikslintas anatomijos segmentavimo rinkinys V5,Anatomy segmentation,VALID,66,66,0,66,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined_v2,Antras patikslintas anatomijos rinkinys V5,Anatomy segmentation,TRAIN,484,484,0,484,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined_v2,Antras patikslintas anatomijos rinkinys V5,Anatomy segmentation,VALID,66,66,0,66,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_v4_manual_review,Rankiniu būdu peržiūrėti anatomijos duomenys V4,Manual review,TRAIN,96,96,0,96,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_v4_manual_review,Rankiniu būdu peržiūrėti anatomijos duomenys V4,Manual review,VALID,29,29,0,29,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v4_mixed_v1,Mišrus lūžių aptikimo rinkinys V4,Fracture detection,TRAIN,4149,4149,0,4149,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v4_mixed_v1,Mišrus lūžių aptikimo rinkinys V4,Fracture detection,VALID,523,523,0,523,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v5_mixed_v1,Mišrus lūžių aptikimo rinkinys V5,Fracture detection,TRAIN,5131,5131,0,5131,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v5_mixed_v1,Mišrus lūžių aptikimo rinkinys V5,Fracture detection,VALID,634,634,0,634,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_A_v1,Lūžių aptikimo rinkinys A (V1),Fracture detection,TRAIN,443,443,0,443,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_A_v1,Lūžių aptikimo rinkinys A (V1),Fracture detection,VALID,107,107,0,107,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_B_500pedia_v1,Lūžių aptikimo rinkinys B su 500 Pedia vaizdų (V1),Fracture detection,TRAIN,943,943,0,943,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_B_500pedia_v1,Lūžių aptikimo rinkinys B su 500 Pedia vaizdų (V1),Fracture detection,VALID,107,107,0,107,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/detection_dataset_v1,Lūžių aptikimo duomenys V1,Fracture detection,TRAIN,3966,3966,0,3966,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/detection_dataset_v1,Lūžių aptikimo duomenys V1,Fracture detection,VALID,700,700,0,700,0,100.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/staging/bonefract_v5_arm_review,BoneFract rankos vaizdų peržiūros rinkinys V5,Staging,TRAIN,4477,4245,232,0,4477,0.0
+Magistras_Naujas_Nepriklausomas_Tyrimas/data/staging/bonefract_v5_arm_review,BoneFract rankos vaizdų peržiūros rinkinys V5,Staging,VALID,560,557,3,0,560,0.0
+data/derived/anatomy_yolo_v1,YOLO anatomijos duomenys V1,Anatomy segmentation,TRAIN,245,245,0,245,0,100.0
+data/derived/anatomy_yolo_v1,YOLO anatomijos duomenys V1,Anatomy segmentation,VALID,60,60,0,60,0,100.0
+data/derived/anatomy_yolo_v2,YOLO anatomijos duomenys V2,Anatomy segmentation,TRAIN,444,444,0,444,0,100.0
+data/derived/anatomy_yolo_v2,YOLO anatomijos duomenys V2,Anatomy segmentation,VALID,78,78,0,78,0,100.0
+data/derived/fracture_yolo_v1,YOLO lūžių aptikimo duomenys V1,Fracture detection,TRAIN,310,310,0,310,0,100.0
+data/derived/fracture_yolo_v1,YOLO lūžių aptikimo duomenys V1,Fracture detection,VALID,66,66,0,66,0,100.0
+data/derived/fracture_yolo_v2_no_implant,YOLO lūžių aptikimo rinkinys V2 be implantų,Fracture detection,TRAIN,258,258,0,258,0,100.0
+data/derived/fracture_yolo_v2_no_implant,YOLO lūžių aptikimo rinkinys V2 be implantų,Fracture detection,VALID,66,66,0,66,0,100.0
+data/derived/fracture_yolo_v3,YOLO lūžių aptikimo duomenys V3,Fracture detection,TRAIN,644,644,0,644,0,100.0
+data/derived/fracture_yolo_v3,YOLO lūžių aptikimo duomenys V3,Fracture detection,VALID,66,66,0,66,0,100.0

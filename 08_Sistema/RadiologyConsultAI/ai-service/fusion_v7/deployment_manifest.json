@@ -1,0 +1,30 @@
+{
+  "status": "FROZEN",
+  "version": "7.0",
+  "method": "V7_K5_ABCD_HGB",
+  "threshold": 0.3,
+  "feature_count": 84,
+  "research_only": true,
+  "clinical_validation_completed": false,
+  "runtime_fingerprint": "55a6629006046aa926135853f464ec83fa9dbc9463752d93b426fa54bc059a12",
+  "files": {
+    "main_v7.py": "630b07d6c95159fe6fef68de8557396747aa56d3d40046514bc5c7841b2ddf07",
+    "fusion_v6_adapter.py": "e1e56a84ec2ded79f0f4706cdc30dcfb94dc1136cd8660d6bb7ae82e0e544ff9",
+    "fusion_v6_visualization.py": "e0e09f7427e0855c7d10d4fc2d064d9ea02dddb083c5ad2746883e0d720d0e0f",
+    "fusion_v7/decision.py": "b970812ed0b996b561aeac9f7a1fab6cdd41ada3a998a41773fd1d863f40f78c",
+    "fusion_v7/feature_builder.py": "2638da4dde36b5e861e9c2037d84f67555ac4bb1e416149cc3999b45c5a6caa4",
+    "fusion_v7/live_pipeline.py": "a5f4ba320f0e715d3add01009eb1bc35e3576514c0a6f85ad749837051761d1a",
+    "fusion_v7/artifacts/full_fusion_v7_final_method_lock.json": "500dc9154c7537947fccb5913141fefb7b50a7e5f7d88da35a406940b4cd16bd",
+    "fusion_v7/artifacts/V7_K5_ABCD_HGB.json": "4f68d8413e3366652dea35115d39cc9554146f95bfebeace8157e9fbeeff5f32",
+    "fusion_v7/artifacts/V7_K5_ABCD_HGB.joblib": "90c1005ea8411e27e771e76de3e1bdbc420b081550b53598fd7addb58559ec05"
+  },
+  "verification": {
+    "live_images": 1016,
+    "feature_mismatches": 0,
+    "class_mismatches": 0,
+    "api_images": 6,
+    "api_visualizations": 24,
+    "live_report_sha256": "41a9f9d92b47e0d3a5d44d88be624e59bd5d2f76492c88c500cba18d3ca96554",
+    "api_report_sha256": "a4d32ef90cd71153429615a72a13b6fcfbc6b302c3e4c2a03940e6199d9b8174"
+  }
+}

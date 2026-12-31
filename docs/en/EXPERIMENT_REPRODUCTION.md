@@ -1,3 +1,5 @@
+> **Current V7 workflow:** see [V7 reproduction](V7_REPRODUCTION.md). Historical V6 information is preserved below.
+
 # Experiment reproduction
 
 ## 1. Reproduction levels

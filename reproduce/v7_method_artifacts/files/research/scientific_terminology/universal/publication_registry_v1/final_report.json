@@ -1,0 +1,24 @@
+{
+  "status": "PRESENTATION_REGISTRY_COMPLETE",
+  "total_records": 1469,
+  "newly_named": 164,
+  "unresolved_records": 0,
+  "presentation_coverage_percent": 100.0,
+  "module_checks": 5876,
+  "semantic_review_completed": false,
+  "formula_semantics_verified": false,
+  "original_identifiers_preserved": true,
+  "original_results_modified": false,
+  "figures_regenerated": false,
+  "final_method_lock_sha256": "500dc9154c7537947fccb5913141fefb7b50a7e5f7d88da35a406940b4cd16bd",
+  "artifacts": {
+    "algorithm_definitions_pending.csv": "cc1d0fc6f4af3870c711d456cbba56a56abfc5b4fe661975d160320b3240b677",
+    "scientific_names_EN.csv": "f3297405a2d8f33bf7af6a4dd179fbf75a47a629a01fb14aa07a4de75da388c2",
+    "scientific_names_LT.csv": "a71ada96fdf85e61ba07b287b6a7a9342e82ef21b0e823b0047e2e62af0815be",
+    "terminology.py": "18e31692735b8ed3af46f5602579f3c3dbf98652332c7091b83e651951a9cfd6",
+    "terminology_registry.csv": "6ec0777dc1ae01d6c4f01a720059b27a131b64cbe0e413a7eadd84c7b4fc51ee",
+    "terminology_registry.json": "a47baf2a85e6ac6e3fa6bb368c5e3dbd7bacbcabb1dceaf596663806660c3034",
+    "unresolved_identifiers.csv": "cc1d0fc6f4af3870c711d456cbba56a56abfc5b4fe661975d160320b3240b677"
+  },
+  "publication_registry_version": "V1"
+}

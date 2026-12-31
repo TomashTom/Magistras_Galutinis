@@ -144,3 +144,9 @@ reproduce/migration/
 secrets.json
 sources.local.json
 appsettings.Local.json
+/reproduce/datasets/
+/reproduce/experiments/
+/reproduce/models/
+/reproduce/system/
+**/deployment_tools/production_guarded_launcher_preparation_v7.json
+**/deployment_tools/system_shutdown_verification_v7.json

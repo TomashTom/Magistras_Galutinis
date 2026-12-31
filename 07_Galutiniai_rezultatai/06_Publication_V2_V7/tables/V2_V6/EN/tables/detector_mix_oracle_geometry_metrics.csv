@@ -1,0 +1,4 @@
+﻿metric,value
+Original IoU,0.6809282787263569
+Oracle center-corrected IoU,0.7664758930627096
+Oracle size-corrected IoU,0.7471978829080812

@@ -1,0 +1,281 @@
+﻿subset,method_a,method_b,images,both_correct,both_wrong,a_only_correct,b_only_correct,disagreement,double_fault_rate,oracle_pair_accuracy
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,212,171,38,2,1,0.0141509433962264,0.1792452830188679,0.8207547169811321
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,212,172,37,1,2,0.0141509433962264,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,212,169,31,4,8,0.0566037735849056,0.1462264150943396,0.8537735849056604
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,212,171,37,2,2,0.0188679245283018,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,164,37,9,2,0.0518867924528301,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,212,166,37,7,2,0.0424528301886792,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,212,170,36,3,3,0.0283018867924528,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,212,171,37,1,3,0.0188679245283018,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,212,168,31,4,9,0.0613207547169811,0.1462264150943396,0.8537735849056604
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,212,170,37,2,3,0.0235849056603773,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,162,36,10,4,0.0660377358490566,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,212,164,36,8,4,0.0566037735849056,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,212,168,35,4,5,0.0424528301886792,0.1650943396226415,0.8349056603773585
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,212,169,30,5,8,0.0613207547169811,0.1415094339622641,0.8584905660377359
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,212,170,35,4,3,0.0330188679245283,0.1650943396226415,0.8349056603773585
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,164,36,10,2,0.0566037735849056,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,212,166,36,8,2,0.0471698113207547,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,212,171,36,3,2,0.0235849056603773,0.1698113207547169,0.8301886792452831
+Pagrindinis 212 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,212,170,32,7,3,0.0471698113207547,0.1509433962264151,0.8490566037735849
+Pagrindinis 212 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,165,34,12,1,0.0613207547169811,0.160377358490566,0.839622641509434
+Pagrindinis 212 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,212,166,33,11,2,0.0613207547169811,0.1556603773584905,0.8443396226415094
+Pagrindinis 212 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,212,170,32,7,3,0.0471698113207547,0.1509433962264151,0.8490566037735849
+Pagrindinis 212 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",212,165,38,8,1,0.0424528301886792,0.1792452830188679,0.8207547169811321
+Pagrindinis 212 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,212,167,38,6,1,0.0330188679245283,0.1792452830188679,0.8207547169811321
+Pagrindinis 212 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,212,171,37,2,2,0.0188679245283018,0.1745283018867924,0.8254716981132075
+Pagrindinis 212 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,212,166,44,0,2,0.0094339622641509,0.2075471698113207,0.7924528301886793
+Pagrindinis 212 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,212,165,38,1,8,0.0424528301886792,0.1792452830188679,0.8207547169811321
+Pagrindinis 212 vaizdų testavimo rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,212,167,38,1,6,0.0330188679245283,0.1792452830188679,0.8207547169811321
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,289,162,59,5,63,0.2352941176470588,0.2041522491349481,0.7958477508650519
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,289,162,70,5,52,0.1972318339100346,0.2422145328719723,0.7577854671280276
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,289,146,26,21,96,0.4048442906574394,0.0899653979238754,0.9100346020761244
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,289,160,63,7,59,0.2283737024221453,0.2179930795847751,0.7820069204152249
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,155,45,12,77,0.3079584775086505,0.1557093425605536,0.8442906574394463
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,289,156,49,11,73,0.2906574394463668,0.1695501730103806,0.8304498269896193
+Tiriamasis 289 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,289,158,93,9,29,0.1314878892733564,0.3217993079584775,0.6782006920415224
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,289,209,59,16,5,0.0726643598615917,0.2041522491349481,0.7958477508650519
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,289,202,24,23,40,0.2179930795847751,0.0830449826989619,0.916955017301038
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,289,214,59,11,5,0.0553633217993079,0.2041522491349481,0.7958477508650519
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,206,38,19,26,0.1557093425605536,0.1314878892733564,0.8685121107266436
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,289,205,40,20,24,0.1522491349480969,0.1384083044982699,0.8615916955017301
+Tiriamasis 289 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,289,180,57,45,7,0.1799307958477508,0.1972318339100346,0.8027681660899654
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,289,192,25,22,50,0.2491349480968858,0.0865051903114186,0.9134948096885812
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,289,204,60,10,15,0.0865051903114186,0.2076124567474048,0.7923875432525952
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,197,40,17,35,0.1799307958477508,0.1384083044982699,0.8615916955017301
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,289,198,44,16,31,0.1626297577854671,0.1522491349480969,0.8477508650519031
+Tiriamasis 289 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,289,180,68,34,7,0.1418685121107266,0.2352941176470588,0.7647058823529411
+Tiriamasis 289 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,289,204,32,38,15,0.1833910034602076,0.1107266435986159,0.889273356401384
+Tiriamasis 289 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,217,32,25,15,0.1384083044982699,0.1107266435986159,0.889273356401384
+Tiriamasis 289 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,289,213,31,29,16,0.1557093425605536,0.1072664359861591,0.8927335640138409
+Tiriamasis 289 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,289,167,27,75,20,0.328719723183391,0.0934256055363321,0.9065743944636678
+Tiriamasis 289 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",289,206,44,13,26,0.1349480968858131,0.1522491349480969,0.8477508650519031
+Tiriamasis 289 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,289,207,48,12,22,0.1176470588235294,0.1660899653979238,0.8339100346020761
+Tiriamasis 289 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,289,181,64,38,6,0.1522491349480969,0.2214532871972318,0.7785467128027682
+Tiriamasis 289 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,289,226,54,6,3,0.0311418685121107,0.1868512110726643,0.8131487889273357
+Tiriamasis 289 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,289,178,48,54,9,0.2179930795847751,0.1660899653979238,0.8339100346020761
+Tiriamasis 289 vaizdų testavimo rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,289,180,53,49,7,0.1937716262975778,0.1833910034602076,0.8166089965397924
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,515,488,19,5,3,0.0155339805825242,0.0368932038834951,0.9631067961165048
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,515,486,18,7,4,0.0213592233009708,0.0349514563106796,0.9650485436893204
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,515,480,14,13,8,0.0407766990291262,0.0271844660194174,0.9728155339805824
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,515,487,17,6,5,0.0213592233009708,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",515,486,15,7,7,0.0271844660194174,0.029126213592233,0.970873786407767
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,515,487,15,6,7,0.0252427184466019,0.029126213592233,0.970873786407767
+Retrospektyvus 515 vaizdų testavimo rinkinys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,515,484,15,9,7,0.0310679611650485,0.029126213592233,0.970873786407767
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,515,487,21,4,3,0.0135922330097087,0.0407766990291262,0.9592233009708738
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,515,479,15,12,9,0.0407766990291262,0.029126213592233,0.970873786407767
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,515,489,21,2,3,0.0097087378640776,0.0407766990291262,0.9592233009708738
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",515,486,17,5,7,0.0233009708737864,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,515,488,18,3,6,0.0174757281553398,0.0349514563106796,0.9650485436893204
+Retrospektyvus 515 vaizdų testavimo rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,515,485,18,6,6,0.0233009708737864,0.0349514563106796,0.9650485436893204
+Retrospektyvus 515 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,515,475,12,15,13,0.0543689320388349,0.0233009708737864,0.9766990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,515,485,18,5,7,0.0233009708737864,0.0349514563106796,0.9650485436893204
+Retrospektyvus 515 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",515,484,16,6,9,0.029126213592233,0.0310679611650485,0.9689320388349516
+Retrospektyvus 515 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,515,486,17,4,8,0.0233009708737864,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,515,487,21,3,4,0.0135922330097087,0.0407766990291262,0.9592233009708738
+Retrospektyvus 515 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,515,482,17,6,10,0.0310679611650485,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",515,483,17,5,10,0.029126213592233,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,515,483,16,5,11,0.0310679611650485,0.0310679611650485,0.9689320388349516
+Retrospektyvus 515 vaizdų testavimo rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,515,479,15,9,12,0.0407766990291262,0.029126213592233,0.970873786407767
+Retrospektyvus 515 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",515,487,17,5,6,0.0213592233009708,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,515,489,18,3,5,0.0155339805825242,0.0349514563106796,0.9650485436893204
+Retrospektyvus 515 vaizdų testavimo rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,515,488,20,4,3,0.0135922330097087,0.0388349514563106,0.9611650485436892
+Retrospektyvus 515 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,515,492,20,1,2,0.0058252427184466,0.0388349514563106,0.9611650485436892
+Retrospektyvus 515 vaizdų testavimo rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,515,486,17,7,5,0.0233009708737864,0.033009708737864,0.966990291262136
+Retrospektyvus 515 vaizdų testavimo rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,515,488,18,6,3,0.0174757281553398,0.0349514563106796,0.9650485436893204
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,501,333,97,7,64,0.1417165668662674,0.1936127744510978,0.8063872255489022
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,501,334,107,6,54,0.1197604790419161,0.2135728542914171,0.7864271457085829
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,501,315,57,25,104,0.2574850299401197,0.1137724550898203,0.8862275449101796
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,501,331,100,9,61,0.1397205588822355,0.1996007984031936,0.8003992015968064
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,319,82,21,79,0.1996007984031936,0.1636726546906187,0.8363273453093812
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,501,322,86,18,75,0.18562874251497,0.1716566866267465,0.8283433133732535
+Jungtinis TEST212 ir TEST289 rinkinys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,501,328,129,12,32,0.0878243512974051,0.2574850299401197,0.7425149700598802
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,501,380,96,17,8,0.0499001996007984,0.1916167664670658,0.8083832335329342
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,501,370,55,27,49,0.1516966067864271,0.1097804391217564,0.8902195608782435
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,501,384,96,13,8,0.0419161676646706,0.1916167664670658,0.8083832335329342
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,368,74,29,30,0.1177644710578842,0.1477045908183632,0.8522954091816367
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,501,369,76,28,28,0.1117764471057884,0.1516966067864271,0.8483033932135728
+Jungtinis TEST212 ir TEST289 rinkinys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,501,348,92,49,12,0.1217564870259481,0.1836327345309381,0.8163672654690619
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,501,361,55,27,58,0.1696606786427145,0.1097804391217564,0.8902195608782435
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,501,374,95,14,18,0.0638722554890219,0.1896207584830339,0.810379241516966
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,361,76,27,37,0.1277445109780439,0.1516966067864271,0.8483033932135728
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,501,364,80,24,33,0.1137724550898203,0.1596806387225549,0.8403193612774451
+Jungtinis TEST212 ir TEST289 rinkinys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,501,351,104,37,9,0.091816367265469,0.2075848303393213,0.7924151696606786
+Jungtinis TEST212 ir TEST289 rinkinys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,501,374,64,45,18,0.1257485029940119,0.1277445109780439,0.872255489021956
+Jungtinis TEST212 ir TEST289 rinkinys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,382,66,37,16,0.1057884231536926,0.1317365269461078,0.8682634730538922
+Jungtinis TEST212 ir TEST289 rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,501,379,64,40,18,0.1157684630738523,0.1277445109780439,0.872255489021956
+Jungtinis TEST212 ir TEST289 rinkinys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,501,337,59,82,23,0.2095808383233532,0.1177644710578842,0.8822355289421158
+Jungtinis TEST212 ir TEST289 rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",501,371,82,21,27,0.0958083832335329,0.1636726546906187,0.8363273453093812
+Jungtinis TEST212 ir TEST289 rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,501,374,86,18,23,0.0818363273453093,0.1716566866267465,0.8283433133732535
+Jungtinis TEST212 ir TEST289 rinkinys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,501,352,101,40,8,0.0958083832335329,0.2015968063872255,0.7984031936127745
+Jungtinis TEST212 ir TEST289 rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,501,392,98,6,5,0.0219560878243512,0.1956087824351297,0.8043912175648703
+Jungtinis TEST212 ir TEST289 rinkinys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,501,343,86,55,17,0.1437125748502994,0.1716566866267465,0.8283433133732535
+Jungtinis TEST212 ir TEST289 rinkinys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,501,347,91,50,13,0.1257485029940119,0.1816367265469061,0.8183632734530938
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,1016,821,116,12,67,0.077755905511811,0.1141732283464567,0.8858267716535433
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,1016,820,125,13,58,0.0698818897637795,0.1230314960629921,0.8769685039370079
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Detektorių požymių L1 logistinė regresija,1016,795,71,38,112,0.1476377952755905,0.0698818897637795,0.9301181102362204
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,1016,818,117,15,66,0.0797244094488189,0.1151574803149606,0.8848425196850394
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",1016,805,97,28,86,0.1122047244094488,0.0954724409448818,0.904527559055118
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,1016,809,101,24,82,0.1043307086614173,0.0994094488188976,0.9005905511811023
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,812,144,21,39,0.0590551181102362,0.1417322834645669,0.8582677165354331
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,1016,867,117,21,11,0.0314960629921259,0.1151574803149606,0.8848425196850394
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,1016,849,70,39,58,0.0954724409448818,0.0688976377952756,0.9311023622047244
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,1016,873,117,15,11,0.0255905511811023,0.1151574803149606,0.8848425196850394
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",1016,854,91,34,37,0.0698818897637795,0.0895669291338582,0.9104330708661418
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,1016,857,94,31,34,0.0639763779527559,0.09251968503937,0.90748031496063
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,833,110,55,18,0.0718503937007874,0.108267716535433,0.8917322834645669
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,1016,836,67,42,71,0.1112204724409448,0.0659448818897637,0.9340551181102362
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,1016,859,113,19,25,0.0433070866141732,0.1112204724409448,0.8887795275590551
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",1016,845,92,33,46,0.077755905511811,0.0905511811023622,0.9094488188976378
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,1016,850,97,28,41,0.0679133858267716,0.0954724409448818,0.904527559055118
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,838,125,40,13,0.0521653543307086,0.1230314960629921,0.8769685039370079
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,1016,856,81,51,28,0.077755905511811,0.0797244094488189,0.9202755905511812
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",1016,865,83,42,26,0.0669291338582677,0.0816929133858267,0.9183070866141732
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,1016,862,80,45,29,0.0728346456692913,0.0787401574803149,0.9212598425196852
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,816,74,91,35,0.124015748031496,0.0728346456692913,0.9271653543307088
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",1016,858,99,26,33,0.0580708661417322,0.0974409448818897,0.9025590551181102
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,1016,863,104,21,28,0.0482283464566929,0.1023622047244094,0.8976377952755905
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,840,121,44,11,0.0541338582677165,0.1190944881889763,0.8809055118110236
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys","Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,1016,884,118,7,7,0.0137795275590551,0.1161417322834645,0.8838582677165354
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys","Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,1016,829,103,62,22,0.0826771653543307,0.1013779527559055,0.8986220472440944
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,1016,835,109,56,16,0.0708661417322834,0.1072834645669291,0.8927165354330708
+BoneFract duomenys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,90,65,18,3,4,0.0777777777777777,0.2,0.8
+BoneFract duomenys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,90,67,21,1,1,0.0222222222222222,0.2333333333333333,0.7666666666666667
+BoneFract duomenys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,90,59,17,9,5,0.1555555555555555,0.1888888888888888,0.8111111111111111
+BoneFract duomenys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,90,65,19,3,3,0.0666666666666666,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",90,65,18,3,4,0.0777777777777777,0.2,0.8
+BoneFract duomenys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,90,64,18,4,4,0.0888888888888888,0.2,0.8
+BoneFract duomenys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,90,65,20,3,2,0.0555555555555555,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,90,65,18,4,3,0.0777777777777777,0.2,0.8
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,90,61,18,8,3,0.1222222222222222,0.2,0.8
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,90,67,20,2,1,0.0333333333333333,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",90,67,19,2,2,0.0444444444444444,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,90,66,19,3,2,0.0555555555555555,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,90,64,18,5,3,0.0888888888888888,0.2,0.8
+BoneFract duomenys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,90,59,17,9,5,0.1555555555555555,0.1888888888888888,0.8111111111111111
+BoneFract duomenys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,90,65,19,3,3,0.0666666666666666,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",90,65,18,3,4,0.0777777777777777,0.2,0.8
+BoneFract duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,90,65,19,3,3,0.0666666666666666,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,90,66,21,2,1,0.0333333333333333,0.2333333333333333,0.7666666666666667
+BoneFract duomenys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,90,62,20,2,6,0.0888888888888888,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",90,63,20,1,6,0.0777777777777777,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,90,62,20,2,6,0.0888888888888888,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,90,60,19,4,7,0.1222222222222222,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",90,67,20,1,2,0.0333333333333333,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,90,66,20,2,2,0.0444444444444444,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,90,65,20,3,2,0.0555555555555555,0.2222222222222222,0.7777777777777778
+BoneFract duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,90,68,21,1,0,0.0111111111111111,0.2333333333333333,0.7666666666666667
+BoneFract duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,90,65,19,4,2,0.0666666666666666,0.2111111111111111,0.7888888888888889
+BoneFract duomenys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,90,65,20,3,2,0.0555555555555555,0.2222222222222222,0.7777777777777778
+FracAtlas duomenys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,245,132,49,4,60,0.2612244897959184,0.2,0.8
+FracAtlas duomenys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,245,132,57,4,52,0.2285714285714285,0.2326530612244897,0.7673469387755102
+FracAtlas duomenys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,245,117,16,19,93,0.4571428571428571,0.0653061224489796,0.9346938775510204
+FracAtlas duomenys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,245,129,52,7,57,0.2612244897959184,0.2122448979591836,0.7877551020408163
+FracAtlas duomenys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",245,125,35,11,74,0.3469387755102041,0.1428571428571428,0.8571428571428571
+FracAtlas duomenys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,245,127,39,9,70,0.3224489795918367,0.1591836734693877,0.8408163265306122
+FracAtlas duomenys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,245,128,81,8,28,0.1469387755102041,0.3306122448979592,0.6693877551020408
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,245,180,49,12,4,0.0653061224489796,0.2,0.8
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,245,172,15,20,38,0.236734693877551,0.0612244897959183,0.9387755102040816
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,245,182,49,10,4,0.0571428571428571,0.2,0.8
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",245,175,29,17,24,0.1673469387755102,0.1183673469387755,0.8816326530612245
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,245,175,31,17,22,0.1591836734693877,0.1265306122448979,0.8734693877551021
+FracAtlas duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,245,151,48,41,5,0.1877551020408163,0.1959183673469387,0.8040816326530612
+FracAtlas duomenys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,245,164,15,20,46,0.2693877551020408,0.0612244897959183,0.9387755102040816
+FracAtlas duomenys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,245,174,49,10,12,0.0897959183673469,0.2,0.8
+FracAtlas duomenys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",245,168,30,16,31,0.1918367346938775,0.1224489795918367,0.8775510204081632
+FracAtlas duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,245,169,33,15,28,0.1755102040816326,0.1346938775510204,0.8653061224489796
+FracAtlas duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,245,150,55,34,6,0.1632653061224489,0.2244897959183673,0.7755102040816326
+FracAtlas duomenys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,245,173,22,37,13,0.2040816326530612,0.0897959183673469,0.9102040816326532
+FracAtlas duomenys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",245,185,21,25,14,0.1591836734693877,0.0857142857142857,0.9142857142857144
+FracAtlas duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,245,182,20,28,15,0.1755102040816326,0.0816326530612244,0.9183673469387756
+FracAtlas duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,245,138,17,72,18,0.3673469387755102,0.0693877551020408,0.9306122448979592
+FracAtlas duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",245,174,34,12,25,0.1510204081632653,0.1387755102040816,0.8612244897959184
+FracAtlas duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,245,176,38,10,21,0.1265306122448979,0.1551020408163265,0.8448979591836735
+FracAtlas duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,245,151,54,35,5,0.1632653061224489,0.2204081632653061,0.7795918367346939
+FracAtlas duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,245,194,43,5,3,0.0326530612244898,0.1755102040816326,0.8244897959183674
+FracAtlas duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,245,148,38,51,8,0.2408163265306122,0.1551020408163265,0.8448979591836735
+FracAtlas duomenys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,245,150,42,47,6,0.2163265306122449,0.1714285714285714,0.8285714285714286
+MURA duomenys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,437,381,48,5,3,0.0183066361556064,0.1098398169336384,0.8901601830663616
+MURA duomenys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,437,378,46,8,5,0.0297482837528604,0.1052631578947368,0.8947368421052632
+MURA duomenys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,437,378,38,8,13,0.0480549199084668,0.0869565217391304,0.9130434782608696
+MURA duomenys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,437,381,46,5,5,0.022883295194508,0.1052631578947368,0.8947368421052632
+MURA duomenys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",437,373,44,13,7,0.045766590389016,0.1006864988558352,0.8993135011441648
+MURA duomenys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,437,375,44,11,7,0.0411899313501144,0.1006864988558352,0.8993135011441648
+MURA duomenys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,437,376,43,10,8,0.0411899313501144,0.0983981693363844,0.9016018306636157
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,437,379,49,5,4,0.0205949656750572,0.1121281464530892,0.8878718535469108
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,437,375,37,9,16,0.05720823798627,0.0846681922196796,0.9153318077803204
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,437,381,48,3,5,0.0183066361556064,0.1098398169336384,0.8901601830663616
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",437,370,43,14,10,0.0549199084668192,0.0983981693363844,0.9016018306636157
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,437,373,44,11,9,0.045766590389016,0.1006864988558352,0.8993135011441648
+MURA duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,437,375,44,9,9,0.0411899313501144,0.1006864988558352,0.8993135011441648
+MURA duomenys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,437,372,35,11,19,0.068649885583524,0.080091533180778,0.919908466819222
+MURA duomenys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,437,377,45,6,9,0.034324942791762,0.102974828375286,0.897025171624714
+MURA duomenys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",437,370,44,13,10,0.0526315789473684,0.1006864988558352,0.8993135011441648
+MURA duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,437,373,45,10,9,0.0434782608695652,0.102974828375286,0.897025171624714
+MURA duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,437,379,49,4,5,0.0205949656750572,0.1121281464530892,0.8878718535469108
+MURA duomenys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,437,379,39,12,7,0.0434782608695652,0.0892448512585812,0.9107551487414188
+MURA duomenys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",437,375,41,16,5,0.0480549199084668,0.0938215102974828,0.9061784897025172
+MURA duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,437,376,40,15,6,0.0480549199084668,0.091533180778032,0.908466819221968
+MURA duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,437,376,38,15,8,0.0526315789473684,0.0869565217391304,0.9130434782608696
+MURA duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",437,374,45,12,6,0.0411899313501144,0.102974828375286,0.897025171624714
+MURA duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,437,377,46,9,5,0.0320366132723112,0.1052631578947368,0.8947368421052632
+MURA duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,437,380,47,6,4,0.022883295194508,0.1075514874141876,0.8924485125858124
+MURA duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,437,379,54,1,3,0.0091533180778032,0.1235697940503432,0.8764302059496567
+MURA duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,437,373,46,7,11,0.0411899313501144,0.1052631578947368,0.8947368421052632
+MURA duomenys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,437,376,47,6,8,0.0320366132723112,0.1075514874141876,0.8924485125858124
+Mendeley duomenys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,7,6,1,0,0,0.0,0.1428571428571428,0.8571428571428571
+Mendeley duomenys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,7,6,1,0,0,0.0,0.1428571428571428,0.8571428571428571
+Mendeley duomenys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,7,6,1,0,0,0.0,0.1428571428571428,0.8571428571428571
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",7,5,0,1,1,0.2857142857142857,0.0,1.0
+Mendeley duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",7,6,1,0,0,0.0,0.1428571428571428,0.8571428571428571
+Mendeley duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",7,6,0,1,0,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,7,7,0,0,0,0.0,0.0,1.0
+Mendeley duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,7,7,0,0,0,0.0,0.0,1.0
+Mendeley duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,7,6,0,0,1,0.1428571428571428,0.0,1.0
+Mendeley duomenys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,7,7,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Adaptyvusis klasifikatorių poros derinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Detektorių požymių L1 logistinė regresija,237,236,0,1,0,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Visų keturių požymių grupių gradientinis stiprinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Full Fusion V6,Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Adaptyvusis klasifikatorių poros derinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Detektorių požymių L1 logistinė regresija,237,236,0,1,0,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių gradientinis stiprinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Adaptyvusis klasifikatorių poros derinimas,Detektorių požymių L1 logistinė regresija,237,236,0,1,0,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Adaptyvusis klasifikatorių poros derinimas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Adaptyvusis klasifikatorių poros derinimas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių gradientinis stiprinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Adaptyvusis klasifikatorių poros derinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Detektorių požymių L1 logistinė regresija,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,237,236,0,0,1,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Detektorių požymių L1 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",237,236,0,0,1,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,237,236,0,0,1,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Detektorių požymių L1 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,237,236,0,0,1,0.0042194092827004,0.0,1.0
+PediaSHF duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių gradientinis stiprinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių gradientinis stiprinimas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0
+PediaSHF duomenys,Visų keturių požymių grupių gradientinis stiprinimas,Visų keturių požymių grupių atsitiktinių miškų metodas,237,237,0,0,0,0.0,0.0,1.0

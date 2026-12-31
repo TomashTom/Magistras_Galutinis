@@ -2024,6 +2024,7 @@ public partial class CasesController : Controller
                 a.FractureDetected,
                 a.ClassificationFractureDetected,
                 a.DetectorFractureDetected,
+                a.ModelVersion,
                 a.DetectedZone,
                 a.DetectionConfidence,
                 a.StartedAt,
@@ -2176,9 +2177,11 @@ public partial class CasesController : Controller
                         FractureDetected =
                             ai == null
                                 ? null
-                                : RadiologyConsultAI.Application.AI.IntegratedFractureDecision.Calculate(
-                                    ai.ClassificationFractureDetected ?? ai.FractureDetected,
-                                    ai.DetectorFractureDetected),
+                                : global::RadiologyConsultAI.Application.AI.FusionModelVersion.HasFinalDecision(ai.ModelVersion)
+                                    ? ai.FractureDetected
+                                    : RadiologyConsultAI.Application.AI.IntegratedFractureDecision.Calculate(
+                                        ai.ClassificationFractureDetected ?? ai.FractureDetected,
+                                        ai.DetectorFractureDetected),
 
                         DetectedZone =
                             ai?.DetectedZone,

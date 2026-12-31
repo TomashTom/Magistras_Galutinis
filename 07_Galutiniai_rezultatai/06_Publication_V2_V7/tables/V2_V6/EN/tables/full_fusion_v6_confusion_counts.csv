@@ -1,0 +1,8 @@
+﻿dataset,images,tp,tn,fp,fn
+Primary test cohort of 212 images,212,73,100,6,33
+Exploratory test cohort of 289 images,289,50,117,109,13
+Combined TEST212 and TEST289 cohort,501,123,217,115,46
+Retrospective test cohort of 515 images,515,235,258,2,20
+Test cohort of 514 images,514,234,258,2,20
+"Combined TEST212, TEST289 and TEST515 cohort",1016,358,475,117,66
+Combined test cohort of 1015 images,1015,357,475,117,66

@@ -41,7 +41,12 @@ public class PatientCaseSummaryViewModel : CaseListItemViewModel
 {
     public bool ModelsDisagree { get; set; }
 
-    public bool IsFusionV6Analysis { get; set; }
+    public bool IsIntegratedFusionAnalysis { get; set; }
+
+    public bool IsFusionV7Analysis { get; set; }
+
+    public int ExpectedClassifierCount =>
+        IsFusionV7Analysis ? 2 : 8;
 
     public bool LegacyDecisionConflict { get; set; }
 
@@ -51,7 +56,7 @@ public class PatientCaseSummaryViewModel : CaseListItemViewModel
     {
         get
         {
-            if (!IsFusionV6Analysis ||
+            if (!IsIntegratedFusionAnalysis ||
                 string.IsNullOrWhiteSpace(PatientFusionDetailsJson))
                 return null;
 
@@ -100,7 +105,7 @@ public class PatientCaseSummaryViewModel : CaseListItemViewModel
                         positive++;
                 }
 
-                return count == 8 ? positive : null;
+                return count == ExpectedClassifierCount ? positive : null;
             }
             catch (System.Text.Json.JsonException)
             {

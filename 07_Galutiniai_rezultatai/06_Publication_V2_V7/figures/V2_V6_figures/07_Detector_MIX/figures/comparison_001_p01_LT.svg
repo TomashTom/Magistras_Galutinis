@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns2="http://creativecommons.org/ns#" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="610.344687pt" height="279.079041pt" viewBox="0 0 610.344687 279.079041" version="1.1">
+ <ns0:metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:date>2026-12-21T14:46:44.739703</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </ns0:metadata>
+ <ns0:defs>
+  <ns0:style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</ns0:style>
+ </ns0:defs>
+ <ns0:g id="figure_1">
+  <ns0:g id="patch_1">
+   <ns0:path d="M 0 279.079041  L 610.344687 279.079041  L 610.344687 0  L 0 0  z " style="fill: #ffffff" />
+  </ns0:g>
+  <ns0:g id="axes_1">
+   <ns0:g id="patch_2">
+    <ns0:path d="M 136.296875 228.180094  L 595.193125 228.180094  L 595.193125 21.198438  L 136.296875 21.198438  z " style="fill: #ffffff" />
+   </ns0:g>
+   <ns0:g id="matplotlib.axis_1">
+    <ns0:g id="xtick_1">
+     <ns0:g id="line2d_1">
+      <ns0:path d="M 136.296875 228.180094  L 136.296875 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_2">
+      <ns0:defs>
+       <ns0:path id="m6f06a27574" d="M 0 0  L 0 3.5  " style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:defs>
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="136.296875" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_1">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="136.296875" y="242.77775" transform="rotate(-0 136.296875 242.77775)">0.0</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_2">
+     <ns0:g id="line2d_3">
+      <ns0:path d="M 228.076125 228.180094  L 228.076125 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_4">
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="228.076125" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_2">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="228.076125" y="242.77775" transform="rotate(-0 228.076125 242.77775)">0.2</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_3">
+     <ns0:g id="line2d_5">
+      <ns0:path d="M 319.855375 228.180094  L 319.855375 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_6">
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="319.855375" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_3">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="319.855375" y="242.77775" transform="rotate(-0 319.855375 242.77775)">0.4</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_4">
+     <ns0:g id="line2d_7">
+      <ns0:path d="M 411.634625 228.180094  L 411.634625 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_8">
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="411.634625" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_4">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="411.634625" y="242.77775" transform="rotate(-0 411.634625 242.77775)">0.6</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_5">
+     <ns0:g id="line2d_9">
+      <ns0:path d="M 503.413875 228.180094  L 503.413875 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_10">
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="503.413875" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_5">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="503.413875" y="242.77775" transform="rotate(-0 503.413875 242.77775)">0.8</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_6">
+     <ns0:g id="line2d_11">
+      <ns0:path d="M 595.193125 228.180094  L 595.193125 21.198438  " clip-path="url(#pda96f5c86f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_12">
+      <ns0:g>
+       <ns0:use ns4:href="#m6f06a27574" x="595.193125" y="228.180094" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_6">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="595.193125" y="242.77775" transform="rotate(-0 595.193125 242.77775)">1.0</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="text_7">
+     <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="365.745" y="257.178531" transform="rotate(-0 365.745 257.178531)">Metrikos reikšmė</ns0:text>
+    </ns0:g>
+   </ns0:g>
+   <ns0:g id="matplotlib.axis_2">
+    <ns0:g id="ytick_1">
+     <ns0:g id="line2d_13">
+      <ns0:defs>
+       <ns0:path id="md2b7a9195a" d="M 0 0  L -3.5 0  " style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:defs>
+      <ns0:g>
+       <ns0:use ns4:href="#md2b7a9195a" x="136.296875" y="45.959081" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_8">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="129.296875" y="49.757909" transform="rotate(-0 129.296875 49.757909)">MIX_FAST</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_2">
+     <ns0:g id="line2d_14">
+      <ns0:g>
+       <ns0:use ns4:href="#md2b7a9195a" x="136.296875" y="85.324173" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_9">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="129.296875" y="89.123001" transform="rotate(-0 129.296875 89.123001)">MIX-Hybrid</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_3">
+     <ns0:g id="line2d_15">
+      <ns0:g>
+       <ns0:use ns4:href="#md2b7a9195a" x="136.296875" y="124.689266" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_10">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="129.296875" y="128.488094" transform="rotate(-0 129.296875 128.488094)">MIX_FULL_NO_ANATOMY</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_4">
+     <ns0:g id="line2d_16">
+      <ns0:g>
+       <ns0:use ns4:href="#md2b7a9195a" x="136.296875" y="164.054358" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_11">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="129.296875" y="167.853186" transform="rotate(-0 129.296875 167.853186)">MIX_FULL_PRE</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_5">
+     <ns0:g id="line2d_17">
+      <ns0:g>
+       <ns0:use ns4:href="#md2b7a9195a" x="136.296875" y="203.419451" style="stroke: #000000; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_12">
+      <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="129.296875" y="207.218279" transform="rotate(-0 129.296875 207.218279)">MIX_FULL_RAW</ns0:text>
+     </ns0:g>
+    </ns0:g>
+   </ns0:g>
+   <ns0:g id="patch_3">
+    <ns0:path d="M 136.296875 30.606695  L 332.92483 30.606695  L 332.92483 45.959081  L 136.296875 45.959081  z " clip-path="url(#pda96f5c86f)" style="fill: #527c9c" />
+   </ns0:g>
+   <ns0:g id="patch_4">
+    <ns0:path d="M 136.296875 69.971787  L 342.970244 69.971787  L 342.970244 85.324173  L 136.296875 85.324173  z " clip-path="url(#pda96f5c86f)" style="fill: #527c9c" />
+   </ns0:g>
+   <ns0:g id="patch_5">
+    <ns0:path d="M 136.296875 109.33688  L 340.796567 109.33688  L 340.796567 124.689266  L 136.296875 124.689266  z " clip-path="url(#pda96f5c86f)" style="fill: #527c9c" />
+   </ns0:g>
+   <ns0:g id="patch_6">
+    <ns0:path d="M 136.296875 148.701972  L 342.193063 148.701972  L 342.193063 164.054358  L 136.296875 164.054358  z " clip-path="url(#pda96f5c86f)" style="fill: #527c9c" />
+   </ns0:g>
+   <ns0:g id="patch_7">
+    <ns0:path d="M 136.296875 188.067065  L 337.704282 188.067065  L 337.704282 203.419451  L 136.296875 203.419451  z " clip-path="url(#pda96f5c86f)" style="fill: #527c9c" />
+   </ns0:g>
+   <ns0:g id="patch_8">
+    <ns0:path d="M 136.296875 45.959081  L 332.339271 45.959081  L 332.339271 61.311467  L 136.296875 61.311467  z " clip-path="url(#pda96f5c86f)" style="fill: #c55a49" />
+   </ns0:g>
+   <ns0:g id="patch_9">
+    <ns0:path d="M 136.296875 85.324173  L 342.082413 85.324173  L 342.082413 100.676559  L 136.296875 100.676559  z " clip-path="url(#pda96f5c86f)" style="fill: #c55a49" />
+   </ns0:g>
+   <ns0:g id="patch_10">
+    <ns0:path d="M 136.296875 124.689266  L 341.069865 124.689266  L 341.069865 140.041652  L 136.296875 140.041652  z " clip-path="url(#pda96f5c86f)" style="fill: #c55a49" />
+   </ns0:g>
+   <ns0:g id="patch_11">
+    <ns0:path d="M 136.296875 164.054358  L 341.749632 164.054358  L 341.749632 179.406744  L 136.296875 179.406744  z " clip-path="url(#pda96f5c86f)" style="fill: #c55a49" />
+   </ns0:g>
+   <ns0:g id="patch_12">
+    <ns0:path d="M 136.296875 203.419451  L 337.785516 203.419451  L 337.785516 218.771837  L 136.296875 218.771837  z " clip-path="url(#pda96f5c86f)" style="fill: #c55a49" />
+   </ns0:g>
+   <ns0:g id="patch_13">
+    <ns0:path d="M 136.296875 228.180094  L 136.296875 21.198438  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </ns0:g>
+   <ns0:g id="patch_14">
+    <ns0:path d="M 136.296875 228.180094  L 595.193125 228.180094  " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </ns0:g>
+   <ns0:g id="text_13">
+    <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="365.745" y="15.198438" transform="rotate(-0 365.745 15.198438)">Aprašomasis metodų palyginimas</ns0:text>
+   </ns0:g>
+   <ns0:g id="legend_1">
+    <ns0:g id="patch_15">
+     <ns0:path d="M 249.322344 265.476697  L 269.322344 265.476697  L 269.322344 258.476697  L 249.322344 258.476697  z " style="fill: #527c9c" />
+    </ns0:g>
+    <ns0:g id="text_14">
+     <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="277.322344" y="265.476697" transform="rotate(-0 277.322344 265.476697)">OOF mAP50–95</ns0:text>
+    </ns0:g>
+    <ns0:g id="patch_16">
+     <ns0:path d="M 375.056719 265.476697  L 395.056719 265.476697  L 395.056719 258.476697  L 375.056719 258.476697  z " style="fill: #c55a49" />
+    </ns0:g>
+    <ns0:g id="text_15">
+     <ns0:text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="403.056719" y="265.476697" transform="rotate(-0 403.056719 265.476697)">Refit mAP50–95</ns0:text>
+    </ns0:g>
+   </ns0:g>
+  </ns0:g>
+ </ns0:g>
+ <ns0:defs>
+  <ns0:clipPath id="pda96f5c86f">
+   <ns0:rect x="136.296875" y="21.198438" width="458.89625" height="206.981656" />
+  </ns0:clipPath>
+ </ns0:defs>
+</ns0:svg>

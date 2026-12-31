@@ -1,0 +1,19 @@
+﻿dataset,category,metric,before,after,difference,difference_pp
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,Tinkami teigiami atvejai,63.0,63.0,0.0,
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,IoU prieinamas,63.0,63.0,0.0,
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,IoU trūksta,0.0,0.0,0.0,
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,Vidutinis stebėtas IoU,0.4907267895936797,0.4907267895936797,0.0,
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,"Stebėtų atvejų IoU ≥ 0,50",0.5396825396825397,0.5396825396825397,0.0,0.0
+Tiriamasis 289 vaizdų testavimo rinkinys,localization,"IoU ≥ 0,50, trūkstamus rezultatus laikant nesėkmėmis",0.5396825396825397,0.5396825396825397,0.0,0.0
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,Tinkami teigiami atvejai,255.0,250.0,-5.0,
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,IoU prieinamas,255.0,250.0,-5.0,
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,IoU trūksta,0.0,0.0,0.0,
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,Vidutinis stebėtas IoU,0.7254353491556781,0.7274103894518491,0.001975040296171,
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,"Stebėtų atvejų IoU ≥ 0,50",0.9019607843137256,0.908,0.0060392156862745,0.6039215686274524
+Retrospektyvus 515 vaizdų testavimo rinkinys,localization,"IoU ≥ 0,50, trūkstamus rezultatus laikant nesėkmėmis",0.9019607843137256,0.908,0.0060392156862745,0.6039215686274524
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,Tinkami teigiami atvejai,318.0,313.0,-5.0,
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,IoU prieinamas,318.0,313.0,-5.0,
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,IoU trūksta,0.0,0.0,0.0,
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,Vidutinis stebėtas IoU,0.6789364835820747,0.6797711984260835,0.0008347148440087,
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,"Stebėtų atvejų IoU ≥ 0,50",0.8301886792452831,0.8338658146964856,0.0036771354512025,0.3677135451202518
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",localization,"IoU ≥ 0,50, trūkstamus rezultatus laikant nesėkmėmis",0.8301886792452831,0.8338658146964856,0.0036771354512025,0.3677135451202518

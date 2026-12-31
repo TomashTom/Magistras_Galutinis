@@ -1,0 +1,3 @@
+﻿method,images,positive,negative,tp,tn,fp,fn,correct_final_outputs,correct_positive_zones
+V2 – pradinis nuoseklusis metodas,212,106,106,82,95,11,24,145,50
+V6 – heterogeninis modelių derinimas,212,106,106,73,100,6,33,164,64

@@ -1,0 +1,205 @@
+{
+  "selected_method": "V7_K5_ABCD_HGB",
+  "records": [
+    {
+      "package_file": "files/research/frozen_candidates/freeze_manifest.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/freeze_manifest.json",
+      "sha256": "d3f0f6de6e08d77f04df68b3a489289c20d96d80bfa07515f4fc699f1bdb5f87",
+      "bytes": 15449
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K5_ABCD_HGB.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K5_ABCD_HGB.json",
+      "sha256": "4f68d8413e3366652dea35115d39cc9554146f95bfebeace8157e9fbeeff5f32",
+      "bytes": 3133
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K5_ABCD_HGB.joblib",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K5_ABCD_HGB.joblib",
+      "sha256": "90c1005ea8411e27e771e76de3e1bdbc420b081550b53598fd7addb58559ec05",
+      "bytes": 181879
+    },
+    {
+      "package_file": "files/research/final_method_selection/method_selection_report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/final_method_selection/method_selection_report.json",
+      "sha256": "61536b083215d60cb7686b6056d78e6ba0f7ef7b301707621320bc21f350aa78",
+      "bytes": 1552
+    },
+    {
+      "package_file": "files/research/final_method_selection/technical_complexity_report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/final_method_selection/technical_complexity_report.json",
+      "sha256": "d74106f25a575203ee2cc09d5d3cd63115c654a5817fb62bc7598474479ffbab",
+      "bytes": 940
+    },
+    {
+      "package_file": "files/research/final_method_selection/verified_benchmark_report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/final_method_selection/verified_benchmark_report.json",
+      "sha256": "be23685b87da8779c55de0ea61a5b02fcd6fbb5a925ea7417e971f22b2273a7b",
+      "bytes": 715
+    },
+    {
+      "package_file": "files/research/final_method_selection/decision_model_benchmark_verified.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/final_method_selection/decision_model_benchmark_verified.csv",
+      "sha256": "0d6b18bcea41a6f6efda2648077c1b48907ac6b57db706e12b80bd3aed87a6e5",
+      "bytes": 696
+    },
+    {
+      "package_file": "files/research/frozen_candidates/final_parameter_search.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/final_parameter_search.csv",
+      "sha256": "8aa2907d013cd0d0b9f442de6e5f58d25e4b4c6bfb77f3beae951b5c31843cf6",
+      "bytes": 36584
+    },
+    {
+      "package_file": "files/research/frozen_candidates/frozen_candidate_summary.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/frozen_candidate_summary.csv",
+      "sha256": "8c89be0bdbebb46fd8b93cf24c6f4b58ac06e7ab73e08e0978ddb4582d721644",
+      "bytes": 2050
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K1_ADAPTIVE.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K1_ADAPTIVE.json",
+      "sha256": "fb80eb766fda9ca362a0b3d0728a78d9fe69397e0741086c8b952d72b858098d",
+      "bytes": 277
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K2_DETECTOR_L1.joblib",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K2_DETECTOR_L1.joblib",
+      "sha256": "d34b20920114bd6611514482a2d9264c8c9ac8b6e4447d5e79baaf91f89c7025",
+      "bytes": 1470
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K2_DETECTOR_L1.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K2_DETECTOR_L1.json",
+      "sha256": "c00e980838928c0c8e19c9576bbcc4de7ae5b0d30c2ed44581ceadf47f84a0fd",
+      "bytes": 1192
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K3_AB_L2.joblib",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K3_AB_L2.joblib",
+      "sha256": "a7fce2c92b08b13f79efe7e2b806070b77c1a061df3770bac4741eedae2ce2e4",
+      "bytes": 1781
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K3_AB_L2.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K3_AB_L2.json",
+      "sha256": "59335acd30f6a3c36b783475f3999ca1dc58de0b87fbc08560027d23976ade9f",
+      "bytes": 1431
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K4_ABC_HGB.joblib",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K4_ABC_HGB.joblib",
+      "sha256": "8bce48a1c25125e381e5026e8e01e0cdd438a48c56e95bc2730ba59e846ad452",
+      "bytes": 130922
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K4_ABC_HGB.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K4_ABC_HGB.json",
+      "sha256": "acdf44f73af6036ee9d3ef95231c5dcb83c40dbed76ae4a92550ddc2c3df341f",
+      "bytes": 2945
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K6_ABCD_RF.joblib",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K6_ABCD_RF.joblib",
+      "sha256": "456d3a4022c3ca52b7958a25cc87b663e65fda9580df590d9bb68e3c4fb5f327",
+      "bytes": 53515
+    },
+    {
+      "package_file": "files/research/frozen_candidates/V7_K6_ABCD_RF.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/frozen_candidates/V7_K6_ABCD_RF.json",
+      "sha256": "bb238a1c532e8131af50969b7f6daf58671abc77c1d147d226ffcf8909ffc56d",
+      "bytes": 3124
+    },
+    {
+      "package_file": "files/research/extended_mathematical_diagnosis/configuration_registry.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/extended_mathematical_diagnosis/configuration_registry.json",
+      "sha256": "0262039033ecc293519b01ad261bfc9951ed6ea7ed683218ccc28e84b995847f",
+      "bytes": 247203
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/algorithm_definitions_pending.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/algorithm_definitions_pending.csv",
+      "sha256": "cc1d0fc6f4af3870c711d456cbba56a56abfc5b4fe661975d160320b3240b677",
+      "bytes": 135
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/final_report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/final_report.json",
+      "sha256": "809f270eb5d78e9a405afe57a7e7136c3af90dcdb75b91237b389b2790f3d648",
+      "bytes": 1260
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/scientific_names_EN.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/scientific_names_EN.csv",
+      "sha256": "f3297405a2d8f33bf7af6a4dd179fbf75a47a629a01fb14aa07a4de75da388c2",
+      "bytes": 235048
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/scientific_names_LT.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/scientific_names_LT.csv",
+      "sha256": "a71ada96fdf85e61ba07b287b6a7a9342e82ef21b0e823b0047e2e62af0815be",
+      "bytes": 245951
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/terminology.py",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/terminology.py",
+      "sha256": "18e31692735b8ed3af46f5602579f3c3dbf98652332c7091b83e651951a9cfd6",
+      "bytes": 1466
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/publication_registry_v1/unresolved_identifiers.csv",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/publication_registry_v1/unresolved_identifiers.csv",
+      "sha256": "cc1d0fc6f4af3870c711d456cbba56a56abfc5b4fe661975d160320b3240b677",
+      "bytes": 135
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/master_methodology_registry_v2/dataset_composition_evidence.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/master_methodology_registry_v2/dataset_composition_evidence.json",
+      "sha256": "0e0ad45f3ff6f331648c7764737b289fbb575bef923be005e718d20c47b060ae",
+      "bytes": 41187
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/master_methodology_registry_v2/reconstructed_membership_artifacts.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/master_methodology_registry_v2/reconstructed_membership_artifacts.json",
+      "sha256": "aa0f75f6f27dd95cd3808d320d39317803f27e62ec12bc865f8292d6c61415a8",
+      "bytes": 6819
+    },
+    {
+      "package_file": "files/research/scientific_terminology/universal/master_methodology_registry_v2/report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/universal/master_methodology_registry_v2/report.json",
+      "sha256": "cc66b46405c97541ee58ce68388fd26851d9d21211ab4eafd54990498bcca904",
+      "bytes": 622
+    },
+    {
+      "package_file": "files/research/scientific_terminology/v7_diagnostic_methodology/frozen_diagnostic_candidates.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/v7_diagnostic_methodology/frozen_diagnostic_candidates.json",
+      "sha256": "42a32cd7729123a957813dc030d9c1fd293c74f24c39e4b0afd48c9ffa48b43e",
+      "bytes": 14621
+    },
+    {
+      "package_file": "files/research/scientific_terminology/v7_diagnostic_methodology/mathematical_formula_source_evidence.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/v7_diagnostic_methodology/mathematical_formula_source_evidence.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2
+    },
+    {
+      "package_file": "files/research/scientific_terminology/v7_diagnostic_methodology/mathematical_method_families.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/v7_diagnostic_methodology/mathematical_method_families.json",
+      "sha256": "ca9c9279212eaf2ff58ebd681be7273460390b2429bf98d29c9d6c99df6dcf5a",
+      "bytes": 5978
+    },
+    {
+      "package_file": "files/research/scientific_terminology/v7_diagnostic_methodology/report.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/v7_diagnostic_methodology/report.json",
+      "sha256": "b79e6c414ac850c1395af5f331a5eec3115e883d815cf53e1d7c64b3b003364f",
+      "bytes": 437
+    },
+    {
+      "package_file": "files/research/scientific_terminology/v7_diagnostic_methodology/selected_v7_method_definition.json",
+      "original_file": "Magistras_Naujas_Nepriklausomas_Tyrimas/Full_Fusion_V7_Experimental/results/scientific_terminology/v7_diagnostic_methodology/selected_v7_method_definition.json",
+      "sha256": "31a37c492f337f8e9635c5e402cbe04e3ff2db49784a65494b5ec4360592508f",
+      "bytes": 5505
+    }
+  ],
+  "individual_images_published": false,
+  "individual_feature_tables_published": false
+}

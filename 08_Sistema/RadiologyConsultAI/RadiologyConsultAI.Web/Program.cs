@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Builder;
@@ -44,7 +44,13 @@ var connectionString =
 // Užregistruojame mūsų DbContext
 // ir nurodome naudoti SQL Server
 // Validate the effective connection string before any SQL connection.
-const string expectedDatabase = "RadiologyConsultAI_FusionV6";
+static bool IsAllowedDatabase(string name)
+{
+    return name.Equals("RadiologyConsultAI_FusionV6", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("RadiologyConsultAI_FusionV6_Clean", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("RadiologyConsultAI_FusionV7", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("RadiologyConsultAI_FusionV7_Clean", StringComparison.OrdinalIgnoreCase);
+}
 
 static bool IsAllowedSqlConfiguration(
     SqlConnectionStringBuilder configuration
@@ -55,11 +61,7 @@ static bool IsAllowedSqlConfiguration(
         ".",
         StringComparison.OrdinalIgnoreCase
     )
-    && string.Equals(
-        configuration.InitialCatalog,
-        "RadiologyConsultAI_FusionV6",
-        StringComparison.OrdinalIgnoreCase
-    )
+    && IsAllowedDatabase(configuration.InitialCatalog)
     && configuration.IntegratedSecurity
     && string.IsNullOrWhiteSpace(configuration.AttachDBFilename)
     && string.IsNullOrWhiteSpace(configuration.FailoverPartner)
@@ -70,8 +72,12 @@ static bool IsAllowedSqlConfiguration(
 // Pure configuration checks: no SQL connections are opened.
 var sqlConfigurationCases = new (string Value, bool Expected)[]
 {
+    ("Server=.;Database=RadiologyConsultAI_FusionV6;Trusted_Connection=True;", true),
+    ("Server=.;Database=RadiologyConsultAI_FusionV6_Clean;Trusted_Connection=True;", true),
+    ("Server=.;Database=RadiologyConsultAI_FusionV7;Trusted_Connection=True;", true),
+
     (
-        "Server=.;Database=RadiologyConsultAI_FusionV6;Trusted_Connection=True;",
+        "Server=.;Database=RadiologyConsultAI_FusionV7_Clean;Trusted_Connection=True;",
         true
     ),
     (
@@ -79,19 +85,19 @@ var sqlConfigurationCases = new (string Value, bool Expected)[]
         false
     ),
     (
-        "Server=remote-server;Database=RadiologyConsultAI_FusionV6;Trusted_Connection=True;",
+        "Server=remote-server;Database=RadiologyConsultAI_FusionV7_Clean;Trusted_Connection=True;",
         false
     ),
     (
-        "Server=.;Database=RadiologyConsultAI_FusionV6;Integrated Security=False;",
+        "Server=.;Database=RadiologyConsultAI_FusionV7_Clean;Integrated Security=False;",
         false
     ),
     (
-        "Server=.;Database=RadiologyConsultAI_FusionV6;Trusted_Connection=True;AttachDbFilename=test.mdf;",
+        "Server=.;Database=RadiologyConsultAI_FusionV7_Clean;Trusted_Connection=True;AttachDbFilename=test.mdf;",
         false
     ),
     (
-        "Server=.;Database=RadiologyConsultAI_FusionV6;Trusted_Connection=True;Failover Partner=other;",
+        "Server=.;Database=RadiologyConsultAI_FusionV7_Clean;Trusted_Connection=True;Failover Partner=other;",
         false
     )
 };
@@ -112,15 +118,25 @@ foreach (var testCase in sqlConfigurationCases)
 var effectiveSqlConfiguration =
     new SqlConnectionStringBuilder(connectionString);
 
-if (!IsAllowedSqlConfiguration(effectiveSqlConfiguration))
+var expectedDatabase = effectiveSqlConfiguration.InitialCatalog;
+
+var selectedDatabase =
+    Environment.GetEnvironmentVariable("RADIOLOGYCONSULTAI_DATABASE");
+
+if (!IsAllowedSqlConfiguration(effectiveSqlConfiguration)
+    || (!string.IsNullOrWhiteSpace(selectedDatabase)
+        && !string.Equals(
+            effectiveSqlConfiguration.InitialCatalog,
+            selectedDatabase,
+            StringComparison.OrdinalIgnoreCase)))
 {
     throw new InvalidOperationException(
-        "Effective SQL configuration is not allowed for the Fusion V6 system."
+        "Effective SQL configuration is not allowed."
     );
 }
 
 Console.WriteLine(
-    "[SYSTEM-INTEGRITY] SQL configuration control tests: 6/6 PASS"
+    "[SYSTEM-INTEGRITY] SQL configuration control tests: 9/9 PASS"
 );
 
 Console.WriteLine(

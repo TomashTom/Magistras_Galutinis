@@ -1,0 +1,2 @@
+﻿model,test_images,positive_images,negative_images,frozen_threshold,tp,tn,fp,fn,precision,recall,specificity,f1,balanced_accuracy,localized_iou_ge_050,localization_success_iou_ge_050,detected_positive_images,localization_given_detected,map50,map50_95,map_evaluation_confidence,image_size
+YOLO11s,66,33,33,0.05,29,26,7,4,0.8055555555555556,0.8787878787878788,0.7878787878787878,0.8405797101449276,0.8333333333333333,21,0.6363636363636364,29,0.7241379310344828,0.1993682760449381,0.0492518705678511,0.001,640

@@ -1,0 +1,900 @@
+{
+  "DENSENET_V2": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_V2",
+        "split": "TRAIN",
+        "images": "4089",
+        "fracture": "2049",
+        "no_fracture": "2040",
+        "fracture_percent": "50.11005135730007",
+        "unique_images": "4089",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_V2",
+        "split": "VALID",
+        "images": "700",
+        "fracture": "340",
+        "no_fracture": "360",
+        "fracture_percent": "48.57142857142857",
+        "unique_images": "700",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "DENSENET_V2_FINAL": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_V2_FINAL",
+        "split": "TRAIN",
+        "images": "4088",
+        "fracture": "2048",
+        "no_fracture": "2040",
+        "fracture_percent": "50.09784735812133",
+        "unique_images": "4088",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_V2_FINAL",
+        "split": "VALID",
+        "images": "700",
+        "fracture": "340",
+        "no_fracture": "360",
+        "fracture_percent": "48.57142857142857",
+        "unique_images": "700",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "CLASSIFICATION_V4": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "CLASSIFICATION_V4",
+        "split": "TRAIN",
+        "images": "4150",
+        "fracture": "2073",
+        "no_fracture": "2077",
+        "fracture_percent": "49.95180722891566",
+        "unique_images": "4150",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "CLASSIFICATION_V4",
+        "split": "VALID",
+        "images": "523",
+        "fracture": "260",
+        "no_fracture": "263",
+        "fracture_percent": "49.7131931166348",
+        "unique_images": "523",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "CLASSIFICATION_V5": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "CLASSIFICATION_V5",
+        "split": "TRAIN",
+        "images": "5132",
+        "fracture": "2267",
+        "no_fracture": "2865",
+        "fracture_percent": "44.173811379579114",
+        "unique_images": "5132",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "CLASSIFICATION_V5",
+        "split": "VALID",
+        "images": "634",
+        "fracture": "282",
+        "no_fracture": "352",
+        "fracture_percent": "44.4794952681388",
+        "unique_images": "634",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "DENSENET_BASELINE": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_BASELINE",
+        "split": "TRAIN",
+        "images": "712",
+        "fracture": "215",
+        "no_fracture": "497",
+        "fracture_percent": "30.196629213483146",
+        "unique_images": "712",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_BASELINE",
+        "split": "TEST",
+        "images": "151",
+        "fracture": "44",
+        "no_fracture": "107",
+        "fracture_percent": "29.13907284768212",
+        "unique_images": "151",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_BASELINE",
+        "split": "VALID",
+        "images": "150",
+        "fracture": "46",
+        "no_fracture": "104",
+        "fracture_percent": "30.666666666666668",
+        "unique_images": "150",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "DENSENET_MURA_BASELINE_CLEAN": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_MURA_BASELINE_CLEAN",
+        "split": "TRAIN",
+        "images": "633",
+        "fracture": "168",
+        "no_fracture": "465",
+        "fracture_percent": "26.540284360189574",
+        "unique_images": "633",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_MURA_BASELINE_CLEAN",
+        "split": "VALID",
+        "images": "136",
+        "fracture": "36",
+        "no_fracture": "100",
+        "fracture_percent": "26.470588235294116",
+        "unique_images": "136",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_MURA_BASELINE_CLEAN",
+        "split": "TEST",
+        "images": "136",
+        "fracture": "36",
+        "no_fracture": "100",
+        "fracture_percent": "26.470588235294116",
+        "unique_images": "136",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "DENSENET_NEW_BASELINE": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_NEW_BASELINE",
+        "split": "TRAIN",
+        "images": "505",
+        "fracture": "166",
+        "no_fracture": "339",
+        "fracture_percent": "32.87128712871287",
+        "unique_images": "505",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_NEW_BASELINE",
+        "split": "VALID",
+        "images": "108",
+        "fracture": "36",
+        "no_fracture": "72",
+        "fracture_percent": "33.333333333333336",
+        "unique_images": "108",
+        "duplicate_occurrences": "0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\classification_dataset_composition.csv",
+      "source_sha256": "a378435f64f0589f5a07f1faa87ed7eec868571fa8012e37b59c784643266c15",
+      "composition": {
+        "dataset": "DENSENET_NEW_BASELINE",
+        "split": "TEST",
+        "images": "108",
+        "fracture": "36",
+        "no_fracture": "72",
+        "fracture_percent": "33.333333333333336",
+        "unique_images": "108",
+        "duplicate_occurrences": "0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v3": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v3",
+        "dataset": "anatomy_segmentation_v3",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "294",
+        "unique_images": "294",
+        "duplicate_occurrences": "0",
+        "annotation_records": "294",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v3",
+        "dataset": "anatomy_segmentation_v3",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "57",
+        "unique_images": "57",
+        "duplicate_occurrences": "0",
+        "annotation_records": "57",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v4": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4",
+        "dataset": "anatomy_segmentation_v4",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "294",
+        "unique_images": "294",
+        "duplicate_occurrences": "0",
+        "annotation_records": "294",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4",
+        "dataset": "anatomy_segmentation_v4",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "57",
+        "unique_images": "57",
+        "duplicate_occurrences": "0",
+        "annotation_records": "57",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v4_expanded": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4_expanded",
+        "dataset": "anatomy_segmentation_v4_expanded",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "423",
+        "unique_images": "423",
+        "duplicate_occurrences": "0",
+        "annotation_records": "423",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v4_expanded",
+        "dataset": "anatomy_segmentation_v4_expanded",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "57",
+        "unique_images": "57",
+        "duplicate_occurrences": "0",
+        "annotation_records": "57",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v5": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5",
+        "dataset": "anatomy_segmentation_v5",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "412",
+        "unique_images": "412",
+        "duplicate_occurrences": "0",
+        "annotation_records": "412",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5",
+        "dataset": "anatomy_segmentation_v5",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "54",
+        "unique_images": "54",
+        "duplicate_occurrences": "0",
+        "annotation_records": "54",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v5_final": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_final",
+        "dataset": "anatomy_segmentation_v5_final",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "484",
+        "unique_images": "484",
+        "duplicate_occurrences": "0",
+        "annotation_records": "484",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_final",
+        "dataset": "anatomy_segmentation_v5_final",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v5_refined": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined",
+        "dataset": "anatomy_segmentation_v5_refined",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "484",
+        "unique_images": "484",
+        "duplicate_occurrences": "0",
+        "annotation_records": "484",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined",
+        "dataset": "anatomy_segmentation_v5_refined",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_segmentation_v5_refined_v2": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined_v2",
+        "dataset": "anatomy_segmentation_v5_refined_v2",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "484",
+        "unique_images": "484",
+        "duplicate_occurrences": "0",
+        "annotation_records": "484",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_segmentation_v5_refined_v2",
+        "dataset": "anatomy_segmentation_v5_refined_v2",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_v4_manual_review": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_v4_manual_review",
+        "dataset": "anatomy_v4_manual_review",
+        "task": "Manual review",
+        "split": "TRAIN",
+        "images": "96",
+        "unique_images": "96",
+        "duplicate_occurrences": "0",
+        "annotation_records": "96",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/anatomy_v4_manual_review",
+        "dataset": "anatomy_v4_manual_review",
+        "task": "Manual review",
+        "split": "VALID",
+        "images": "29",
+        "unique_images": "29",
+        "duplicate_occurrences": "0",
+        "annotation_records": "29",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "detection_v4_mixed_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v4_mixed_v1",
+        "dataset": "detection_v4_mixed_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "4149",
+        "unique_images": "4149",
+        "duplicate_occurrences": "0",
+        "annotation_records": "4149",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v4_mixed_v1",
+        "dataset": "detection_v4_mixed_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "523",
+        "unique_images": "523",
+        "duplicate_occurrences": "0",
+        "annotation_records": "523",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "detection_v5_mixed_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v5_mixed_v1",
+        "dataset": "detection_v5_mixed_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "5131",
+        "unique_images": "5131",
+        "duplicate_occurrences": "0",
+        "annotation_records": "5131",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/detection_v5_mixed_v1",
+        "dataset": "detection_v5_mixed_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "634",
+        "unique_images": "634",
+        "duplicate_occurrences": "0",
+        "annotation_records": "634",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "fracture_detection_A_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_A_v1",
+        "dataset": "fracture_detection_A_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "443",
+        "unique_images": "443",
+        "duplicate_occurrences": "0",
+        "annotation_records": "443",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_A_v1",
+        "dataset": "fracture_detection_A_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "107",
+        "unique_images": "107",
+        "duplicate_occurrences": "0",
+        "annotation_records": "107",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "fracture_detection_B_500pedia_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_B_500pedia_v1",
+        "dataset": "fracture_detection_B_500pedia_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "943",
+        "unique_images": "943",
+        "duplicate_occurrences": "0",
+        "annotation_records": "943",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/derived/fracture_detection_B_500pedia_v1",
+        "dataset": "fracture_detection_B_500pedia_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "107",
+        "unique_images": "107",
+        "duplicate_occurrences": "0",
+        "annotation_records": "107",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "detection_dataset_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/detection_dataset_v1",
+        "dataset": "detection_dataset_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "3966",
+        "unique_images": "3966",
+        "duplicate_occurrences": "0",
+        "annotation_records": "3966",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/detection_dataset_v1",
+        "dataset": "detection_dataset_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "700",
+        "unique_images": "700",
+        "duplicate_occurrences": "0",
+        "annotation_records": "700",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "bonefract_v5_arm_review": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/staging/bonefract_v5_arm_review",
+        "dataset": "bonefract_v5_arm_review",
+        "task": "Staging",
+        "split": "TRAIN",
+        "images": "4477",
+        "unique_images": "4245",
+        "duplicate_occurrences": "232",
+        "annotation_records": "0",
+        "images_without_annotation_record": "4477",
+        "annotation_record_coverage_percent": "0.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "Magistras_Naujas_Nepriklausomas_Tyrimas/data/staging/bonefract_v5_arm_review",
+        "dataset": "bonefract_v5_arm_review",
+        "task": "Staging",
+        "split": "VALID",
+        "images": "560",
+        "unique_images": "557",
+        "duplicate_occurrences": "3",
+        "annotation_records": "0",
+        "images_without_annotation_record": "560",
+        "annotation_record_coverage_percent": "0.0"
+      }
+    }
+  ],
+  "anatomy_yolo_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/anatomy_yolo_v1",
+        "dataset": "anatomy_yolo_v1",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "245",
+        "unique_images": "245",
+        "duplicate_occurrences": "0",
+        "annotation_records": "245",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/anatomy_yolo_v1",
+        "dataset": "anatomy_yolo_v1",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "60",
+        "unique_images": "60",
+        "duplicate_occurrences": "0",
+        "annotation_records": "60",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "anatomy_yolo_v2": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/anatomy_yolo_v2",
+        "dataset": "anatomy_yolo_v2",
+        "task": "Anatomy segmentation",
+        "split": "TRAIN",
+        "images": "444",
+        "unique_images": "444",
+        "duplicate_occurrences": "0",
+        "annotation_records": "444",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/anatomy_yolo_v2",
+        "dataset": "anatomy_yolo_v2",
+        "task": "Anatomy segmentation",
+        "split": "VALID",
+        "images": "78",
+        "unique_images": "78",
+        "duplicate_occurrences": "0",
+        "annotation_records": "78",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "fracture_yolo_v1": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v1",
+        "dataset": "fracture_yolo_v1",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "310",
+        "unique_images": "310",
+        "duplicate_occurrences": "0",
+        "annotation_records": "310",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v1",
+        "dataset": "fracture_yolo_v1",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "fracture_yolo_v2_no_implant": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v2_no_implant",
+        "dataset": "fracture_yolo_v2_no_implant",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "258",
+        "unique_images": "258",
+        "duplicate_occurrences": "0",
+        "annotation_records": "258",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v2_no_implant",
+        "dataset": "fracture_yolo_v2_no_implant",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ],
+  "fracture_yolo_v3": [
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v3",
+        "dataset": "fracture_yolo_v3",
+        "task": "Fracture detection",
+        "split": "TRAIN",
+        "images": "644",
+        "unique_images": "644",
+        "duplicate_occurrences": "0",
+        "annotation_records": "644",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    },
+    {
+      "source": "Magistras_Naujas_Nepriklausomas_Tyrimas\\Full_Fusion_V7_Experimental\\results\\publication_quality\\V2_V6\\workspace\\01_Datasets\\tables\\detection_anatomy_dataset_composition.csv",
+      "source_sha256": "0dc780a2a0b27907446ec6f27a1c599b6fae07bb58d182ae29aead0474937e2d",
+      "composition": {
+        "dataset_id": "data/derived/fracture_yolo_v3",
+        "dataset": "fracture_yolo_v3",
+        "task": "Fracture detection",
+        "split": "VALID",
+        "images": "66",
+        "unique_images": "66",
+        "duplicate_occurrences": "0",
+        "annotation_records": "66",
+        "images_without_annotation_record": "0",
+        "annotation_record_coverage_percent": "100.0"
+      }
+    }
+  ]
+}

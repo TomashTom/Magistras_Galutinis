@@ -1,0 +1,33 @@
+﻿scenario,method,score,rank
+Vienodi kriterijų svoriai,Full Fusion V6,0.7352836234309446,8
+Vienodi kriterijų svoriai,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,0.763030139915595,5
+Vienodi kriterijų svoriai,Adaptyvusis klasifikatorių poros derinimas,0.7598695440745563,6
+Vienodi kriterijų svoriai,Detektorių požymių L1 logistinė regresija,0.7690145044067079,4
+Vienodi kriterijų svoriai,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,0.7697361059646753,3
+Vienodi kriterijų svoriai,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",0.7704678275945636,2
+Vienodi kriterijų svoriai,Visų keturių požymių grupių gradientinis stiprinimas,0.77504055664064,1
+Vienodi kriterijų svoriai,Visų keturių požymių grupių atsitiktinių miškų metodas,0.7581394626897185,7
+Lūžių nepraleidimo prioritetas,Full Fusion V6,0.7184180620429053,7
+Lūžių nepraleidimo prioritetas,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,0.7223151934015933,6
+Lūžių nepraleidimo prioritetas,Adaptyvusis klasifikatorių poros derinimas,0.7255448346864123,5
+Lūžių nepraleidimo prioritetas,Detektorių požymių L1 logistinė regresija,0.7177283234084432,8
+Lūžių nepraleidimo prioritetas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,0.7361925234628701,3
+Lūžių nepraleidimo prioritetas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",0.7323534721862931,4
+Lūžių nepraleidimo prioritetas,Visų keturių požymių grupių gradientinis stiprinimas,0.741678649374653,2
+Lūžių nepraleidimo prioritetas,Visų keturių požymių grupių atsitiktinių miškų metodas,0.7433612898639773,1
+Diagnostinių rodiklių pusiausvyra,Full Fusion V6,0.7847063929734243,8
+Diagnostinių rodiklių pusiausvyra,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,0.8212714654531474,5
+Diagnostinių rodiklių pusiausvyra,Adaptyvusis klasifikatorių poros derinimas,0.8164187270559599,6
+Diagnostinių rodiklių pusiausvyra,Detektorių požymių L1 logistinė regresija,0.8306616195193484,1
+Diagnostinių rodiklių pusiausvyra,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,0.824075586427531,4
+Diagnostinių rodiklių pusiausvyra,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",0.8268461811991674,3
+Diagnostinių rodiklių pusiausvyra,Visų keturių požymių grupių gradientinis stiprinimas,0.8292070258580827,2
+Diagnostinių rodiklių pusiausvyra,Visų keturių požymių grupių atsitiktinių miškų metodas,0.8060629074151475,7
+Visos sistemos veiksmingumo prioritetas,Full Fusion V6,0.7003180121376162,8
+Visos sistemos veiksmingumo prioritetas,Dviejų klasifikatorių tikimybių vidurkinimo ansamblis,0.7218772249906258,6
+Visos sistemos veiksmingumo prioritetas,Adaptyvusis klasifikatorių poros derinimas,0.7201777972432567,7
+Visos sistemos veiksmingumo prioritetas,Detektorių požymių L1 logistinė regresija,0.7267441767363363,4
+Visos sistemos veiksmingumo prioritetas,Klasifikavimo ir aptikimo požymių L2 logistinė regresija,0.7315317245439323,2
+Visos sistemos veiksmingumo prioritetas,"Klasifikavimo, aptikimo ir anatomijos gradientinis stiprinimas",0.7309953027699003,3
+Visos sistemos veiksmingumo prioritetas,Visų keturių požymių grupių gradientinis stiprinimas,0.7378027124555739,1
+Visos sistemos veiksmingumo prioritetas,Visų keturių požymių grupių atsitiktinių miškų metodas,0.7245388140490473,5

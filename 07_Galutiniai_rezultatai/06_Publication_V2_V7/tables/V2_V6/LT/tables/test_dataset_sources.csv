@@ -1,0 +1,45 @@
+﻿dataset,source,gt_fracture,count
+Pagrindinis 212 vaizdų testavimo rinkinys,MURA,0,106
+Pagrindinis 212 vaizdų testavimo rinkinys,MURA,1,60
+Pagrindinis 212 vaizdų testavimo rinkinys,Mendeley,1,7
+Pagrindinis 212 vaizdų testavimo rinkinys,PediaSHF,1,39
+Tiriamasis 289 vaizdų testavimo rinkinys,BoneFract,0,26
+Tiriamasis 289 vaizdų testavimo rinkinys,BoneFract,1,20
+Tiriamasis 289 vaizdų testavimo rinkinys,FracAtlas,0,200
+Tiriamasis 289 vaizdų testavimo rinkinys,FracAtlas,1,43
+Jungtinis TEST212 ir TEST289 rinkinys,BoneFract,0,26
+Jungtinis TEST212 ir TEST289 rinkinys,BoneFract,1,20
+Jungtinis TEST212 ir TEST289 rinkinys,FracAtlas,0,200
+Jungtinis TEST212 ir TEST289 rinkinys,FracAtlas,1,43
+Jungtinis TEST212 ir TEST289 rinkinys,MURA,0,106
+Jungtinis TEST212 ir TEST289 rinkinys,MURA,1,60
+Jungtinis TEST212 ir TEST289 rinkinys,Mendeley,1,7
+Jungtinis TEST212 ir TEST289 rinkinys,PediaSHF,1,39
+Retrospektyvus 515 vaizdų testavimo rinkinys,BoneFract,0,21
+Retrospektyvus 515 vaizdų testavimo rinkinys,BoneFract,1,23
+Retrospektyvus 515 vaizdų testavimo rinkinys,FracAtlas,1,2
+Retrospektyvus 515 vaizdų testavimo rinkinys,MURA,0,239
+Retrospektyvus 515 vaizdų testavimo rinkinys,MURA,1,32
+Retrospektyvus 515 vaizdų testavimo rinkinys,PediaSHF,1,198
+514 vaizdų testavimo rinkinys,BoneFract,0,21
+514 vaizdų testavimo rinkinys,BoneFract,1,23
+514 vaizdų testavimo rinkinys,FracAtlas,1,2
+514 vaizdų testavimo rinkinys,MURA,0,239
+514 vaizdų testavimo rinkinys,MURA,1,32
+514 vaizdų testavimo rinkinys,PediaSHF,1,197
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",BoneFract,0,47
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",BoneFract,1,43
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",FracAtlas,0,200
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",FracAtlas,1,45
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",MURA,0,345
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",MURA,1,92
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",Mendeley,1,7
+"Jungtinis TEST212, TEST289 ir TEST515 rinkinys",PediaSHF,1,237
+Jungtinis 1015 vaizdų testavimo rinkinys,BoneFract,0,47
+Jungtinis 1015 vaizdų testavimo rinkinys,BoneFract,1,43
+Jungtinis 1015 vaizdų testavimo rinkinys,FracAtlas,0,200
+Jungtinis 1015 vaizdų testavimo rinkinys,FracAtlas,1,45
+Jungtinis 1015 vaizdų testavimo rinkinys,MURA,0,345
+Jungtinis 1015 vaizdų testavimo rinkinys,MURA,1,92
+Jungtinis 1015 vaizdų testavimo rinkinys,Mendeley,1,7
+Jungtinis 1015 vaizdų testavimo rinkinys,PediaSHF,1,236

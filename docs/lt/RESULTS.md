@@ -1,3 +1,5 @@
+> **Dabartinis V7 procesas:** žr. [V7 atkūrimą](V7_REPRODUCTION.md). Toliau išsaugota istorinė V6 informacija.
+
 # Galutiniai diagnostiniai rezultatai
 
 ## 1. Patikrintos klasifikavimo metrikos
