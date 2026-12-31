@@ -125,3 +125,8 @@ TEST212 penkiais vaizdais ir TEST515 šešiais vaizdais.
 Galioja originalios [duomenų licencijos](DATASET_LICENSES.md),
 [modelių svorių licencijos](MODEL_WEIGHT_LICENSES.md) ir
 [trečiųjų šalių licencijos](THIRD_PARTY_LICENSES.md).
+
+## Full Fusion V7 citavimas
+
+- Full Fusion V7: https://doi.org/10.5281/zenodo.25829602
+- Previous V6 release: https://doi.org/10.5281/zenodo.25482633

@@ -124,3 +124,8 @@ Original data licenses and redistribution restrictions apply.
 See [dataset licenses](DATASET_LICENSES.md),
 [model weight licenses](MODEL_WEIGHT_LICENSES.md)
 and [third-party licenses](THIRD_PARTY_LICENSES.md).
+
+## Full Fusion V7 citation
+
+- Full Fusion V7: https://doi.org/10.5281/zenodo.25829602
+- Previous V6 release: https://doi.org/10.5281/zenodo.25482633

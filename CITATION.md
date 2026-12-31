@@ -113,3 +113,8 @@ Access: Open.
 Smolskij, T. (2026). RadiologyConsultAI - Full Fusion V6: Humerus Fracture Detection and Anatomical Localization in Radiographs Using Deep Learning and Model Fusion (Version 1.0.0)
 [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.25482633
+
+## Full Fusion V7 (v1.1.0)
+
+- Full Fusion V7: https://doi.org/10.5281/zenodo.25829602
+- Previous V6 release: https://doi.org/10.5281/zenodo.25482633

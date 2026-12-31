@@ -1,20 +1,21 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata below.
-title: 'RadiologyConsultAI - Full Fusion V6: Humerus Fracture Detection and Anatomical Localization
-  in Radiographs Using Deep Learning and Model Fusion'
+title: 'RadiologyConsultAI - Full Fusion V7: Humerus Fracture Detection and Anatomical
+  Localization'
 type: software
 authors:
 - given-names: Tomaš
   family-names: Smolskij
   affiliation: VILNIUS TECH
   orcid: https://orcid.org/0009-0004-2708-9217
-version: 1.0.0
+version: 1.1.0
 repository-code: https://github.com/TomashTom/Magistras_Galutinis
 license: AGPL-3.0-only
-abstract: A research implementation for humerus fracture detection and anatomical localization
-  in radiographs. Full Fusion V6 combines heterogeneous classification ensembles, object detection,
-  anatomical segmentation, Grad-CAM localization and anatomical zone fusion. The project includes
-  training, evaluation, reproduction tools and a radiology consultation research prototype.
+abstract: Research software for humerus fracture detection and anatomical localization
+  using deep learning and model fusion. Full Fusion V7 integrates classification,
+  detection, anatomy and Grad-CAM features using the V7_K5_ABCD_HGB diagnostic decision
+  model. Standalone live inference reproduction was verified on 1016 images. Clinical
+  validation has not been completed.
 keywords:
 - humerus fracture
 - radiography
@@ -26,5 +27,5 @@ keywords:
 - Grad-CAM
 - medical image analysis
 - reproducible research
-doi: 10.5281/zenodo.25482633
-date-released: '2026-12-21'
+doi: 10.5281/zenodo.25829602
+date-released: '2026-12-31'
